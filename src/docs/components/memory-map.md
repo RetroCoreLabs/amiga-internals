@@ -261,7 +261,7 @@ Commodore's documents opened so far do not say what the processor reads from an 
 One printed hint: an original Denise has no identity register, and a read of that register address gives "whatever value is left over on the bus from the last cycle". Source: Amiga Hardware Reference Manual, Appendix C, "Determining Chip Revisions" ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node00a2.html)). That is about the chip data bus, but it shows that a read nobody answers returns old bus contents and not a fixed value.
 
 !!! info "Not in the Commodore documents"
-    Amiga 500, 500 Plus and 1000: a read from an address nothing answers returns the instruction word the 68000 fetched last (its prefetch word). A word read returns that word; a byte read returns its high half for an even address and its low half for an odd address; a long read returns the word twice. Amiga 2000: such a read returns 0. Writes to such an address do nothing.
+    Amiga 500, 500 Plus and 1000: a read from an address nothing answers returns the instruction word the 68000 fetched last (its prefetch word). A word read returns that word; a byte read returns its high half for an even address and its low half for an odd address; a long read returns the word twice. While the program itself runs from ROM the read returns 0. Amiga 2000: such a read returns 0. Writes to such an address do nothing.
 
     Source: [WinUAE, memory.cpp lines 338 to 372](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L338-L372), [WinUAE, cfgfile.cpp lines 10038 to 10043](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10038-L10043).
 
