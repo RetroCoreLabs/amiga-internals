@@ -90,6 +90,28 @@ The data at `$2800` starts `1F 9D 90`. That is the Unix `compress` format (LZW):
 
 Unpacked with a standard `compress` reader, the 668,322 bytes give 1,171,200 bytes, the same as the value at offset 12 of info block 2. The result starts `7F 45 4C 46 01 02 01`: an ELF file, 32-bit, big-endian, for the Motorola 68000 family. This is the Unix kernel that the loader places in memory and starts.
 
+### The boot floppy of other versions
+
+**Measured** on the boot floppies of versions 1.1, 2.01 and 2.03.
+
+**2.01 and 2.03** are laid out as 2.1 is, and the loader has the same length and checksum. Only the kernel differs. All checksums fit.
+
+| Version | Packed kernel at `$2800` | Unpacked | Checksum |
+|---|---|---|---|
+| 2.01 | 667,033 | 1,173,316 | `$7A0D` |
+| 2.03 | 662,193 | 1,165,676 | `$1814` |
+| 2.1 | 668,322 | 1,171,200 | `$156D` |
+
+**1.1** has no info blocks and no loader, and its kernel is not packed. The boot block starts "DOS", 0 too, and its checksum is valid. At `$400` a program file in the Unix COFF format starts, with the mark `$0150` and big-endian numbers:
+
+| Section | Size | Offset in the file | Address |
+|---|---|---|---|
+| `.text` | 703,304 | 168 | `$07C00000` |
+| `.data` | 117,532 | 703,472 | `$07CABB48` |
+| `.bss` | 313,948 | not in the file | `$07CC8664` |
+
+The file ends with its `.data` section, so it is 821,004 bytes long. It has no symbol table. The disk after it is zero.
+
 ## Floppy 2: the root floppy
 
 The whole disk is one System V file system of the old kind, called **s5**. Block 0 (the first 512 bytes) is all zero. There is no Amiga boot block and no partition table.
@@ -158,7 +180,20 @@ How to recognise the disk: the long word at byte offset 1,016 of the image (512 
 
 The 13 block numbers: numbers 0 to 9 name the first ten data blocks of the file. Number 10 names a block that holds 256 more block numbers of 4 bytes each. Number 11 names a block of 256 such blocks, and number 12 goes one level deeper again. A block number of 0 inside a file means a block of zero bytes that is not stored.
 
-**Measured:** on this disk the three bytes of a block number are stored highest byte first (the root directory's first block number is `00 00 13`, block 19). For a device file the `i_data` area holds the device number and no block numbers; its split into major and minor number was not worked out.
+**Measured:** on this disk the three bytes of a block number are stored highest byte first (the root directory's first block number is `00 00 13`, block 19). For a device file the `i_data` area holds the device number and no block numbers.
+
+**Device numbers, measured** on the root floppies of versions 1.1, 2.01, 2.03 and 2.1. Read `i_data` as 3-byte numbers, highest byte first, as for a file:
+
+| Offset in the inode | Number | Meaning on 2.01, 2.03 and 2.1 | On 1.1 |
+|---|---|---|---|
+| 12 | 0 | 2.01: major × 256 + minor. 2.03 and 2.1: the minor number again | Major × 256 + minor |
+| 15 | 1 | 1 | 0 |
+| 18 | 2 | Major number | 0 |
+| 21 | 3 | Minor number | 0 |
+
+So a reader looks at number 1: when it is 1, the major and minor number are in numbers 2 and 3; when it is 0, both are in number 0, 8 bits each. Example, `/dev/null` on the 2.1 floppy: `00 00 02`, `00 00 01`, `00 00 03`, `00 00 02`, which is major 3, minor 2.
+
+This was checked against the install tapes: of the 352 device files on the three newer floppies, 349 are also in the "core" archive of the tape of the same version, and all 349 have the same major and minor number there. For 1.1 there was no tape to compare with; that its number 0 is major × 256 + minor is concluded from version 2.01, where number 0 has that form.
 
 ### Directory
 
@@ -375,15 +410,15 @@ To read the copy without a tape drive at all, a program needs only the rules of 
 - What the data after the packed kernel on the boot floppy (`$A5AA2` to `$DBFFF`) is for.
 - How `amixpkg` skips a tape file.
 - The unit of `size=` and the exact meaning of `opt=y` in `List`.
-- The meaning of the letter `a` in the tape device names and the split of a device number inside an s5 inode.
-- Media of versions other than 2.1 were not read. The wiki's download list page gave an error on the day it was opened, so only the files linked from its install and tape pages were looked at.
+- The meaning of the letter `a` in the tape device names.
+- For versions other than 2.1, only the boot floppy and the device numbers of the root floppy are described here. The wiki's download list page gave an error on the day it was opened, so only the files linked from its install and tape pages were looked at.
 - The ufs file system: it is not on any of the three media. It is only made on the hard disk during installation, so it is not described here.
 
 ## Sources
 
 - Commodore, *Installing Amiga Unix* (System V Release 4, 1990), scan with text at the [Internet Archive](https://archive.org/details/commodore-amiga-unix-system-v-release-4-installing-amiga-unix). Backs: the order of the media, the labels of the floppies, the boot messages, SCSI 6 for the hard disk, the four-part tape of the first release, the `cpio` and `uncompress` commands for the optional parts.
 - Amiga Unix wiki: [Installation](https://www.amigaunix.com/doku.php/installation) and [Creating a real installation tape / Using a tape drive](https://www.amigaunix.com/doku.php/tape-creation). Back: the A3070 drive, SCSI ID 4 and 6, the tape device names for 2.1 and earlier, the write method, and the links to the media files that were measured.
-- The media files themselves, measured: the 2.1 boot floppy, root floppy, patch floppy and the two tape ZIP files linked from those two wiki pages. Back: every statement marked "Measured".
+- The media files themselves, measured: the 2.1 boot floppy, root floppy, patch floppy and the two tape ZIP files linked from those two wiki pages; and the boot and root floppies of 1.1, 2.01 and 2.03 and the tapes of 2.01 and 2.03. Back: every statement marked "Measured".
 - libarchive, [cpio(5) manual page](https://github.com/libarchive/libarchive/blob/master/libarchive/cpio.5). Backs: the three cpio header layouts and the mode bits.
 - Linux kernel 6.1, [include/linux/sysv_fs.h](https://github.com/torvalds/linux/blob/v6.1/include/linux/sysv_fs.h) (superblock lines 66 to 96, inode lines 192 to 203, directory entry lines 205 to 210) and [fs/sysv/super.c](https://github.com/torvalds/linux/blob/v6.1/fs/sysv/super.c) (mark `$FD187E20` and block size lines 207 to 250, inode list start and sizes lines 309 to 327). Back: the s5 superblock, inode and directory layouts.
 - ncompress, [compress.c](https://github.com/vapier/ncompress/blob/main/compress.c), lines 101 to 107. Backs: the `compress` mark bytes and flag byte.
