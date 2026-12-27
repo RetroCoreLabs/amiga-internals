@@ -1,0 +1,76 @@
+# Site tool: MkDocs + Material. Chosen because this repository is hand-written hardware
+# documentation with no generated API reference (standards/DOCS-SITE.md, section 1, rule 4).
+#
+# Hand-written settings only. The page tree lives in mkdocs.yml beside this file, which is
+# written by src/eng/gen_nav.py from the files in src/docs and reads this file with INHERIT.
+#
+# Build, always to a folder outside the checkout:
+#   mkdocs build --strict -f src/docs-site/mkdocs.yml -d <folder outside the repository>
+site_name: Amiga Internals
+site_description: Hardware documentation for the Commodore Amiga - every model, board, chip and file format
+site_url: https://retrocorelabs.github.io/amiga-internals/
+repo_url: https://github.com/RetroCoreLabs/amiga-internals
+edit_uri: blob/main/src/docs/
+docs_dir: ../docs
+
+theme:
+  name: material
+  # The organisation picture until this repository has an icon of its own (paths relative to docs_dir).
+  logo: assets/RetroCoreLabs.png
+  favicon: assets/RetroCoreLabs.png
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle: {icon: material/brightness-auto, name: Switch to light mode}
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/brightness-7, name: Switch to dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/brightness-4, name: Switch to system preference}
+  features:
+    # All menus on the left: the headings of the open page stand in the page tree.
+    - toc.integrate
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - navigation.prune
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - footnotes
+  - def_list
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight
+  - pymdownx.tabbed
+  - mdx_truly_sane_lists:
+      nested_indent: 2
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js
+  - js/mermaid-init.js
+
+validation:
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: warn

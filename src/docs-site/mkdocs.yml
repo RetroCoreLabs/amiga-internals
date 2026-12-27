@@ -1,0 +1,144 @@
+# Written by src/eng/gen_nav.py from the files in src/docs. Do not edit; run the script.
+INHERIT: mkdocs.base.yml
+nav:
+  - "Home": index.md
+  - "Machines":
+    - "Overview": machines/index.md
+    - "Amiga 1000":
+      - "Overview": machines/a1000/index.md
+    - "Amiga 1200":
+      - "Overview": machines/a1200/index.md
+    - "Amiga 2000":
+      - "Overview": machines/a2000/index.md
+    - "Amiga 3000":
+      - "Overview": machines/a3000/index.md
+    - "Amiga 4000":
+      - "Overview": machines/a4000/index.md
+    - "Amiga 500":
+      - "Overview": machines/a500/index.md
+    - "Amiga 600":
+      - "Overview": machines/a600/index.md
+  - "Chip sets":
+    - "Overview": chipsets/index.md
+    - "AGA, the advanced graphics set": chipsets/aga.md
+    - "ECS, the enhanced chip set": chipsets/ecs.md
+    - "Identifying the chip set": chipsets/identifying.md
+    - "Mixed sets": chipsets/mixed-sets.md
+    - "OCS, the original chip set": chipsets/ocs.md
+    - "PAL and NTSC": chipsets/pal-and-ntsc.md
+  - "Chips":
+    - "Overview": chips/index.md
+    - "Agnus":
+      - "Overview": chips/agnus/index.md
+      - "Beam counters and memory access": chips/agnus/beam-and-dma.md
+      - "Blitter": chips/agnus/blitter.md
+      - "Copper": chips/agnus/copper.md
+    - "Amber":
+      - "Overview": chips/amber/index.md
+    - "Budgie":
+      - "Overview": chips/budgie/index.md
+    - "Buster":
+      - "Overview": chips/buster/index.md
+    - "8520 CIA":
+      - "Overview": chips/cia-8520/index.md
+    - "Denise and Lisa":
+      - "Overview": chips/denise/index.md
+      - "Sprites": chips/denise/sprites.md
+    - "Fat Gary":
+      - "Overview": chips/fat-gary/index.md
+    - "Gary":
+      - "Overview": chips/gary/index.md
+    - "Gayle":
+      - "Overview": chips/gayle/index.md
+    - "Keyboard processor":
+      - "Overview": chips/keyboard-controller/index.md
+    - "Motorola 68000 family":
+      - "Overview": chips/mc68000-family/index.md
+    - "MSM6242B clock chip":
+      - "Overview": chips/msm6242b/index.md
+    - "NCR 53C710":
+      - "Overview": chips/ncr53c710/index.md
+    - "Paula":
+      - "Overview": chips/paula/index.md
+    - "RAMSEY":
+      - "Overview": chips/ramsey/index.md
+    - "RP5C01A clock chip":
+      - "Overview": chips/rp5c01a/index.md
+    - "WD33C93, DMAC and SDMAC":
+      - "Overview": chips/wd33c93/index.md
+  - "Components":
+    - "Overview": components/index.md
+    - "Battery clock": components/battery-clock.md
+    - "Clocks and timing": components/clocks-and-timing.md
+    - "Floppy drive": components/floppy-drive.md
+    - "Hard disk: the IDE port": components/hard-disk-ide.md
+    - "Hard disk: SCSI": components/hard-disk-scsi.md
+    - "Interrupts": components/interrupts.md
+    - "Keyboards of the countries": components/keyboard-countries.md
+    - "Keyboards of the Amiga models": components/keyboard-models.md
+    - "Keyboard": components/keyboard.md
+    - "Memory access slots": components/memory-access-slots.md
+    - "Memory map": components/memory-map.md
+    - "Mouse and joystick": components/mouse-and-joystick.md
+    - "Parallel port": components/parallel-port.md
+    - "Power and connectors": components/power-and-connectors.md
+    - "Reset and overlay": components/reset-and-overlay.md
+    - "Serial port": components/serial-port.md
+    - "Sound": components/sound.md
+    - "Video output": components/video.md
+  - "Expansion":
+    - "Overview": expansion/index.md
+    - "Autoconfig": expansion/autoconfig.md
+    - "Processor slot": expansion/cpu-slot.md
+    - "Card slot of the Amiga 600 and Amiga 1200 (PCMCIA)": expansion/pcmcia.md
+    - "Trapdoor slot (Amiga 500)": expansion/trapdoor-slot.md
+    - "Video slot (Amiga 2000)": expansion/video-slot.md
+    - "Zorro II bus": expansion/zorro-ii.md
+    - "Zorro III bus": expansion/zorro-iii.md
+    - "cards":
+      - "A2065 Ethernet card": expansion/cards/a2065.md
+      - "A2090 hard disk controller": expansion/cards/a2090.md
+      - "A2091 and A590 SCSI controllers": expansion/cards/a2091-a590.md
+      - "A2232 serial card": expansion/cards/a2232.md
+      - "A2410 graphics card": expansion/cards/a2410.md
+      - "A501 memory and clock card": expansion/cards/a501.md
+      - "Memory cards (A2058, A2052 and similar)": expansion/cards/memory-cards.md
+      - "NE2000-type Ethernet cards in the card slot": expansion/cards/pcmcia-ne2000.md
+  - "File formats":
+    - "Overview": file-formats/index.md
+    - "ADF": file-formats/adf.md
+    - "ADZ": file-formats/adz.md
+    - "Amiga Unix boot floppies and install tape": file-formats/amiga-unix-tape.md
+    - "Boot block": file-formats/boot-block.md
+    - "CD images": file-formats/cd-images.md
+    - "DMS": file-formats/dms.md
+    - "Extended ADF": file-formats/extended-adf.md
+    - "FDI": file-formats/fdi.md
+    - "FFS": file-formats/ffs.md
+    - "Floppy track": file-formats/floppy-track.md
+    - "HDF": file-formats/hdf.md
+    - "IPF": file-formats/ipf.md
+    - "Kickstart ROM": file-formats/kickstart-rom.md
+    - "OFS": file-formats/ofs.md
+    - "Rigid Disk Block": file-formats/rigid-disk-block.md
+    - "SCP": file-formats/scp.md
+    - "Tape images": file-formats/tape-images.md
+  - "Software":
+    - "Overview": software/index.md
+    - "Amiga Unix": software/amiga-unix.md
+    - "AROS ROM": software/aros-rom.md
+    - "Boot sequence": software/boot-sequence.md
+    - "Kickstart versions": software/kickstart-versions.md
+    - "Ready-made game and demo collections": software/ready-made-collections.md
+    - "WHDLoad in an emulator": software/whdload-in-an-emulator.md
+    - "WHDLoad": software/whdload.md
+  - "Reference":
+    - "Overview": reference/index.md
+    - "Manuals": reference/manuals.md
+    - "Other sites": reference/other-sites.md
+    - "Register list": reference/register-list.md
+    - "Word list": reference/word-list.md
+  - "About this site":
+    - "Overview": about/index.md
+    - "How facts are sourced": about/sourcing.md
+    - "What is written and what is planned": about/status.md

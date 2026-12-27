@@ -1,0 +1,9 @@
+{
+  "_readme": [
+    "Waivers for check-docs.py, which reads this file from its own directory.",
+    "Run from the repository root: python3 src/eng/check-docs.py",
+    "Every waiver names its files, the check, and the reason."
+  ],
+  "app_folders": [],
+  "waivers": []
+}

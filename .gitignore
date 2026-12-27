@@ -1,0 +1,24 @@
+# Site build output (the site is always built to a folder outside the checkout; these are for mistakes)
+site/
+build-site/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Skeleton left by the standards script
+README.template.md
+
+# Local assistant notes and settings stay out of the repository
+CLAUDE.md
+.claude/
+
+# ROM images, disk images and scanned manuals are never committed here: they belong to their owners
+*.rom
+*.adf
+*.adz
+*.dms
+*.ipf
+*.hdf
+*.scp
