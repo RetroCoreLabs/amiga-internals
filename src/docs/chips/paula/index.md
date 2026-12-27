@@ -365,7 +365,7 @@ Besides the manual there are three good sources for this part:
 
 - **Circuit study:** [Inside Paula's Floppy Controller, Part I](https://www.techtravels.org/wp-content/uploads/2026/08/Inside_Paulas_Floppy_Controller_Part_I.pdf) (Keith Monahan, revised edition, September 2026), worked out from the opened chip, an 8364 R7. It is called "the circuit study" below, with its section numbers.
 - **Measurement:** [From Flux to Filenames](https://www.techtravels.org/?p=2618), the same author's logic analyser run on a PAL Amiga 500 with Kickstart 1.3. The disk came from a drive replacement that plays an image, not from a magnetic disk.
-- **Emulator tests:** Kickstart 1.3 and 3.1.4 with their own Workbench disks, run in an emulator that works as this section says, with two exceptions: there the bit counter keeps running when a read starts without WORDSYNC, and a write always uses 2 microsecond bits. The two Kickstarts do not depend on either. The tests are marked as such.
+- **Emulator tests:** Kickstart 1.3 and 3.1.4 with their own Workbench disks, run in an emulator that works as this section says. The two Kickstarts also start when the bit counter keeps running at the start of a read without WORDSYNC, and when a write always uses 2 microsecond bits, so they prove nothing about those two points. The tests are marked as such.
 
 ### The way of a word
 
