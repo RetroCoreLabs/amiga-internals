@@ -55,6 +55,8 @@ Eight byte registers, 8 bytes apart. A write works like the Amiga's own INTENA: 
 
     The registers answer to the low 8 address bits, so they repeat every 256 bytes in $F60000-$F6FFFF.
 
+    WinUAE starts the PowerPC when bit $10 of RESET goes from 0 to 1, not because it is 1. An emulator that only looks at the level would start it at power-on, before there is a program for it: [WinUAE, cpuboard.cpp lines 1463 to 1467](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L1463-L1467).
+
     Source: [WinUAE, cpuboard.cpp lines 53 to 64](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L53-L64), [WinUAE, cpuboard.cpp lines 1236 to 1241](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L1236-L1241) and [WinUAE, cpuboard.cpp lines 1438 to 1442](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L1438-L1442); [NetBSD, p5reg.h lines 37 to 51](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amigappc/amigappc/p5reg.h#L37-L51); [Linux 2.6.22, amigappc.h lines 39 to 46](https://github.com/torvalds/linux/blob/7dcca30a32aadb0520417521b0c44f42d09fe05c/include/asm-ppc/amigappc.h#L39-L46). The three agree on every offset that they name.
 
 ### Bits
@@ -94,7 +96,9 @@ Not known: how many clocks each wait state bit adds. A measurement on a card wou
 ### Unlock sequence
 
 !!! info "Not in the Commodore documents"
-    Write $60, then $50, then $30 to LOCK. SHADOW can now be written, and on the CyberStorm so can the flash ROM. Another value ($00 or $70) closes it again. NetBSD and Linux both write the three values as pairs out of the bits $40, $20 and $10: first the two highest, then the outer two, then the two lowest.
+    Write $60, then $50, then $30 to LOCK. SHADOW can now be written, and on the CyberStorm so can the flash ROM. Another value ($00 or $70) closes it again. NetBSD writes these three values as they are; Linux makes them from pairs of the bits $40, $20 and $10.
+
+    In WinUAE any write to LOCK that is not the next step ends the sequence, also a write that only changes bit 0.
 
     Bit 0 of LOCK is a lock between the processors. While it is cleared by one processor, the other cannot use memory, or stands still, until the first sets it again. WinUAE's authors were not sure which of the two it is.
 
@@ -180,7 +184,7 @@ What NetBSD does when the 68k has handed over, as an example of a PowerPC system
 4. Writes $FF to INT_LVL: no level asked for.
 5. Writes $03 to INT: the PowerPC gets the Amiga's interrupts, with levels.
 6. Writes $40, then $87, to IPL_EMU: interrupts on, nothing masked.
-7. Turns the instruction cache on first, the data cache after it. A remark in the code says the computer hangs with the other order.
+7. Turns the instruction cache on first, the data cache after it. A remark in the code says the computer hangs with the other order. ([NetBSD, locore.S lines 198 to 215](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amigappc/amigappc/locore.S#L198-L215))
 
 ## Memory at the top: $FFF00000
 
@@ -245,11 +249,13 @@ The slot for the graphics card is a PCI bus. The bridge between the processor bu
     |---|---|---|
     | $80000000 and up | varies | Memory of PCI cards on a G-REX |
     | $E0000000 | 16 MB + 128 KB | Permedia 2 on the graphics cards |
-    | $FFFA0000 | 64 KB | PCI I/O |
+    | $FFFA0000 | 64 KB (WinUAE: 128 KB) | PCI I/O |
     | $FFFC0000 | 128 KB | PCI configuration registers |
     | $FFFE0000 | 4 KB or 64 KB, by ROM version | The bridge's own registers |
 
     In the configuration area, the graphics card (CyberVision PPC or BlizzardVision PPC) is at offset 0. On a G-REX the first slot is at offset $1000, the second at $2000, the third at $4000: $1000 shifted left by the device number. Function 1 is $100 further. An address with no card behind it gives a bus error.
+
+    Order of the bytes: a 32-bit read at offset 0 gives the device number in the upper half and the maker in the lower half ($3D07104C on the graphics cards). A 16-bit read at 0 gives the device number, at 2 the maker: [NetBSD, p5pb.c lines 468 to 472](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/pci/p5pb.c#L468-L472).
 
     Source: [NetBSD, p5pbreg.h lines 32 to 84](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/pci/p5pbreg.h#L32-L84), [NetBSD, p5pb.c lines 339 to 363](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/pci/p5pb.c#L339-L363); [Programming the G-REX PCI bridge](https://wiki.netbsd.org/users/rkujawa/g-rex), section 2.
 
@@ -260,17 +266,17 @@ The bridge's own registers are 32 bits wide, $10 apart:
 !!! info "Not in the Commodore documents"
     | Offset | Write | Read |
     |---|---|---|
-    | $00 | Bit 1: 1 = big-endian PCI access | Bit 31: 1 = no PCI interrupt waiting. Bit 5: 1 = PCI interrupts off. Bit 1: big-endian |
+    | $00 | Bit 1: 1 = big-endian PCI access | Bit 31: 1 = no PCI interrupt waiting. Bit 5: 1 = PCI interrupts off. Bit 1: big-endian. On a G-REX also: bit 25 is always 1, bit 4: 1 = INT2 chosen, bit 2 = bit 0 of offset $20 |
     | $10 | Bit 0: 1 = interrupts come as INT2, 0 = INT6. Bit 1: 1 = interrupts off (G-REX) | Bit 0: interrupts on |
     | $30 | Bit 1: as bit 1 of offset $00 | 0 |
 
-    Source: [WinUAE, pci.cpp lines 1116 to 1163](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/pci.cpp#L1116-L1163), [WinUAE, pci.cpp lines 1192 to 1235](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/pci.cpp#L1192-L1235). For the graphics cards without a G-REX, WinUAE takes bit 0 of offset $10 as "interrupts on". That is how the NetBSD wiki page describes it too. NetBSD and Linux know offsets $00 and $10: [NetBSD, p5pbreg.h lines 62 to 69](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/pci/p5pbreg.h#L62-L69), [Linux 2.6.22, apus_pci.h lines 16 to 31](https://github.com/torvalds/linux/blob/7dcca30a32aadb0520417521b0c44f42d09fe05c/arch/ppc/platforms/apus_pci.h#L16-L31).
+    Source: [WinUAE, pci.cpp lines 1116 to 1163](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/pci.cpp#L1116-L1163), [WinUAE, pci.cpp lines 1192 to 1235](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/pci.cpp#L1192-L1235). For the graphics cards without a G-REX, WinUAE takes bit 0 of offset $10 as "interrupts on". **The sources disagree about the G-REX:** the NetBSD wiki page says that there, too, writing $01 to offset $10 turns the interrupts on, and that they always come as INT2. The table above follows WinUAE. NetBSD and Linux know offsets $00 and $10: [NetBSD, p5pbreg.h lines 62 to 69](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/pci/p5pbreg.h#L62-L69), [Linux 2.6.22, apus_pci.h lines 16 to 31](https://github.com/torvalds/linux/blob/7dcca30a32aadb0520417521b0c44f42d09fe05c/arch/ppc/platforms/apus_pci.h#L16-L31).
 
 With a ROM that knows the G-REX, each PCI area also shows up in the list of Autoconfig boards as maker 8512, product 101. The driver uses that list to find the memory range: [NetBSD, p5membar.c lines 55 to 117](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/pci/p5membar.c#L55-L117).
 
 ## Caches
 
-Neither manual says that the hardware keeps the caches of the two processors in step. Linux does not trust it: before a device reads memory it writes the PowerPC's data cache back line by line, and before the processor reads what a device wrote it throws the lines away. Source: [Linux 2.6.22, apus_setup.c lines 406 to 460](https://github.com/torvalds/linux/blob/7dcca30a32aadb0520417521b0c44f42d09fe05c/arch/ppc/platforms/apus_setup.c#L406-L460). An account of the PowerUP software says that both caches must be flushed at each change from one processor to the other: [Wikipedia, WarpOS](https://en.wikipedia.org/wiki/WarpOS).
+Neither manual says that the hardware keeps the caches of the two processors in step. Linux does not trust it: before a device reads memory it writes the PowerPC's data cache back line by line, and before the processor reads what a device wrote it writes changed lines back and then drops them (`dcbf` and `icbi` on each line). Source: [Linux 2.6.22, apus_setup.c lines 406 to 460](https://github.com/torvalds/linux/blob/7dcca30a32aadb0520417521b0c44f42d09fe05c/arch/ppc/platforms/apus_setup.c#L406-L460). An account of the PowerUP software says that both caches must be flushed at each change from one processor to the other: [Wikipedia, WarpOS](https://en.wikipedia.org/wiki/WarpOS).
 
 Not known: whether the PowerPC watches the 68k's bus cycles at all. A test on a card, one processor writing and the other reading a cached line, would settle it.
 
@@ -288,7 +294,7 @@ Not known: whether the PowerPC watches the 68k's bus cycles at all. A test on a 
 | Names of the logic chips on the cards and their equations | A photo that can be read, or a dump of the chips |
 | How the bus is shared, cycle by cycle, and which processor wins | A logic analyser on a card |
 | What the "aux" reset does, and IRQ bits $04 and $20 | Tests on a card |
-| The bridge register at offset $20 | WinUAE keeps bit 0 of it with no known effect; a test on a card |
+| What the bridge register at offset $20 is for | WinUAE keeps bit 0 of it. On a G-REX it reads back as bit 2 of offset $00. A test on a card would settle the rest |
 | Which Autoconfig bytes the card gives besides maker and product | A dump from a real card |
 
 ## Sources

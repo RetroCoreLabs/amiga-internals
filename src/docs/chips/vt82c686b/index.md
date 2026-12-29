@@ -47,7 +47,7 @@ All are at their usual PC addresses in PCI I/O space:
 | $3F8-$3FF, $2F8-$2FF | Serial ports 1 and 2. The VT8231 has only one |
 | $4D0, $4D1 | Edge or level for each interrupt input |
 
-Source: the data sheets, table "System I/O Map"; the AmigaOne's own list is [Linux, amigaone.dts lines 76 to 162](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/boot/dts/amigaone.dts#L76-L162).
+Source: the data sheets, table "System I/O Map" ($1F0, $170, $4D0 and $4D1 stand elsewhere in them); the AmigaOne's own list is [Linux, amigaone.dts lines 76 to 162](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/boot/dts/amigaone.dts#L76-L162).
 
 ## Set-up registers that matter
 
@@ -55,12 +55,16 @@ In the configuration space of function 0:
 
 | Offset 686 | Offset 8231 | What it does |
 |---|---|---|
-| $54 | $54 | Edge or level for the PCI interrupts A to D (bits 3 to 0) |
+| $54 | $54 | Edge (1) or level (0) for the PCI interrupts A to D (bits 3 to 0); 0 after reset. See the note below |
 | $55 bits 7-4 | the same | Interrupt number for PCI interrupt A |
 | $56 bits 3-0 | the same | For B |
 | $56 bits 7-4 | the same | For C |
 | $57 bits 7-4 | the same | For D |
 | $85 bit 1 | $50 bit 2 | 1 = the super I/O registers can be reached through ports $3F0 and $3F1 |
+
+The first U-Boot for the AmigaOne has the order in $54 the other way round, bit 0 for A and bit 3 for D (the link below). Which is right is not known; a test on a board would settle it. As long as all four are set alike it makes no difference.
+
+The super I/O part itself must also be turned on: $85 bit 0 on the 686, $50 bit 1 on the 8231. The ports $4D0 and $4D1 are off on the 686 until $47 bit 5 is set.
 
 An interrupt number of 0 means "off". Not allowed are 2, 8 and 13. Source: VT8231 data sheet, offsets 54 to 57; VT82C686A data sheet, offset 85; use on the AmigaOne: [U-Boot 2010.06, via686.c lines 104 to 149](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/via686.c#L104-L149).
 
@@ -73,6 +77,8 @@ Super I/O registers: write the register number to $3F0, then read or write $3F1.
 | $E6 | $F6 | Parallel base | $DE, port $378 |
 | $E7 | $F4 | Serial 1 base | $FE, port $3F8 |
 | $E8 | none | Serial 2 base | $BE, port $2F8 |
+
+The base values are those of the overview table. The longer descriptions in the same data sheets say 0, so the sheets disagree with themselves.
 
 Source: data sheets, "Super-I/O Configuration Registers"; the port bits: [QEMU, vt82c686.c lines 331 to 340](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/isa/vt82c686.c#L331-L340).
 
@@ -93,7 +99,7 @@ Source: VT8231 data sheet, function 4; [QEMU, vt82c686.c lines 55 to 73](https:/
 
 - Every part of the chip and all four PCI interrupts end at the two 8259 controllers. Their one output goes to the processor, or on the Pegasos II to the [MV64361](../mv64361/index.md).
 - IDE uses interrupts 14 and 15 when set to the old PC way.
-- USB and sound use the number that is written in their own "interrupt line" register (offset $3C). On most PCI chips that register is only a note. Here it does the routing.
+- USB and sound use the number that is written in their own "interrupt line" register (offset $3C). On most PCI chips that register is only a note. Here it does the routing. The value 15 means "off", not interrupt 15.
 
 !!! info "Not in the Commodore documents"
     Several sources may share one number; the input stays active as long as one of them is.
@@ -107,8 +113,8 @@ Function 5 plays sound from memory without the processor. Its ports are at base 
 
 | Offset | What it is |
 |---|---|
-| $00 | State of the play channel |
-| $01 | Start, stop, pause |
+| $00 | State of the play channel: bit 7 = active, bit 6 = paused, bit 3 = trigger waiting, bit 2 = stopped, bit 1 = end reached, bit 0 = mark reached |
+| $01 | Bit 7 = start, bit 6 = stop, bit 3 = pause |
 | $02 | Format: bit 7 = start again at the end, bit 5 = 16 bits, bit 4 = stereo, bit 1 and bit 0 = interrupt at the end and at a mark |
 | $04 | Address of the block list; reads give the place now playing |
 | $0C | How much is left of the block |

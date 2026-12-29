@@ -29,7 +29,16 @@ The processor sees PCI and the other parts through windows. Each window has a ba
     | 19 | Memory inside the chip | $268 | none, 256 KB |
     | 20 | The registers themselves | $068 | none, 64 KB |
 
-    A base register holds the top 16 bits of the address in its low bits. A size register holds the number of 64 KB steps, minus one. The PCI windows also have "remap" registers that give the address on the PCI bus; writing the base sets the remap to the same address unless bit 27 of register $000 is set.
+    A base register holds the address divided by 64 KB. For addresses of 32 bits that is the top 16 bits; QEMU keeps 20 bits, for an address of 36 bits. A size register holds the number of 64 KB steps, minus one. The PCI windows also have "remap" registers that give the address on the PCI bus; writing the base sets the remap to the same address unless bit 27 of register $000 is set.
+    
+    | PCI window | Remap register, bus 0 | Remap register, bus 1 |
+    |---|---|---|
+    | I/O | $0F0 | $108 |
+    | Memory 0 | $0F8, upper half $320 | $110, upper half $340 |
+    | Memory 1 | $100, upper half $328 | $118, upper half $348 |
+    | Memory 2 | $2F8, upper half $330 | $310, upper half $350 |
+    | Memory 3 | $300, upper half $338 | $318, upper half $358 |
+
     Source: [QEMU, mv643xx.h lines 22 to 101](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv643xx.h#L22-L101), [QEMU, mv64361.c lines 234 to 352](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L234-L352), [QEMU, mv64361.c lines 696 to 757](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L696-L757).
 
 The registers are little-endian: [QEMU, mv64361.c lines 829 to 835](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L829-L835).
@@ -42,7 +51,7 @@ The registers are little-endian: [QEMU, mv64361.c lines 829 to 835](https://gith
     | PCI 0 | $CF8 | $CFC | $C34 |
     | PCI 1 | $C78 | $C7C | $CB4 |
 
-    The chip itself is device 0 on both buses.
+    The chip itself is device 0 on both buses, maker $11AB, device $6460. QEMU answers interrupt acknowledge only on PCI 1.
     Source: [QEMU, mv643xx.h lines 451 to 456](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv643xx.h#L451-L456), [QEMU, mv64361.c lines 80 to 99](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L80-L99).
 
 ## Interrupts
@@ -69,6 +78,8 @@ The registers are little-endian: [QEMU, mv64361.c lines 829 to 835](https://gith
     | Two-wire bus | 37 |
     | Serial controller 0, 1 | 40, 41 |
     | Pins 0-7, 8-15, 16-23, 24-31 (for processor 0) | 56 to 59 |
+
+    Numbers that are not in the table (28, 39, 42 to 50, 60) are left out here; the first link below has the names of all.
 
     Source: [QEMU, mv64361.c lines 153 to 209](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L153-L209), [QEMU, mv64361.c lines 521 to 542](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L521-L542), [QEMU, mv643xx.h lines 889 to 896](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv643xx.h#L889-L896).
 

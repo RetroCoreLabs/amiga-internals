@@ -96,9 +96,9 @@ AmigaOS 4 had no driver for this SCSI port in 2015, so a SCSI disk works only un
 ## Processor details
 
 !!! info "Not in the Commodore documents"
-    - WinUAE runs the card as a "603ev" with $C0000000 in HID1.
+    - WinUAE runs the card as a "603ev" with $C0000000 in HID1, and its remark says that this means 4 times the bus clock. In the table of NetBSD the same value means 1.5 times, and $A0000000 means 4 times: [NetBSD, machdep.c lines 254 to 257](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amigappc/amigappc/machdep.c#L254-L257). The two disagree; the user manual of the 603e would settle it.
       Source: [WinUAE, ppc.cpp lines 507 to 526](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ppc/ppc.cpp#L507-L526).
-    - A RESET instruction on the 68k also resets the processor itself from outside.
+    - A RESET instruction on the 68k apparently also resets the processor itself from outside (the source is not sure).
       Source: [WinUAE, winuaechangelog.txt line 2649](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L2649).
     - Zorro III cards cannot be used with this card on an Amiga 1200.
       Source: [WinUAE, winuaechangelog.txt lines 7852 to 7853](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7852-L7853).

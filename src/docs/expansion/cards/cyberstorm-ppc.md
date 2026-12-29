@@ -59,7 +59,7 @@ flowchart LR
     | $80000000 and up | PCI memory with a G-REX; $E0000000 with a CyberVision PPC |
     | $F00000-$F3FFFF | Flash ROM (128 KB, seen twice) |
     | $F40000 | 53C770 registers |
-    | $F41000-$F42FFF | 8 KB of RAM inside the 53C770 for its programs |
+    | $F41000-$F41FFF | 4 KB of RAM inside the 53C770 for its programs (by the chip's data manual; WinUAE has 8 KB, up to $F42FFF) |
     | $F60000 | Control registers |
     | $FFF00000-$FFF7FFFF | The top of card RAM once more, for the PowerPC's vectors |
     | $FFFA0000, $FFFC0000, $FFFE0000 | PCI I/O, PCI configuration, PCI bridge |
@@ -79,7 +79,7 @@ Source: Amiga Hardware Database.
 
 | Machine | Setting | Source |
 |---|---|---|
-| Amiga 4000 | Jumpers J100 and J104 on "EXT": the clocks come from the card | Manual |
+| Amiga 4000 | The two clock jumpers on "EXT": the clocks come from the card. The manual names them J100 and J104 for the Amiga 4000T only | Manual |
 | Amiga 3000 | BRDCLK on EXT, CPUCLK on INT, QUADCLK on EXT | Manual |
 | Amiga 3000 | The processor slot has no INT2 line. The PowerPC and the SCSI chip need it, so a wire has to be put between two pins under the main board | Manual; the database says the same of the SCSI chip |
 
@@ -107,7 +107,7 @@ The [NCR 53C710 page](../../chips/ncr53c710/index.md) tells how this family of c
 The processor's version register has 9 or 10 in its upper half on a 604e: [NetBSD, machdep.c lines 279 to 296](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amigappc/amigappc/machdep.c#L279-L296).
 
 !!! info "Not in the Commodore documents"
-    The start program in the flash ROM switches on the 68k's memory management unit and moves $EA0000-$EFFFFF to another place. The remark in the source names the CyberStorm PPC, but the line under it tests for the BlizzardPPC, so it is not certain which card it is true for.
+    The start program in the flash ROM switches on the 68k's memory management unit and moves $EA0000-$EFFFFF to another place. The remark in the source names the CyberStorm PPC, but the line under it tests for the BlizzardPPC. The change log also names the BlizzardPPC: [WinUAE, winuaechangelog.txt lines 7986 to 7987](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7986-L7987). So it holds for that card. Whether it holds for the CyberStorm PPC is not known.
     Source: [WinUAE, expansion.cpp lines 2417 to 2419](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L2417-L2419).
 
     The code in the flash ROM uses instructions that only a 68040 or 68060 has.

@@ -52,7 +52,7 @@ Where to get them:
 | Version | When | Machines |
 |---|---|---|
 | Pre-release | April 2004 | AmigaOne, for developers |
-| 4.0 | December 2006 | AmigaOne; December 2007 for the classic cards |
+| 4.0 | December 2006 | AmigaOne; November 2007 for the classic cards |
 | 4.1 | September 2008 | AmigaOne, Sam440ep, later the others |
 | 4.1 Final Edition, Update 3 | 18 October 2025 | All |
 
@@ -134,7 +134,7 @@ It needs an Amiga 1200, 3000 or 4000 with a CyberStorm PPC or BlizzardPPC and ab
 
 ## MorphOS
 
-- On the **classic cards**: versions up to 1.4.5, February 2006. Free. Without registering, which is also free, it slows down after each two hours. It starts from a running AmigaOS 3 and uses parts of it.
+- On the **classic cards**: versions up to 1.4.5 (Wikipedia gives August 2005 in its table and February 2006 in its text). Free. Without registering, which is also free, it slows down after each two hours. It starts from a running AmigaOS 3 and uses parts of it.
 - On **whole machines**: version 2.0 (2008) and later. The newest is 3.22, December 2026. The [MorphOS site](https://morphos-team.net/) gives a CD image free of charge. Without a licence it has all functions, but slows down after 30 minutes until the next restart. A licence is for one computer.
 
 Source: [Wikipedia, MorphOS](https://en.wikipedia.org/wiki/MorphOS); [MorphOS questions and answers](https://morphos-team.net/faq).
@@ -159,11 +159,11 @@ Linux is the best first system for testing a new machine: it is free, its source
 
 | Emulator | Machine | What runs |
 |---|---|---|
-| WinUAE, FS-UAE | Classic Amiga with CyberStorm PPC or BlizzardPPC | AmigaOS 4.1: [WinUAE, winuaechangelog.txt line 341](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L341). WarpOS seemed to work from the first version on: [WinUAE, winuaechangelog.txt line 7949](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7949). MorphOS was not checked |
+| WinUAE, FS-UAE | Classic Amiga with CyberStorm PPC or BlizzardPPC | AmigaOS 4.1: [WinUAE, winuaechangelog.txt line 341](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L341). WarpOS seemed to work from the first version on: [WinUAE, winuaechangelog.txt line 7949](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7949). A later version made PowerUP work as well: [WinUAE, winuaechangelog.txt line 7900](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7900). MorphOS was not checked |
 | QEMU `amigaone`, from version 8.2 | AmigaOne XE | AmigaOS 4, Linux |
 | QEMU `pegasos2`, from version 6.1 for MorphOS, 8.0 for AmigaOS | Pegasos II | AmigaOS 4, MorphOS, Linux |
 | QEMU `pegasos1`, from version 10.2 | Pegasos I | MorphOS, Linux |
-| QEMU `sam460ex`, from version 3.0 for AmigaOS | Sam460ex | AmigaOS 4. MorphOS has not started since version 8.2 |
+| QEMU `sam460ex`, from version 3.0 for AmigaOS | Sam460ex | AmigaOS 4. MorphOS starts only with older versions: the page used here recommends one before 8.1, because the fault is also in late versions of 8.1 |
 | QEMU `mac99` | Apple PowerMac G4 | MorphOS, with faults in USB and network |
 | Emu68, for the PiStorm card | Classic Amiga | PowerPC work started in February 2026, not usable yet ([Generation Amiga](https://www.generationamiga.com/2026/02/11/emu68-alpha-update-marks-major-step-forward-in-emulator-performance/)) |
 

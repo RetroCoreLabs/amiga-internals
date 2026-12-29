@@ -19,8 +19,8 @@ The address of every PCI area, and the registers of the bridge, are on the page 
 | PCI clock | 25 MHz | 25 MHz |
 | Interlaced modes | None | None |
 | Monitor plug | 15-pin | 15-pin |
-| Shutter glasses plug | 3-pin mini DIN, revision 1.1 only | 4-pin |
-| Autoconfig | Maker 8512, product 68 | Not listed |
+| Shutter glasses plug | 3-pin mini DIN, revision 1.1 only | 4-pin by the database, 3-pin mini DIN by the manual |
+| Autoconfig | Maker 8512, product 68 by the database. The NetBSD wiki says that older flash ROMs make no entry, and that one that knows the G-REX lists the card as 8512, product 101 | Not listed in the database |
 
 Source: Amiga Hardware Database, [CyberVision PPC](https://amiga.resource.cx/exp/cybervisionppc) and [BlizzardVision PPC](https://amiga.resource.cx/exp/blizzardvision). The converter being inside the chip is from the TVP4020 manual.
 
@@ -112,7 +112,7 @@ All run PCI at 33 MHz and give the cards 1.76 GB of address space. All need new 
 The writer of the NetBSD driver passes on a rumour that most G-REX 4000T boards were called back because of a hardware fault. No proof was found. Source: [NetBSD wiki](https://wiki.netbsd.org/users/rkujawa/g-rex).
 
 !!! info "Not in the Commodore documents"
-    WinUAE maps the G-REX like this: PCI memory from $80000000, PCI I/O at $FFFA0000, configuration at $FFFC0000, bridge registers at $FFFE0000. The graphics card answers at the start of the configuration area, slot 1 at $1000, slot 2 at $2000 and so on.
+    WinUAE maps the G-REX like this: PCI memory from $80000000, PCI I/O at $FFFA0000, configuration at $FFFC0000, bridge registers at $FFFE0000. The graphics card answers at the start of the configuration area, slot 1 at $1000, slot 2 at $2000, slot 3 at $4000, each next one at twice the offset.
     Source: [WinUAE, pci.cpp lines 2144 to 2204](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/pci.cpp#L2144-L2204).
 
 ## Not known
