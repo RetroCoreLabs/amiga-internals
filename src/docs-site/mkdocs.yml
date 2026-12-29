@@ -8,6 +8,8 @@ nav:
       - "Overview": machines/a1000/index.md
     - "Amiga 1200":
       - "Overview": machines/a1200/index.md
+    - "AmigaOne A1222 and A1222+":
+      - "Overview": machines/a1222/index.md
     - "Amiga 2000":
       - "Overview": machines/a2000/index.md
     - "Amiga 3000":
@@ -18,6 +20,22 @@ nav:
       - "Overview": machines/a500/index.md
     - "Amiga 600":
       - "Overview": machines/a600/index.md
+    - "AmigaOne SE, XE and Micro-A1":
+      - "Overview": machines/amigaone/index.md
+    - "AmigaOne X1000":
+      - "Overview": machines/amigaone-x1000/index.md
+    - "AmigaOne X5000 and X3500":
+      - "Overview": machines/amigaone-x5000/index.md
+    - "Pegasos I and II":
+      - "Overview": machines/pegasos/index.md
+    - "Amigas with a PowerPC":
+      - "Overview": machines/powerpc/index.md
+      - "Other boards: Efika, Mirari and Apple computers": machines/powerpc/other-boards.md
+      - "Software for the PowerPC Amigas": machines/powerpc/software.md
+    - "Sam440ep and Sam440ep-flex":
+      - "Overview": machines/sam440ep/index.md
+    - "Sam460ex and its family":
+      - "Overview": machines/sam460ex/index.md
   - "Chip sets":
     - "Overview": chipsets/index.md
     - "AGA, the advanced graphics set": chipsets/aga.md
@@ -35,6 +53,8 @@ nav:
       - "Copper": chips/agnus/copper.md
     - "Amber":
       - "Overview": chips/amber/index.md
+    - "Articia S":
+      - "Overview": chips/articia-s/index.md
     - "Budgie":
       - "Overview": chips/budgie/index.md
     - "Buster":
@@ -56,6 +76,8 @@ nav:
       - "Overview": chips/mc68000-family/index.md
     - "MSM6242B clock chip":
       - "Overview": chips/msm6242b/index.md
+    - "Marvell MV64361":
+      - "Overview": chips/mv64361/index.md
     - "NCR 53C710":
       - "Overview": chips/ncr53c710/index.md
     - "Paula":
@@ -64,11 +86,14 @@ nav:
       - "Overview": chips/ramsey/index.md
     - "RP5C01A clock chip":
       - "Overview": chips/rp5c01a/index.md
+    - "VIA VT82C686B and VT8231":
+      - "Overview": chips/vt82c686b/index.md
     - "WD33C93, DMAC and SDMAC":
       - "Overview": chips/wd33c93/index.md
   - "Components":
     - "Overview": components/index.md
     - "Battery clock": components/battery-clock.md
+    - "Chip memory above 2 MB": components/chip-memory-above-2mb.md
     - "Clocks and timing": components/clocks-and-timing.md
     - "Floppy drive": components/floppy-drive.md
     - "Hard disk: the IDE port": components/hard-disk-ide.md
@@ -102,8 +127,13 @@ nav:
       - "A2232 serial card": expansion/cards/a2232.md
       - "A2410 graphics card": expansion/cards/a2410.md
       - "A501 memory and clock card": expansion/cards/a501.md
+      - "BlizzardPPC 603e and 603e+": expansion/cards/blizzard-ppc.md
+      - "CyberStorm PPC": expansion/cards/cyberstorm-ppc.md
+      - "CyberVision PPC, BlizzardVision PPC and G-REX": expansion/cards/cybervision-ppc.md
       - "Memory cards (A2058, A2052 and similar)": expansion/cards/memory-cards.md
+      - "Other PowerPC cards for the classic Amigas": expansion/cards/pci-powerpc.md
       - "NE2000-type Ethernet cards in the card slot": expansion/cards/pcmcia-ne2000.md
+      - "PowerUP card logic (phase5)": expansion/cards/powerup-logic.md
   - "File formats":
     - "Overview": file-formats/index.md
     - "ADF": file-formats/adf.md

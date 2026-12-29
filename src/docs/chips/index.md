@@ -20,6 +20,7 @@ One folder per chip. The chip's own page describes what is common to all its ver
 - [Copper](agnus/copper.md)
 - [Agnus](agnus/index.md)
 - [Amber](amber/index.md)
+- [Articia S](articia-s/index.md)
 - [Budgie](budgie/index.md)
 - [Buster](buster/index.md)
 - [8520 CIA](cia-8520/index.md)
@@ -29,12 +30,14 @@ One folder per chip. The chip's own page describes what is common to all its ver
 - [Gary](gary/index.md)
 - [Gayle](gayle/index.md)
 - [Keyboard processor](keyboard-controller/index.md)
+- [Marvell MV64361](mv64361/index.md)
 - [Motorola 68000 family](mc68000-family/index.md)
 - [MSM6242B clock chip](msm6242b/index.md)
 - [NCR 53C710](ncr53c710/index.md)
 - [Paula](paula/index.md)
 - [RAMSEY](ramsey/index.md)
 - [RP5C01A clock chip](rp5c01a/index.md)
+- [VIA VT82C686B and VT8231](vt82c686b/index.md)
 - [WD33C93, DMAC and SDMAC](wd33c93/index.md)
 
 Not written yet: Akiko.

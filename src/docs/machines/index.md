@@ -24,5 +24,13 @@ One folder per model. The model's own page gives the whole machine at a glance; 
 - [Amiga 4000](a4000/index.md)
 - [Amiga 500](a500/index.md)
 - [Amiga 600](a600/index.md)
+- [Amigas with a PowerPC](powerpc/index.md)
+- [AmigaOne A1222 and A1222+](a1222/index.md)
+- [AmigaOne SE, XE and Micro-A1](amigaone/index.md)
+- [AmigaOne X1000](amigaone-x1000/index.md)
+- [AmigaOne X5000 and X3500](amigaone-x5000/index.md)
+- [Pegasos I and II](pegasos/index.md)
+- [Sam440ep and Sam440ep-flex](sam440ep/index.md)
+- [Sam460ex and its family](sam460ex/index.md)
 
 Not written yet: CDTV and CD32.
