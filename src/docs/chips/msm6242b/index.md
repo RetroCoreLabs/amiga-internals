@@ -138,7 +138,7 @@ To change between 12-hour and 24-hour mode: register F = `5` or `1` (REST = 1 wi
 
 !!! info "Not in the Commodore documents"
     - Of register D only bits 3 and 0 (30 sec ADJ and HOLD) keep a written value.
-    - The year digits hold the year minus 1900, and the tens register is used as a plain 4-bit number: 1999 is tens 9, ones 9; 2000 is tens 10 (`$A`), ones 0; 2025 is tens 12 (`$C`), ones 5. Some add-on boards store the year as two normal digits (2000 = 0, 0) instead.
+    - The year digits hold the year minus 1900, and the tens register is used as a plain 4-bit number: 1999 is tens 9, ones 9; 2000 is tens 10 (`$A`), ones 0; 2025 is tens 12 (`$C`), ones 5. Measured with `SetClock` of Workbench 1.3 in the RetroCore emulator: it writes and reads the year this way, and reads the plain digits 2 and 6 as 1978 (see the [A501](../../expansion/cards/a501.md)). Some add-on boards store the year as two normal digits (2000 = 0, 0) instead.
 
     Source: [WinUAE, rtc.cpp lines 14 to 86](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rtc.cpp#L14-L86), [WinUAE, a2091.cpp line 4660](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L4660).
 
