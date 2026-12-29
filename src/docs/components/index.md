@@ -15,6 +15,7 @@ How the parts of the board work together, and the things that plug into it. A ch
 - [Keyboard layouts by country](keyboard-countries.md)
 - [Memory access slots](memory-access-slots.md)
 - [Memory map](memory-map.md)
+- [Chip memory above 2 MB](chip-memory-above-2mb.md)
 - [Mouse and joystick](mouse-and-joystick.md)
 - [Parallel port](parallel-port.md)
 - [Power and connectors](power-and-connectors.md)

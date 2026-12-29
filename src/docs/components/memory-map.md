@@ -86,6 +86,8 @@ So on a board with the 8370 or 8371 the "upper 512 KB" bank is memory the proces
 
     Source: [WinUAE, memory.cpp lines 2538 to 2568](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2538-L2568).
 
+No real Amiga has more than 2 MB of chip RAM. How emulators offer 4 and 8 MB: [Chip memory above 2 MB](chip-memory-above-2mb.md).
+
 ## Slow RAM
 
 Slow RAM is memory at `$C00000` that only the processor uses, but that is wired to the same memory control as chip RAM. When the custom chips hold the chip memory bus, the processor has to wait for slow RAM as well. That is why it is called slow. Source: Amiga Hardware Reference Manual, chapter 1, "Amiga Memory System" ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node0005.html)); A500/A2000 Technical Reference Manual, section 1, "Internal RAM Expansion on the A500".
