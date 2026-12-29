@@ -294,16 +294,15 @@ flowchart TD
     RDSK -- rdb_DriveInit --> DINIT
     PART1 -.-> P1
     PART2 -.-> P2
-    style RDSK fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style BADB fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style PART1 fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style PART2 fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style FSHD fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style LSEG1 fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style LSEG2 fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style DINIT fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style P1 fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style P2 fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
+    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    class RDSK cpu
+    class BADB stop
+    class PART1,PART2,P1,P2 disk
+    class FSHD,LSEG1,LSEG2,DINIT chip
 ```
 
 The include file advises keeping all these blocks in the first cylinders, outside every partition, because formatting a partition overwrites its reserved blocks.

@@ -20,14 +20,15 @@ flowchart LR
     DRIVE -- "read bits" --> PAULA
     PAULA -- "write bits" --> DRIVE
     PAULA <--> AGNUS <--> RAM
-    style CPU fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style CIAB fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style CIAA fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style FLAG fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style PAULA fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style AGNUS fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style RAM fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style DRIVE fill:#FFF3E0,stroke:#E65100,color:#E65100
+
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
+    class CPU cpu
+    class CIAB,CIAA,FLAG,PAULA,AGNUS chip
+    class RAM mem
+    class DRIVE disk
 ```
 
 ## Registers used

@@ -74,14 +74,13 @@ flowchart TD
     E --> F["Emulator run: format two PFS3<br/>partitions and copy the tree in"]
     F --> G["AmigaVision.hdf"]
     G --> H["Packages per machine"]
-    style A fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style B fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style C fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style D fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style E fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style F fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style G fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style H fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+
+    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    class A,C,E,G,H disk
+    class B mem
+    class D,F cpu
 ```
 
 ### Where the titles come from

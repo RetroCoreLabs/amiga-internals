@@ -27,16 +27,14 @@ flowchart LR
     L6 --> R
     R --> P
 
-    style S1 fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style S2 fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style A fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style B fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style X2 fill:#E0F2F1,stroke:#00695C,color:#00695C
-    style X6 fill:#E0F2F1,stroke:#00695C,color:#00695C
-    style L2 fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style L6 fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style R fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style P fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
+    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    class S1,S2,A,B,R chip
+    class X2,X6 bus
+    class L2,L6 stop
+    class P cpu
 ```
 
 All hardware interrupts are collected by Paula and turned into six of the seven levels of the 68000. Paula drives the three priority lines IPL0*, IPL1*, IPL2* (pins 13-15). It has three interrupt inputs: INT2* (pin 16), INT3* (pin 17) and INT6* (pin 18). Source: Amiga Hardware Reference Manual, chapter 7, "Interrupts" ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node0160.html)); Appendix J, Paula pins ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node023d.html)).

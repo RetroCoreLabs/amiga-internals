@@ -170,16 +170,13 @@ flowchart LR
     LF --> F[Fill]
     F --> Z[Zero flag]
     F --> D[Destination D word]
-    style A fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style B fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style C fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style M fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style SA fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style SB fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style LF fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style F fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style Z fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style D fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    class A,B,C,D mem
+    class M,SA,SB,LF,F chip
+    class Z act
 ```
 
 Source: HRM chapter 6, "Blitter Key Points" ([node012D](https://amigadev.grimore.org/Hardware_Manual_guide/node012d.html)) and "Blitter Block Diagram" ([node012C](https://amigadev.grimore.org/Hardware_Manual_guide/node012c.html)).

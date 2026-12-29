@@ -51,16 +51,14 @@ flowchart TD
     D --> CH
     C --> H
 
-    style X fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style M fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style D fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style C fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style Q fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style E fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style CPU fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style CH fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style CIA fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style H fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    class X act
+    class M,D,C,Q,E bus
+    class CPU cpu
+    class CH,CIA,H chip
 ```
 
 ## The clock lines on the board

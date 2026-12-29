@@ -65,13 +65,14 @@ flowchart TD
     L --> D
     D --> O
 
-    style P fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style K fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style I fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style L fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style C fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style D fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style O fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
+    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
+    class P,K,I,L stop
+    class C cpu
+    class D chip
+    class O disk
 ```
 
 The reset line of the board is one wire shared by the 68000 reset pin, the reset pins of Agnus (pin RES* or RST*), Paula (RES*) and both 8520s (RES), the expansion connector (pin 53, RST) and, buffered, the outside connectors. The 68000 can both be reset by it and drive it. Source: Amiga Hardware Reference Manual, Appendix J pin lists ([Agnus](https://amigadev.grimore.org/Hardware_Manual_guide/node023b.html), [Paula](https://amigadev.grimore.org/Hardware_Manual_guide/node023d.html)), Appendix E, expansion connector ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node00fe.html)); A500/A2000 Technical Reference Manual, section 3.4, "System Reset".

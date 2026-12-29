@@ -17,18 +17,21 @@ flowchart TD
     F -- no --> H{"A card offered a boot device?"}
     H -- yes --> P["Boot routine of that card is run"]
     H -- no --> W["Picture asking for a Workbench disk"]
-    style R fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style C fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style T fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style O fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style X fill:#E0F2F1,stroke:#00695C,color:#00695C
-    style D fill:#E0F2F1,stroke:#00695C,color:#00695C
-    style M fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style F fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style H fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style B fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style P fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style W fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
+
+    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
+    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
+    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
+    class R stop
+    class C,T,M cpu
+    class O mem
+    class X,D,P bus
+    class F,H act
+    class B disk
+    class W out
 ```
 
 ## 1. What the hardware does at reset

@@ -15,15 +15,15 @@ flowchart LR
     FR --> JR["Right audio plug"]
     LED["CIA-A PA1, power light"] -.->|"filter in or out"| FL
     LED -.-> FR
-    style RAM fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style AG fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style P fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style CPU fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style FL fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style FR fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style JL fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style JR fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style LED fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
+
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
+    class RAM mem
+    class AG,P,LED,FL,FR chip
+    class CPU cpu
+    class JL,JR out
 ```
 
 ## Registers
@@ -227,12 +227,12 @@ stateDiagram-v2
     s011 --> s000: period over, DMA off, interrupt bit still set
     s001 --> s000: DMA turned off
     s101 --> s000: DMA turned off
-    classDef idle fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    classDef wait fill:#FFF3E0,stroke:#E65100,color:#E65100
-    classDef play fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    class s000 idle
-    class s001,s101 wait
-    class s010,s011 play
+    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
+    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
+    class s000 bus
+    class s001,s101 act
+    class s010,s011 out
 ```
 
 | From | To | When | What the channel does |
@@ -430,12 +430,13 @@ flowchart LR
     B --> C["3. Coupling:<br/>22 uF into 1,390 ohm<br/>5.1 Hz"]
     C --> J["Audio jack"]
     L["Power light dim:<br/>transistor bridges the two 10K"] -.-> B
-    style P fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style A fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style B fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style C fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style J fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style L fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
+
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
+    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
+    class P chip
+    class A,B,C,L bus
+    class J out
 ```
 
 | Stage | Parts | Sum | Result |

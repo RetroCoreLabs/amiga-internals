@@ -24,15 +24,19 @@ flowchart LR
     LOG --> ROM
     LOG <--> SCSI
     LOG <--> PCI <--> GFX
-    style AMI fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style LOG fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style M68 fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style PPC fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style RAM fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style ROM fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style SCSI fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style PCI fill:#E0F2F1,stroke:#00695C,color:#00695C
-    style GFX fill:#FFF3E0,stroke:#E65100,color:#E65100
+
+    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
+    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
+    class AMI,PCI bus
+    class LOG chip
+    class PPC,M68 cpu
+    class RAM mem
+    class ROM,SCSI disk
+    class GFX out
 ```
 
 The drawing shows what can reach what. It was worked out from the registers and memory map below, not taken from a schematic.
@@ -139,14 +143,15 @@ flowchart TB
     MAS -- "0" --> CMP -- "level is higher" --> PPC
     LVL -- "INT bit 0 is 1" --> PPC
     IRQ --> P2 --> SRC
-    style SRC fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style MAS fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style M68 fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style CMP fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style PPC fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style LVL fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style IRQ fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style P2 fill:#E0F2F1,stroke:#00695C,color:#00695C
+
+    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
+    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    class SRC,P2 stop
+    class MAS,CMP act
+    class M68,PPC cpu
+    class LVL,IRQ chip
 ```
 
 !!! info "Not in the Commodore documents"

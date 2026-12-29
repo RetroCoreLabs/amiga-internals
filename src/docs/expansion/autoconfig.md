@@ -39,15 +39,15 @@ flowchart TD
     E --> G["Card answers nowhere and pulls /CFGOUT low"]
     F --> H["Next card in the chain answers at $E80000"]
     G --> H
-    style R fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style A fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style B fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style C fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style D fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style E fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style F fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style G fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style H fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
+
+    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
+    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    class R,E stop
+    class A,F,G,H bus
+    class B,D cpu
+    class C act
 ```
 
 Sources: Amiga Hardware Reference Manual, appendix K, [The Autoconfig Mechanism](https://amigadev.grimore.org/Hardware_Manual_guide/node02c7.html), [Zorro II Slot Control Signals](https://amigadev.grimore.org/Hardware_Manual_guide/node02a0.html), [Reset and Early Startup Operation](https://amigadev.grimore.org/Hardware_Manual_guide/node0171.html).

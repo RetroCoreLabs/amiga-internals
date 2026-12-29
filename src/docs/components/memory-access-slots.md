@@ -53,15 +53,17 @@ flowchart TD
     N -- no --> BX[Blitter gets the slot]
     N -- yes --> PX[Processor gets the slot]
     B -- no --> PX
-    style S fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style F fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style C fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style B fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style N fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style FX fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style CX fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style BX fill:#E0F2F1,stroke:#00695C,color:#00695C
-    style PX fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+
+    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
+    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    class S bus
+    class F,C,B,N act
+    class FX mem
+    class CX,BX chip
+    class PX cpu
 ```
 
 ## The fixed slots, as the manual's chart numbers them

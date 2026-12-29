@@ -385,15 +385,13 @@ flowchart LR
     SH --> BYT
     BUF <--> AG <--> RAM
     BUF --> OUT -- "DKWD*, DKWE" --> DR
-    style DR fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style SEP fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style SH fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style CMP fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style BYT fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style BUF fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style OUT fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style AG fill:#E0F2F1,stroke:#00695C,color:#00695C
-    style RAM fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+
+    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    class DR disk
+    class SEP,SH,CMP,BYT,BUF,OUT,AG chip
+    class RAM mem
 ```
 
 - Paula makes its own bit clock from the times between the pulses and keeps it in step with the disk. A cell with no pulse in it is a 0. The first bit of a word is its bit 15.

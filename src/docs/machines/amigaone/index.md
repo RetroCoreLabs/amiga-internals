@@ -56,15 +56,19 @@ flowchart LR
     NB <--> SB
     SB <--> PC
     SB -- "interrupt" --> CPU
-    style CPU fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style NB fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style RAM fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style ROM fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style AGP fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style PCI fill:#E0F2F1,stroke:#00695C,color:#00695C
-    style NET fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style SB fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style PC fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
+
+    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
+    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
+    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
+    class CPU cpu
+    class NB,SB chip
+    class RAM mem
+    class ROM disk
+    class AGP,PCI bus
+    class NET,PC out
 ```
 
 Not certain in the drawing: which chip the boot ROM is wired to. The first firmware has a name, XDPROM, for a bit in the Articia S that would put it on that chip's own 8-bit bus: [U-Boot 2010.06, articiaS.h lines 99 to 110](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.h#L99-L110). A schematic would settle it.

@@ -166,11 +166,13 @@ flowchart TD
     D --> E{Line = VSTOP?}
     E -- no --> D
     E -- yes --> B
-    style A fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style B fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style C fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style D fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style E fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
+
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    class A,B chip
+    class D mem
+    class C,E act
 ```
 
 The manual leaves out exactly when each step happens. The rule below fills that in.

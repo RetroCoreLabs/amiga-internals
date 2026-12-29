@@ -297,13 +297,13 @@ flowchart LR
     D --> E[Colour table, HAM, half-bright]
     E --> F[Red, green, blue pins]
     D --> G[CLXDAT]
-    style A fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    style B fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style C fill:#E0F7FA,stroke:#00838F,color:#00838F
-    style D fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    style E fill:#FFF3E0,stroke:#E65100,color:#E65100
-    style F fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    style G fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+
+    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
+    class A mem
+    class B,C,D,E,G chip
+    class F out
 ```
 
 !!! info "Not in the Commodore documents"
