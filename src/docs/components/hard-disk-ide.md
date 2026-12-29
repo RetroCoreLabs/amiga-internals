@@ -172,6 +172,7 @@ Commands seen on the port, Kickstart 3.1.4, one disk of 902 KB as drive 0:
 - **No rigid disk block in block 0:** the driver reads blocks 1, 2 and so on, one block for each command, up to and including block 15. It does not go further. That is the limit of 16 that `devices/hardblocks.h` gives.
 - **Read commands:** single blocks are read with $20 (READ SECTORS), runs of blocks with $C4 (READ MULTIPLE). In one start of Workbench 3.1.4 there were 143 of the first and 42 of the second.
 - **Block numbers:** when bit 9 of IDENTIFY word 49 is set, the driver gives 28-bit block numbers (LBA). If not, it sends $91 (INITIALIZE DEVICE PARAMETERS) and uses cylinder, head and sector.
+- **Kickstart 3.1 for the A1200 (40.68)** uses cylinder, head and sector also when the drive offers block numbers. It takes the size from the whole cylinders that IDENTIFY gives. With 16 heads of 63 sectors a disk image that is not a multiple of 1,008 blocks loses its end: AmigaDOS then reports "has a read error on disk block". Seen with a disk of 1,804 blocks; the same disk filled up to 2,016 blocks starts Workbench 3.1.
 - **Drive 1** is looked for after drive 0. With no drive 1 on the cable, one command $A1 (IDENTIFY PACKET DEVICE) to it was seen: right after the search when drive 0 had no rigid disk block, and some seconds later, in the middle of the start, when the system started from drive 0.
 
 ### Interrupt
