@@ -1,8 +1,10 @@
-# WHDLoad
+# WHDLoad: technical deep dive
 
 WHDLoad is a program for AmigaOS that runs games and demos from a hard disk when they were written to start from floppy disk and to take over the whole machine. This page says what it needs from the machine, what files an "install" is made of, how it takes the machine away from the operating system and gives it back, and what that asks of an emulator.
 
-Nearly everything here comes from the WHDLoad site, [whdload.de](https://whdload.de/), written by the author of WHDLoad. Each part names the page of that site it rests on; the full list is under [Sources](#sources). Where this page says **Measured**, the fact was read out of a file downloaded from that site on 26 December 2026.
+It is the third of three pages. [WHDLoad: introduction](whdload-1-introduction.md) says what WHDLoad is for and how it is used; [WHDLoad: how it works](whdload-2-how-it-works.md) explains it in pictures. This page has the exact numbers.
+
+Nearly everything here comes from the WHDLoad site, [whdload.de](https://whdload.de/), written by the author of WHDLoad. Each part names the page of that site it rests on; the full list is under [Sources](#sources). Where this page says **Measured**, the fact was read out of a file downloaded from that site on 26 or 28 December 2026.
 
 How an emulated Amiga can be set up to start an install is on the page [WHDLoad in an emulator](whdload-in-an-emulator.md).
 
@@ -37,9 +39,9 @@ Memory in more detail:
 
 - BaseMem is from `$2000` to `$200000` bytes (8 KiB to 2 MiB), in steps of `$1000`, and it is always the chip memory from address 0 up. (Autodoc, `ws_BaseMemSize`; "Features".)
 - ExpMem has no upper limit set by WHDLoad. (whdload.de, "Features".)
-- WHDLoad needs more than the title does. Whatever the operating system holds in the chip memory below BaseMem has to be saved somewhere else while the title runs, and with the Preload option the data files are held in memory too. The site's hint for the CD32 (2 MiB chip memory only) explains this. (whdload.de, "WHDLoadCD32", section "Hints".)
+- WHDLoad needs more than the title does. Whatever the operating system holds in the part of chip memory that becomes BaseMem has to be saved somewhere else while the title runs, and with the Preload option the data files are held in memory too. The site's hint for the CD32 (2 MiB chip memory only) explains this. (whdload.de, "WHDLoadCD32", section "Hints".)
 
-A hard disk as such is not named as a need. WHDLoad reads files through AmigaDOS, so any volume works. The site notes that WHDLoad reads in pieces larger than 1 MiB, which shows up wrong MaxTransfer and Mask settings of a partition as read errors. (whdload.de, "Bugs".)
+A hard disk as such is not named as a need. WHDLoad reads files through AmigaDOS, so any volume AmigaDOS can read should do (worked out, not stated by the site). The site notes that WHDLoad reads in pieces larger than 1 MiB, which shows up wrong MaxTransfer and Mask settings of a partition as read errors. (whdload.de, "Bugs".)
 
 There is a second build, WHDLoadCD32, for a plain CD32: 68020 only, no memory management unit, no fast memory, nothing is ever written. (whdload.de, "WHDLoadCD32".)
 
@@ -63,7 +65,7 @@ Data files may be packed with XPK; WHDLoad unpacks them when loading. Files WHDL
 
 ### The icon
 
-The icon is a normal Workbench project icon. "Programming WHDLoad" gives the rule: default tool `WHDLoad` and a tooltype `SLAVE=` with the name of the Slave. Every option of the next sections can be a tooltype.
+The icon is a normal Workbench project icon. "Programming WHDLoad" gives the rule: default tool `WHDLoad` and a tooltype `SLAVE=` with the name of the Slave. Most options can be tooltypes; the exceptions are named under [The options that matter](#the-options-that-matter).
 
 **Measured**, icon `Blastar.romicon` from the Blastar install: default tool `WHDLoad`; tooltypes `*** Colors = ROMIcon ***`, `SLAVE=Blastar.slave`, `PRELOAD`. The first one is a remark for the user and not an option.
 
@@ -78,6 +80,8 @@ A Slave is a normal AmigaDOS program file ("hunk" format) with two limits: it ha
 **Measured**, `Blastar.slave` (4,816 bytes): the file starts with the long words `$000003F3`, 0, 1, 0, 0, `$000004AB` (the hunk header: one hunk, `$4AB` long words), then `$000003E9`, `$000004AB` (a code hunk of that size). The Slave structure starts right after, at file offset `$20`. A reader should walk the hunk header and not trust the fixed offset `$20`, but with one hunk and no resident library names it always comes out as `$20`.
 
 ### Header structure
+
+![The 54 bytes of the Slave structure in rows of 16, coloured by use: identity, memory sizes, places of code and data, keys, Kickstart image, and texts for the start window.](../assets/whdload/slave-header.svg)
 
 The structure `WHDLoadSlave` is at the very start of the hunk. All numbers are big-endian. "Relative pointer" (RPTR) means a 16-bit number that is the distance in bytes from the start of this structure to the thing named; 0 means "not used". Offsets from the include file `whdload.i` of the developer package (fields in order, sizes added up); meanings from the Autodoc, "WHDLoad.Slave", STRUCTURE.
 
@@ -94,11 +98,11 @@ The structure `WHDLoadSlave` is at the very start of the hunk. All numbers are b
 | 28 | 2 | `ws_DontCache` | Relative pointer to an AmigaDOS name pattern. Files that match are not kept in memory. 0 for none |
 | 30 | 1 | `ws_keydebug` | Raw key code for "quit and write a memory dump". Since WHDLoad 17.0 the value is ignored and overwritten |
 | 31 | 1 | `ws_keyexit` | Raw key code to quit. WHDLoad overwrites it with the `QuitKey` option when that is given. Advised value `$59` (F10) |
-| 32 | 4 | `ws_ExpMem` | Size of ExpMem wanted, a multiple of `$1000`. WHDLoad writes the address of the memory back into this field before it starts the Slave. A negative size means "nice to have": if the memory cannot be had, the field is set to 0 |
+| 32 | 4 | `ws_ExpMem` | Size of ExpMem wanted, a multiple of `$1000`. A Kickstart image goes into ExpMem, so its size must be part of this number. WHDLoad writes the address of the memory back into this field before it starts the Slave. A negative size means "nice to have": if the memory cannot be had, the field is set to 0 |
 | 36 | 2 | `ws_name` | Relative pointer to the title's name |
 | 38 | 2 | `ws_copy` | Relative pointer to the copyright text: year, then owner |
 | 40 | 2 | `ws_info` | Relative pointer to more text (who made the install, version). May hold line feeds (`$0A`); the byte `$FF` is a line feed with half a line of extra space |
-| 42 | 2 | `ws_kickname` | Relative pointer to the name of the Kickstart image the Slave wants, such as `34005.a500`. WHDLoad puts `DEVS:Kickstarts/kick` in front. See [Kickstart images](#kickstart-images) |
+| 42 | 2 | `ws_kickname` | Relative pointer to the name of the Kickstart image the Slave wants, such as `34005.a500`. WHDLoad finds the file `DEVS:Kickstarts/kick34005.a500` from it. See [Kickstart images](#kickstart-images) |
 | 44 | 4 | `ws_kicksize` | Size of that Kickstart image in bytes |
 | 48 | 2 | `ws_kickcrc` | CRC16 of that Kickstart image. `$FFFF` means `ws_kickname` points to a list, see below |
 | 50 | 2 | `ws_config` | Relative pointer to a text that describes the buttons of the start window, see below |
@@ -117,13 +121,13 @@ How long the structure is depends on `ws_Version`. A reader must not read fields
 | 17 to 19 | `ws_config` | 52 |
 | 20 and up | `ws_MemConfig` | 54 |
 
-The name in `ws_kickname` is stored without the leading word `kick`: the Slave source `kick13.s` in the developer package stores `34005.a500`, and the WHDInfo example on the site shows `40063.a600`, `40068.a1200`, `40068.a4000`. WHDLoad puts `DEVS:Kickstarts/kick` in front to get the file name. (The Autodoc words this loosely: it says `DEVS:Kickstarts/` is put in front and gives `kick34005.A500` as the name. The source file is the one to follow.)
+The name in `ws_kickname` is stored without the leading word `kick`: the Slave source `kick13.s` in the developer package stores `34005.a500`, the Autodoc example for `resload_LoadKick` has the same name and calls it the "base name", and the WHDInfo example on the site shows `40063.a600`, `40068.a1200`, `40068.a4000`. So WHDLoad must put `DEVS:Kickstarts/kick` in front to get the file name (worked out from these three; no page says it). (The Autodoc words this loosely: it says `DEVS:Kickstarts/` is put in front and gives `kick34005.A500` as the name. The source file is the one to follow.)
 
 Several Kickstart images in one Slave (since WHDLoad 16.1): `ws_kickcrc` is `$FFFF`, and `ws_kickname` points to a table of pairs: a 16-bit CRC16, then a 16-bit relative pointer to a name. A CRC16 of 0 ends the table. WHDLoad takes the first image it finds with the right CRC16 and writes that CRC16 into `ws_kickcrc`.
 
 ### Flags (`ws_Flags`)
 
-Bit numbers from `whdload.i`; meanings from the Autodoc. Several flags only work when WHDLoad has moved the vector table (68010 or better, option `NoVBRMove` not set); they are marked "VBR".
+Bit numbers from `whdload.i`; meanings from the Autodoc. Several flags only work when WHDLoad has moved the vector table (68010 or better, option `NoVBRMove` not set); they are marked "VBR". An exception is passed on only when the title has put an address in that vector.
 
 | Bit | Value | Name | Meaning |
 |---|---|---|---|
@@ -146,7 +150,7 @@ Bit numbers from `whdload.i`; meanings from the Autodoc. Several flags only work
 
 ### The start window text (`ws_config`)
 
-A text of items split by `;`. Each item is `BW` (the ButtonWait switch) or `C1` to `C5` (the options Custom1 to Custom5) followed by `:type:label` and for some types `:more`. Types: `B` a yes/no box; `X` a yes/no box for one bit, with the bit number after the label; `L` a list of values split by commas; `M` a list stored in a range of bits, with `:low-high` after the list. (Autodoc, `ws_config`.)
+A text of items split by `;`. Each item is `BW` (the ButtonWait switch) or `C1` to `C5` (the options Custom1 to Custom5) followed by `:type:label` and for some types `:more`. `BW` can stand alone. Types: `B` a yes/no box; `X` a yes/no box for one bit, with the bit number after the label; `L` a list of values split by commas; `M` a list stored in a range of bits, with `:low-high` after the list. (Autodoc, `ws_config`.)
 
 ### Worked example
 
@@ -196,12 +200,132 @@ When WHDLoad calls `ws_GameLoader`, register A0 points to the table of its funct
 | 36 | GetFileSize | 84 | Delay (8) | 132 | VSNPrintF (18) |
 | 40 | DiskLoad | 88 | DeleteFile (8) | 136 | Log (18) |
 | 44 | DiskLoadDev (2) | 92 | ProtectSMC (10) | 140 | ReadJoyPort (19) |
+| | | | | 144 | Audio (21) |
 
-The Autodoc on the site also lists `resload_Audio`; it is not in the `whdload.i` of the package that was read, so its offset is not given here.
+The functions a Slave meets first, with their registers (Autodoc; `whdload.i`):
+
+| Function | In | Out |
+|---|---|---|
+| LoadFile | A0 name, A1 address | D0 size of the file, D1 AmigaDOS error |
+| SaveFile | D0 size, A0 name, A1 address | D0 success, D1 AmigaDOS error |
+| DiskLoad | D0 offset in bytes, D1 size in bytes, D2 disk number, A0 address | D0 success, D1 AmigaDOS error |
+| Patch | A0 patch list, A1 address of the program to change | Comes back only on success |
+| CRC16 | D0 size, A0 address | D0 the checksum. Used to tell the editions of a title apart |
+| Abort | On the stack: the reason code, then up to two more numbers | Never comes back. Called with `JMP`, not `JSR` |
+
+DiskLoad reads from the file `Disk.<number>`. An example from the Autodoc: offset 880 × 512, size 2 × 512, disk 1, address `$80000` loads blocks 880 and 881. A read beyond the end of the image gives an error. DiskLoad, LoadFile and Patch empty the processor caches before they return.
+
+![A floppy becomes the file Disk.1. Block 880 begins at byte 450,560, and DiskLoad copies two blocks from there to address $80000.](../assets/whdload/disk-image.svg)
+
+`resload_Audio` (since version 21) plays the music tracks of a CD title from packed sound files (`track01.<ending>` to `track99.<ending>`) on an added sound card that decodes them. Command in D0: 1 play, 2 stop, 3 status, 4 volume, 5 set a routine to call at the end. The files are found with the option `Audio`. Without that option, without such a card, or when the vector table cannot be moved (so on a 68000), the calls do nothing and return 0.
+
+Rules for all functions (Autodoc, "Overview"):
+
+- File names are relative to the data drawer: no `:`, and no `/` at the start, at the end or twice in a row.
+- D0, D1, A0 and A1 are destroyed, all other registers are kept. (The functions that keep more say so.)
+- Interrupts stay on while a function works.
+
+The CRC16 uses the polynomial `$8005` with the bits reversed (`$A001`) and starts from 0. **Measured** on three Kickstart images: it gives the values in the [table below](#kickstart-images).
 
 A Slave ends the title by calling Abort with a reason code. The codes, from `whdload.i`: −1 normal end, 1 read error, 2 write error, 5 debug (write a dump and quit), 6 list error, 7 disk image read error, 8 device read error, 9 wrong version of the title, 10 error in the operating system stand-in, 11 needs a 68020, 12 needs AGA, 13 needs NTSC, 14 needs PAL, 15 WHDLoad must be registered, 27 delete error, 43 fail with the Slave's own text. Started from the Shell, WHDLoad returns 0 for a good run, 5 when Preload was stopped with Esc, 10 when the Slave could not be started, 20 when memory ran out, and 100 plus the reason code when the Slave ended the title. (whdload.de, "Usage and Options", section "Usage".)
 
+## Patch lists
+
+A Slave changes its title with `resload_Patch`. A0 points to a patch list and A1 to the program in memory. The offsets in the list count from A1. `resload_PatchSeg` does the same for a program that AmigaDOS loaded in several pieces; there A1 holds the segment list as a BCPL pointer (the address divided by 4). (Autodoc, `resload_Patch`, `resload_PatchSeg`.)
+
+![The six bytes jsr $1A400 at $10560 are overwritten with jsr _load by the list entry PL_PS $560,_load. The code at _load in the Slave then calls resload_DiskLoad.](../assets/whdload/patching.svg)
+
+### How an entry is stored
+
+From the macros at the end of `whdload.i`. Every entry starts with a 16-bit command word:
+
+| Bits of the command word | Meaning |
+|---|---|
+| 15 | Set: the offset follows as 16 bits. Clear: it follows as 32 bits |
+| 14 | Set for the commands that have no offset at all: the conditions, ELSE and ENDIF |
+| 0 to 13 | The command number |
+
+Then come the offset and the data of the command. Where the data names a place in the Slave, it is a 16-bit distance from the start of the patch list. The word 0 ends the list.
+
+**Example.** `PL_PS $560,_load` is stored as `8003 0560 dddd`: command 3 with bit 15 set, the offset `$560`, and the distance from the start of the list to `_load`.
+
+### The commands
+
+The number is the place in the list of commands in `whdload.i`; "since" is the WHDLoad version named there. The first group has existed since version 10.
+
+| Number | Macro | What it writes at the offset | Since |
+|---|---|---|---|
+| 0 | `PL_END` | Nothing, ends the list | 10 |
+| 1 | `PL_R` | `RTS` (`$4E75`): the routine returns at once | 10 |
+| 2 | `PL_P` | `JMP` (`$4EF9`) to a place in the Slave | 10 |
+| 3 | `PL_PS` | `JSR` (`$4EB9`) to a place in the Slave | 10 |
+| 4 | `PL_S` | `BRA` (`$6000`): skip a number of bytes | 10 |
+| 5 | `PL_I` | `ILLEGAL` (`$4AFC`): stops if it is ever reached | 10 |
+| 6, 7, 8 | `PL_B`, `PL_W`, `PL_L` | A byte, word or long word | 10 |
+| 9 | `PL_A` | The address of another place in the same program | 11 |
+| 10 | `PL_PA` | The address of a place in the Slave | 14 |
+| 11 | `PL_NOP`, `PL_NOPS` | `NOP` (`$4E71`) over a number of bytes, or a number of `NOP`s | 14 |
+| 12 to 15 | `PL_C`, `PL_CB`, `PL_CW`, `PL_CL` | Zeros: a number of bytes, one byte, one word, one long word | 15 |
+| 16 | `PL_PSS` | `JSR` to the Slave, then `NOP`s | 16 |
+| 17 | `PL_NEXT` | Nothing. Goes on with another list | 16 |
+| 18, 19, 20 | `PL_AB`, `PL_AW`, `PL_AL` | Adds to a byte, word or long word | 16 |
+| 21 | `PL_DATA`, `PL_STR`, `PL_STR0` | A run of bytes or a text | 16 |
+| 22, 23, 24 | `PL_ORB`, `PL_ORW`, `PL_ORL` | Sets bits | 16.5 |
+| 25 | `PL_GA` | Nothing. Stores the address of the place in the Slave | 16.6 |
+| 26 | `PL_BKPT` | A stop that enters the monitor program | 16.9 |
+| 27 | `PL_BELL` | A stop that shows changing colours for a time | 16.9 |
+| 28 to 38 | `PL_IFBW`, `PL_IFC1` to `5`, `PL_IFC1X` to `5X` | The next entries only if `ButtonWait` or `Custom1` to `5` is set, or one bit of `Custom1` to `5` | 17.2 |
+| 39, 40 | `PL_ELSE`, `PL_ENDIF` | The other case, and the end of the condition | 17.2 |
+| 41, 42, 43 | `PL_VB`, `PL_VW`, `PL_VL` | A value read out of the Slave | 20 |
+| 44, 45, 46 | `PL_ANDB`, `PL_ANDW`, `PL_ANDL` | Clears bits | 20 |
+| 47 to 56 | `PL_IFC1EQ` to `5EQ`, `PL_IFC1RG` to `5RG` | Only if `Custom1` to `5` has one value, or lies in a range | 20 |
+| 57 to 62 | `PL_IFVB`, `PL_IFVW`, `PL_IFVL`, `PL_IFVBEQ`, `PL_IFVWEQ`, `PL_IFVLEQ` | Only if a value in the Slave is not 0, or has one value | 20 |
+
+The `EQ` and `RG` conditions look at the low word of the option only, and `RG` compares it as a signed number. Conditions can stand inside each other up to 31 deep. An unknown command makes WHDLoad show a message.
+
+## How a Slave is made
+
+"Programming WHDLoad" describes the simplest case, a title on one normal floppy with its own loader:
+
+1. Make the disk image with DIC and an icon with the tooltype `SLAVE=`.
+2. Read the boot block to find where on the disk the main program is and where in memory it goes.
+3. Write a Slave that loads that part with DiskLoad and starts it.
+4. Find the disk loader in the main program. A quick way is to look for the long word `$AAAAAAAA`, which loaders use when they decode the raw data of a floppy track.
+5. Work out which registers carry the track, the length and the address. Patch the loader so that it calls the Slave, and turn those numbers into an offset, a size and an address for DiskLoad.
+
+What usually comes on top (same page):
+
+| Matter | What is done |
+|---|---|
+| Several disks | The Slave keeps the disk number and changes it when the title looks for the next disk |
+| A disk format of its own | RawDIC with a small module made for the title |
+| High scores and saves | SaveFile into a file of their own. Writing into the disk image is advised against |
+| A few calls to AmigaOS | Replaced by `NOP`, or answered by the Slave |
+| Many calls to AmigaOS | A [Kickstart image](#kickstart-images) |
+| Addresses with something in the top 8 bits | Patched. They work only on a processor with 24 address lines |
+| `RTE` used as a jump with a self-made 6-byte frame | Patched. From the 68010 on the smallest frame has 8 bytes |
+
+### A real Slave, step by step
+
+`wildwestworld.asm` in the developer package is the source of the Slave for "Wild West World" (1990). It is marked as public domain; its author signs as Wepl. What it does:
+
+1. It asks for 1 MB BaseMem, quit key F10, data drawer `data`, and a Kickstart 1.3 in ExpMem with the drawer as DH0: (by including `kick13.s`).
+2. When that Kickstart has started, the code at `_bootdos` runs as if it were a program in the startup-sequence. It points the name `df0:` at the drawer.
+3. It reads the first 300 bytes of the file `wildwestworld`, the second of the two programs, and takes their CRC16. `$4299`, `$6687`, `$7303` and `$DD8E` are the four editions it knows, 1.0, 1.3, 2.0 and 2.1. Any other value ends the run with the reason "wrong version". For edition 2.0 it also sets the German keyboard.
+4. It loads the first program, `www_start`, with LoadSeg, changes it with PatchSeg and calls it. Then it does the same with the second one, and ends with Abort.
+
+One of its patches shows a cure for a waiting loop that is too short on a fast processor. The loop is replaced by a call into the Slave and a number:
+
+```text
+PL_PS  $bfc,_dbffix      ; jsr to the Slave, 6 bytes
+PL_W   $bfc+6,$32c       ; the number of turns, in the 2 bytes after it
+```
+
+`_dbffix` reads the number behind the call, divides it by 34, and waits for that many changes of the picture line plus one, by watching the beam position at `$DFF006`. Here that is 24 changes. Then it moves the return address on by 2, over the number. The wait now takes nearly the same time on every processor.
+
 ## Kickstart images
+
+![A Kickstart image and its relocation file are read, checked and placed in ExpMem with corrected addresses. The Slave patches the copy and starts it. It finds the drawer of the title as a disk and starts the title.](../assets/whdload/kickstart.svg)
 
 Some Slaves do not replace the operating system calls of their title one by one. They load a real Kickstart image into ExpMem and start it there, so the title finds a whole AmigaOS inside the memory WHDLoad has fenced off. The site calls this "kickemu". Such an install needs two files for each Kickstart version: the image itself, and a relocation file with the same name plus `.RTB`, which lets WHDLoad move the ROM code to another address. (whdload.de, "Requirements", section "Kickstart Emulation"; "FAQ".)
 
@@ -209,7 +333,7 @@ Rules from the same page:
 
 - Both files must be in `DEVS:Kickstarts/` with exactly the names below. Since WHDLoad 17.0 they may be in `WHDCOMMON:` instead.
 - The image must be an unchanged copy of the ROM. WHDLoad checks it (size and CRC16 from the Slave) and stops with a message if it is missing, of the wrong version, or changed.
-- The relocation files are free to pass on. They are in the archive `util/boot/skick346.lha` on Aminet.
+- The relocation files are in the archive `util/boot/skick346.lha` on Aminet. The archive may be passed on freely, but only whole and unchanged (`SKick.doc` in the archive).
 - The image has to be taken from a real machine by its owner, or come from a bought Amiga Forever set. Since WHDLoad 16.5 the Amiga Forever files work when renamed to the names below; the older coded ones also need the file `rom.key` in the same drawer.
 
 | Kickstart | Image file | Relocation file | Taken from |
@@ -230,36 +354,80 @@ Sizes and checksums of the plain images, from the file `kick.txt` on the site (t
 | `kick40068.A1200` | 524,288 | `$9FF5` |
 | `kick40068.A4000` | 524,288 | `$75D3` |
 
-The same file lists more images that single Slaves may ask for: `kick10.A1000` (`$FD2D`), `kick11.A1000` (`$6490`), `kick33166.A1000` (`$97CF`), `kick37201.CDTV` (`$9612`), all 262,144 bytes; and `kick37175.A500` (`$BA69`), `kick39106.A1200` (`$EB1E`), `kick39106.A4000` (`$59F4`), `kick40060.CD32` (`$399B`), `kick40060.CD32.Extended` (`$B0DC`), all 524,288 bytes. The "Requirements" page names relocation files only for the five in the table above.
+The same file lists more images: `kick10.A1000` (`$FD2D`), `kick11.A1000` (`$6490`), `kick33166.A1000` (`$97CF`), `kick37201.CDTV` (`$9612`), all 262,144 bytes; and `kick37175.A500` (`$BA69`), `kick39106.A1200` (`$EB1E`), `kick39106.A4000` (`$59F4`), `kick40060.CD32` (`$399B`), `kick40060.CD32.Extended` (`$B0DC`), all 524,288 bytes. The "Requirements" page names relocation files only for the five in the table above.
 
 The Kickstart inside ExpMem is the title's own copy. It is a different thing from the Kickstart the machine itself started with, which only has to be 2.0 or later.
+
+### How the copy is started
+
+From `kick13.s` and `kick.readme` in the developer package:
+
+1. Since WHDLoad 16 the image is named in the Slave structure, and WHDLoad loads it before it calls the Slave. Older Slaves call `resload_LoadKick`. That is now advised against, because it needs a switch to AmigaOS.
+2. The Slave sets the caches and patches the Kickstart with `resload_Patch`. ExpMem starts with the Kickstart; the fast memory for the title comes after it.
+3. It jumps to the start of the image plus 2, the entry the ROM has always had.
+
+What the patches of `kick13.s` change, by group:
+
+| Part of Kickstart | Change |
+|---|---|
+| Start-up | Writes only the vectors it needs (privilege violation, interrupt levels 1 to 6, the traps) and leaves the rest of the table alone. Does not search for a ROM at `$F00000`, and does not search for cards at `$E80000` |
+| Memory | Finds just the BaseMem and ExpMem it was given |
+| Processor | Finds the real processor. A floating point unit is hidden unless the Slave asks for it (`NEEDFPU`). The caches are emptied after a program is loaded or a library is changed |
+| Keyboard | Looks for the quit key itself, so it also works on a 68000 |
+| Graphics | Corrects places that did not wait for the Blitter; finds PAL or NTSC as set in WHDLoad |
+| Reset | Starts this copy again, and not the Amiga |
+| Floppy driver (trackdisk.device) | Reads and writes go to the disk images through WHDLoad. Writes only if the Slave allows them for that drive (`WPDRIVES`) |
+| Start of AmigaDOS | Adds the drive DH0:, when the Slave asks for it |
+
+The drive DH0: has the volume name `WHDLoad` and shows the title's data drawer. A Slave turns it on with the symbol `HDINIT`, and must then have the flag Examine. The flag EmulPriv is always needed, because exec's function `Supervisor` works through a privilege violation. Other symbols put disks in the drives at the start (`DISKSONBOOT`), set the number of drives (`NUMDRIVES`), or keep pieces of open files in memory so that there are fewer switches to AmigaOS (`IOCACHE`).
+
+A Slave can step in at these labels:
+
+| Label | When |
+|---|---|
+| `_bootearly` | Before anything is read from a disk |
+| `_bootblock` | When the boot block of the disk in DF0: has been read |
+| `_bootdos` | As a program in the startup-sequence. Only with DH0:, not when starting from a disk image |
+| `_cb_dosLoadSeg` | After each program AmigaDOS has loaded. The usual place to patch programs |
+| `_cb_dosRead` | After each read from a file on DH0: |
+| `_cb_keyboard` | At each key |
+
+There are such files for 1.2 (`kick12.s`), 1.3 (`kick13.s`) and 3.1 (`kick31.s`). The 3.1 images for the A1200 and A4000 hold 68020 code in `utility.library`; the one for the A600 runs on a 68000.
+
+### The relocation file (`.RTB`)
+
+![The first bytes of kick34005.A500.RTB: a checksum, then the distances from one address in the ROM to the next. Below, one address before and after correction.](../assets/whdload/relocation.svg)
+
+The files come from the program SKick, which starts another Kickstart from memory. Its document (`SKick.doc`, section 8.1) says that a file has two parts: the relocation offsets, packed in a way of the author's own, and then a "BCPL relocation table". It does not give the layout of the bytes.
+
+**Measured** on 28 December 2026: the files for 33.180 (A500), 34.005 (A500) and 40.068 (A1200) from `skick346.lha` were read together with the ROM images they belong to. All numbers are big-endian.
+
+| Part | Content |
+|---|---|
+| First 4 bytes | The checksum that also stands in the ROM itself, 24 bytes before its end |
+| List of distances | Each entry is the distance in bytes from the last place to the next. The first counts from the start of the ROM |
+| ... a byte that is not 0 | The distance itself, 1 to 255 |
+| ... a byte 0 | Go on to the next even place in the file. The 16-bit word there is the distance |
+| ... that word is 0 | End of the list |
+| 4 bytes | `$FFFFFFFF` |
+| Second list | Places in the ROM as 32-bit offsets, ended by two long words 0 |
+
+What the ROM holds at the places of the first list:
+
+| File | Checksum | Places | An address inside the ROM | The end of the ROM, `$01000000` | The end plus 12, `$0100000C` | Places in the second list |
+|---|---|---|---|---|---|---|
+| `kick33180.A500.RTB` | `$56F2E2A6` | 3,419 | 3,416 | 2 | 1 | 19 |
+| `kick34005.A500.RTB` | `$15267DB3` | 3,604 | 3,601 | 2 | 1 | 19 |
+| `kick40068.A1200.RTB` | `$87BA7A3E` | 4,223 | 4,222 | 1 | 0 | 0 |
+
+- **First list.** To move the ROM, the difference between the new and the old start is added at each place. For Kickstart 1.2 and 1.3 the old start is `$FC0000`. The end of the ROM moves with it, so those places belong in the list too. The value `$0100000C` (at `$2F87C` in 1.2 and `$2F536` in 1.3) is part of two instructions that subtract the size of the ROM, read from `$FFFFEC`. The result is the start plus 12, where the version number of the Kickstart stands.
+- **Second list.** At each of the 19 places the ROM holds an address divided by 4. Example: Kickstart 1.3 has `$003FD2A2` at offset `$33E18`, and 4 × `$003FD2A2` = `$FF4A88`, inside the ROM. This is how the language BCPL writes addresses, and dos.library is written in it. So a quarter of the difference has to be added here (worked out, not stated in the document). `SKick.doc` says this list is needed for 1.3 only, but the file for 1.2 has one too.
 
 ## How WHDLoad takes the machine and gives it back
 
 The order of events, from "Programming WHDLoad", section "Schematic execution flow":
 
-```mermaid
-flowchart TD
-    A[User starts the icon or types WHDLoad in the Shell]:::blue
-    B[WHDLoad checks the machine, loads and checks the Slave, gets the memory]:::teal
-    C[With Preload: disk images and files are read into memory]:::teal
-    D[Operating system off: no multitasking, no interrupts, display set to OCS, hardware set to known values]:::orange
-    E[Slave loads the title, patches it, starts it]:::purple
-    F[Title runs. A load goes Slave, then WHDLoad]:::purple
-    G[Data not in memory: operating system partly on, read from disk, off again]:::dteal
-    H[Quit key or the Slave calls Abort]:::orange
-    I[WHDLoad puts back hardware registers, display and memory, frees everything]:::teal
-    J[Back in AmigaOS]:::green
-    A --> B --> C --> D --> E --> F
-    F --> G --> F
-    F --> H --> I --> J
-    classDef blue fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    classDef teal fill:#E0F7FA,stroke:#00838F,color:#00838F
-    classDef green fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
-    classDef purple fill:#F3E5F5,stroke:#7B1FA2,color:#7B1FA2
-    classDef orange fill:#FFF3E0,stroke:#E65100,color:#E65100
-    classDef dteal fill:#E0F2F1,stroke:#00695C,color:#00695C
-```
+![Five lanes for the user, AmigaOS, WHDLoad, the Slave and the title, with fourteen numbered steps from the click on the icon to the return of Workbench. AmigaOS is off from step 4 to step 13, apart from short moments to read the disk.](../assets/whdload/one-run.svg)
 
 ### The state of the machine when the Slave starts
 
@@ -312,11 +480,13 @@ The interrupt masks were not set before WHDLoad 19.0; the masks AmigaOS had set 
 
 By default WHDLoad moves the processor's vector table away from address 0 by loading the vector base register (VBR) with another address. The title can then write what it likes to `$8` to `$3FF` without touching the vectors that are really in use: every exception first reaches WHDLoad. (whdload.de, "Usage and Options", `NoVBRMove`.)
 
+![An interrupt goes to WHDLoad's own table first, which looks for the quit key and then goes on to the address the title wrote in the table at 0.](../assets/whdload/vectors.svg)
+
 What follows from that:
 
 - The title still sees a vector table at 0. WHDLoad's handlers pass the autovector interrupts on to the title's vectors there, and with the "Emul" flags of the Slave also traps and other exceptions. ("Programming WHDLoad", "General guidelines"; Autodoc, flags.)
 - At every autovector interrupt WHDLoad looks at the keyboard. That is how the quit key works without help from the title. (`NoVBRMove`; Autodoc, flag NoKbd.)
-- It needs a 68010 or better. On a 68000 there is no VBR, the table is always at 0, and the quit key only works when the Slave itself looks for it. (`NoVBRMove`; `QuitKey`.)
+- It needs a 68010 or better. On a 68000 there is no VBR, the table is always at 0, and the quit key only works when the Slave itself looks for it. The exception is the ACA500 board, which can move the interrupt vectors itself. (`NoVBRMove`; `QuitKey`.)
 - `MOVE SR,<ea>` is a privileged instruction from the 68010 on. WHDLoad carries it out for titles that use it in user mode. On a 68060 it also carries out the integer instructions that processor lacks. (whdload.de, "Features".)
 - An autovector interrupt or NMI (vectors 25 to 31, `$64` to `$7C`) that nobody expected ends the title with a message, unless the option `NoAutoVec` is set.
 
@@ -324,7 +494,7 @@ Some titles do not work with a moved vector table. For them the option `NoVBRMov
 
 ### The quit key and the other keys
 
-Keys are given as raw key codes, the numbers the keyboard sends. (whdload.de, "The keyboard RAWKEY codes".)
+Keys are given as raw key codes, the numbers AmigaOS uses for the keys. The keyboard sends them turned by one bit and inverted; the [keyboard page](../components/keyboard.md) has the details. (whdload.de, "The keyboard RAWKEY codes".)
 
 | Option | Default | What the key does |
 |---|---|---|
@@ -339,7 +509,11 @@ Since WHDLoad 16.8 `QuitKey` can also name a button: `$100` to `$10A` for the po
 
 WHDLoad uses the memory management unit (MMU) of the 68030, 68040 and 68060. The 68851 of a 68020 is not supported. It does not map addresses to other addresses; it uses the MMU to fence memory in and to set, page by page (4,096 bytes), what may be cached. (whdload.de, "WHDLoad and the MMU".)
 
-With the MMU in use, only these ranges can be touched: `$0` to the end of BaseMem; `$DFF000` to `$DFF200` (the custom chip registers); `$BFD000` to `$BFF000` (the CIA registers); the memory of the Slave and of WHDLoad; and a monitor program if one is in memory. A read or a write anywhere else is an access fault, and WHDLoad ends the title with a message.
+![The open address ranges with their default cache setting; everything else is closed.](../assets/whdload/fences.svg)
+
+With the MMU in use, the processor can touch only these ranges: `$0` to the end of BaseMem; ExpMem; `$DFF000` to `$DFF200` (the custom chip registers); `$BFD000` to `$BFF000` (the CIA registers); the memory of the Slave and of WHDLoad; and a monitor program if one is in memory. A read or a write anywhere else is an access fault, and WHDLoad ends the title with a message. The MMU page does not name ExpMem; the page on [monitor programs](https://whdload.de/docs/en/freezer.html) does.
+
+The MMU sees only the processor. The Blitter and the disk DMA can still write anywhere in chip memory. The option `FullChip` saves all of it for that reason. The option `NoMMU` is called "critical and dangerous" by the site: from version 41.1 the 68060.library puts the first 4 KB in fast memory with the MMU, and then the processor and the chips see two different memories at `$0` to `$1000`.
 
 | Processor | What WHDLoad does by default | Options |
 |---|---|---|
@@ -352,15 +526,28 @@ WHDLoad cannot find out by itself whether a processor is a full one or an "EC" o
 
 The Slave, and the user through options, decide which processor caches are on. By default, with the MMU in use, WHDLoad's own memory, the Slave and ExpMem are cached and BaseMem is not: the title runs without caches. Without the MMU the caches can only be on or off for all memory at once, so the same default switches both caches off. (whdload.de, "CPU Cache Handling".)
 
+In detail, for the 68040 and 68060: WHDLoad, the Slave and ExpMem are set to CopyBack (written data stays in the cache until its place is needed), BaseMem to not cached. The Slave changes this with `resload_SetCPU`; the user with the options below. Chip memory and the chip registers are never held in the data cache of a 68030 or better, because the Amiga itself forbids it with a signal on the bus. On a 68040 a refused write is started again without the cache, which makes it about 5 times slower; reads are not affected. On a 68060 both are started again, reads about 3 times and writes about 5 times slower. The option `ChipNoCache` avoids that. (Same page. It says "as far as I know" about all Amigas doing this.)
+
+### What WHDLoad keeps in memory
+
+- **Reads.** With `Preload` the files and disk images are read at the start, as far as memory goes. Files read later are kept too, and when memory runs short the ones not used for longest go first. (whdload.de, "Features".) `PreloadSmart` notes in the file `.load-sequence` which files a title really used, in what order, and reads just those the next time.
+- **Files that must not be kept** are named by the Slave in `ws_DontCache`.
+- **Writes** are held in memory as far as possible and written when the title ends, unless `NoWriteCache` is set. A reset before that loses them. For new and growing files this needs Preload and enough memory to have read all files. (Also the history, version 18.7.) With several data drawers, writes go to the first one. `SavePath` gives each title a drawer of its own under one place.
+- **Archives.** `Data=` may name a file in place of a drawer. WHDLoad then loads the add-on `WHDLoad.VFS` from its own drawer. An example add-on in the package, WHDLoadArchiveFS, reads `.lha` and `.zip` archives. It cannot write, so `SavePath` should be set as well.
+
+(whdload.de, "Usage and Options".)
+
+![If the data is in memory it is copied and AmigaOS stays off. If not, AmigaOS is brought partly back, reads the file, and is switched off again.](../assets/whdload/loading.svg)
+
 ### Going back to the operating system
 
-When the title needs data that is not in memory, WHDLoad switches AmigaOS partly back on, reads from the disk, and switches it off again. The site warns that this switch is not perfect: most custom chip registers and some CIA registers cannot be read, so they cannot be saved. AmigaOS is known to change at least COP2LC, BLTAFWM and BLTALWM in between. (whdload.de, "Bugs", section "Developer related".) With Preload and enough memory the switch never happens while the title runs.
+When the title needs data that is not in memory, WHDLoad switches AmigaOS partly back on, reads from the disk, and switches it off again. The site warns that this switch is not perfect: most custom chip registers and some CIA registers cannot be read, so they cannot be saved. AmigaOS is known to change at least COP2LC, BLTAFWM and BLTALWM in between. (whdload.de, "Bugs", section "Developer related".) A Slave can name a routine that runs after each switch and puts such registers right (`WHDLTAG_CBSWITCH_SET` with `resload_Control`). With Preload and enough memory for everything, loads need no switch.
 
 At the end WHDLoad puts back the hardware registers, the display and the memory it took, and frees everything. With the option `FullChip` it saves and restores all chip memory, not just BaseMem. ("Programming WHDLoad"; "Usage and Options".)
 
 ## The options that matter
 
-Options are given as tooltypes in the icon, as words on the command line, or one to a line in the file `S:WHDLoad.prefs` for all titles; `;` starts a remark there. A tooltype or command word wins over the file. Numbers on the command line are decimal; in a tooltype a leading `$` means hexadecimal. Command line example from the site: `WHDLoad SuperGame.Slave Preload NTSC QuitKey=69 Custom1=1`. (whdload.de, "Usage and Options".)
+Options are given as tooltypes in the icon, as words on the command line, or one to a line in the file `S:WHDLoad.prefs` for all titles; `;` starts a remark there. Not every option may stand in every place. Only in the file: `CoreDumpPath`, `Expert`, `NoMemReverse`, `Proxy`, `ReadDelay` and `ShowRegs`. Never in the file: among others `Slave`, `Data`, `SaveDir`, `Custom` to `Custom5`, `MemConfig`, `NoCache`, `DCache`, `NoVBRMove`, `NoFileCache`, `NoResInt`, `TimeOut`, `Audio` and the Snoop options. A tooltype or command word wins over the file. Numbers on the command line are decimal; in a tooltype a leading `$` means hexadecimal. Command line example from the site: `WHDLoad SuperGame.Slave Preload NTSC QuitKey=69 Custom1=1`. (whdload.de, "Usage and Options".)
 
 | Option | Kind | What it does |
 |---|---|---|
@@ -384,7 +571,7 @@ Options are given as tooltypes in the icon, as words on the command line, or one
 | `NoResInt` | switch | Interrupts off while a WHDLoad function runs. For testing |
 | `NoFilter` | switch | Sound filter off at the start |
 | `ExpChip`, `ExpLocal`, `Exp24Bit` | switch | Take ExpMem from chip memory, from memory on the main board, or from memory in the 24-bit address range. Meant to slow a title down on a fast machine |
-| `AddChipMem=`, `AddExpMem=` | number | Give the title more memory than the Slave asks for, in KiB |
+| `AddChipMem=`, `AddExpMem=` | number | Give the title more memory than the Slave asks for, in KiB. Of use only when the Slave looks at the new size |
 | `MemConfig=` | number | Pick one of the other memory sizes the Slave lists |
 | `FullChip` | switch | Save and restore all chip memory |
 | `Custom=`, `Custom1=` to `Custom5=` | text, numbers | Not used by WHDLoad. The Slave reads them: trainers, level choice and the like. The install's read-me says what they mean |
@@ -394,14 +581,14 @@ Options are given as tooltypes in the icon, as words on the command line, or one
 | `SplashDelay=`, `ConfigDelay=` | number | How long the start window stays, in 1/50 second. Default 200 and 400. `SplashDelay=0` shows no window; −1 waits for a Start button |
 | `ReadDelay=`, `WriteDelay=` | number | Wait after a disk read or write, in 1/50 second. `WriteDelay` is 150 by default: 3 seconds after every write |
 | `ExecuteStartup=`, `ExecuteCleanup=` | text | A command WHDLoad runs when it starts and when it ends |
-| `TimeOut=` | number | End the title after this many 1/50 seconds |
-| `NoReq` | switch | Print messages in the Shell window and open no requester |
+| `TimeOut=` | number | End the title after this many 1/50 seconds. Counted with the clock pulse of CIA A, so at 60 Hz mains the number must be larger. Needs the moved vector table |
+| `NoReq` | switch | Print messages in the Shell window and open no requester. Only when started from the Shell |
 | `NoNetwork` | switch | Do not ask the site for newer versions |
 | `CoreDump`, `Expert`, `Snoop`, `SnoopOCS`, `SnoopECS`, `SnoopAGA`, `FileLog`, `Chk...` | switch | For people who write Slaves: dumps, logs, and checks of what the title writes to the chips. The Snoop options need the MMU |
 
 ## How installs are passed on
 
-**From whdload.de.** The site holds one page and one `.lha` archive for each install: 2,722 games, 884 demos, 104 magazines, 37 cracktros and 4 applications on the day it was read, with weekly archives of all of them. The page for a title names the author, the version of the title it fits and the date. An install from the site holds the Slave, an installer script, icons in several styles and the read-me. It does not hold the title's data: the installer script reads the user's own original disks with DIC or RawDIC and writes the disk images or files into the new drawer. The tools DIC, RawDIC and Patcher must be on the machine for that. (whdload.de, "Download Installs"; "Installation"; the page for Blastar.)
+**From whdload.de.** The site holds one page and one `.lha` archive for each install: 2,722 games, 884 demos, 104 magazines, 37 cracktros and 4 applications on the day it was read, with weekly archives of all of them. The page for a title names the author, the version of the title it fits and the date. An install from the site holds the Slave, an installer script, icons in several styles and the read-me. A game or demo install does not hold the title's data (the cracktro packages do, and start as they are): the installer script reads the user's own original disks with DIC or RawDIC and writes the disk images or files into the new drawer. The tools DIC, RawDIC and Patcher must be on the machine for that. (whdload.de, "Download Installs"; "Installation"; the page for Blastar.)
 
 **Measured**, the archive `Blastar.lha` (53,844 bytes, 13 December 2026):
 
@@ -419,13 +606,25 @@ BlastarHD/ReadMe.info
 
 The one file under `data/` is a repaired sound file that the read-me says comes with the install. `Blastar.islave` is the part RawDIC uses to read the title's disks.
 
-**WHDLoad itself** comes as `WHDLoad_usr.lha` (the program, the tools, the documents), `WHDLoad_usr_small.lha` (fewer languages) and `WHDLoad_dev.lha` (the same plus include files, sources and example Slaves), also as `.lzx`. The program goes into `C:` or into the title's own drawer; the icons call it as plain `WHDLoad` without a path. Version on the day it was read: 20.1. (whdload.de, front page; "Installation".)
+**WHDLoad itself** comes as `WHDLoad_usr.lha` (the program, the tools, the documents), `WHDLoad_usr_small.lha` (fewer languages) and `WHDLoad_dev.lha` (the same plus include files, sources and example Slaves), the first and the last also as `.lzx`. The program goes into `C:` or into the title's own drawer; the icons call it as plain `WHDLoad` without a path. Version 21.0 was made on 27 December 2026. (whdload.de, front page; "Installation".)
 
 **Ready-made archives from other places.** Archives that already hold the title's data beside the Slave are passed around outside whdload.de. They are not described on that site.
 
 !!! info "Not in the Commodore documents"
-    The usual form of such an archive: an `.lha` file with one drawer for the title, the Slave and the data inside it, and the drawer's icon beside it. The archive name carries the title, then marks split by `_`: a version such as `v1.3`, and words such as `AGA`, `CD32`, `NTSC`, `MT32`. An archive is taken to be a WHDLoad title when it holds at least one file ending in `.slave` and no `S/Startup-Sequence` at its top level.
+    Such an archive is an `.lha` file with the Slave and the data in it. The archive name carries the title, then marks split by `_`: a version such as `v1.3`, and words such as `AGA`, `CD32`, `NTSC`, `MT32`. An archive is taken to be a WHDLoad title when it holds at least one file ending in `.slave` and no `S/Startup-Sequence` at its top level.
     Source: [FS-UAE, od-fs/Python/fsgameutil/whdload.py lines 99 to 133](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/od-fs/Python/fsgameutil/whdload.py#L99-L133) and [od-fs/Python/fsuae/whdload/runpreparation.py lines 538 to 551](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/od-fs/Python/fsuae/whdload/runpreparation.py#L538-L551).
+
+## Known limits
+
+From the page "Bugs" on whdload.de:
+
+| Limit | What to do |
+|---|---|
+| Cards that raise interrupts by themselves (network, USB) freeze titles: the title cannot answer them | Stop the software of the card first |
+| Reads larger than 1 MiB can fail when the partition has wrong settings | MaxTransfer `0x07FEC` and Mask `0x07FFFFC` are safe values |
+| Some memory cards in the PCMCIA slot of the A1200 give memory that is not there | The option `NoMemReverse` stops WHDLoad from taking memory from the top |
+| The option `MMU` freezes some 68030 boards: Apollo A630, Apollo 1230, Elbox 1230, Magnum MK2 | Leave the option off |
+| Registers that can only be written are lost in a switch to AmigaOS | Preload, or a routine in the Slave |
 
 ## What it asks of an emulator
 
@@ -434,11 +633,11 @@ WHDLoad runs on the emulated Amiga like any other program, so it asks for nothin
 | What must work | Why | Source |
 |---|---|---|
 | The vector base register on 68010 and better: every exception and interrupt fetches its vector from VBR + 4 × number | WHDLoad moves the table | "Usage and Options", `NoVBRMove` |
-| The exception stack frames of each processor: 6 bytes on the 68000, 8 bytes with a format word from the 68010 on, and `RTE` reading the format | WHDLoad's handlers pass exceptions on to the title; the site lists this as a common reason for a title failing on a faster processor | "Programming WHDLoad", "Different stackframes" |
+| The exception stack frames of each processor: 6 bytes on the 68000 (more for bus and address errors), at least 8 bytes with a format word from the 68010 on, and `RTE` reading the format | WHDLoad's handlers pass exceptions on to the title; the site lists this as a common reason for a title failing on a faster processor | "Programming WHDLoad", "Different stackframes" |
 | The privilege violation exception for `MOVE SR,<ea>` in user mode on 68010 and better | WHDLoad carries the instruction out for the title | "Features" |
-| The address error for a word or long word access at an odd address on the 68000, and access faults where an MMU is used | The value `$F0000001` at address 4 is there to trap titles that call AmigaOS | Autodoc, CONVENTIONS |
+| The address error: on the 68000 and 68010 for a word or long word access at an odd address, on all processors for a jump to an odd address. And access faults where an MMU is used | The value `$F0000001` at address 4 is there to trap titles that call AmigaOS | Autodoc, CONVENTIONS |
 | 24-bit addressing on 68000, 68010 and 68EC020: the top 8 address bits are ignored | Some titles keep data in those bits and break on a processor with 32 address lines | "Programming WHDLoad", "Limited address space" |
-| `MOVEM` to `-(An)` with An in the list: the 68000 and 68010 store the starting value, the 68020 and better store the value already lowered | Listed by the site as a difference between processors | "Programming WHDLoad" |
+| `MOVEM` to `-(An)` with An in the list: the 68000 and 68010 store the starting value, the 68020 and better store the value already lowered | Listed by the site as a difference between processors. It adds that no title is known to depend on it | "Programming WHDLoad" |
 | A real MMU for an emulated 68040 or 68060, or the option `NoMMU`; a real MMU for an emulated 68030 if the option `MMU` is set | WHDLoad uses the MMU on 68040 and 68060 without asking, and cannot tell a processor without one | "WHDLoad and the MMU" |
 | The cache control register (CACR) on 68020 and better | WHDLoad writes it to switch the caches as the Slave and the options ask | "CPU Cache Handling" |
 | Level 2 interrupts from CIA A with the keyboard, and the keyboard answer pulse | The quit key is read at every autovector interrupt | Autodoc, flag NoKbd |
@@ -454,8 +653,7 @@ Which chip set and processor a single title needs is told by its Slave: the flag
 
 ## Not found
 
-- The layout of the `.RTB` relocation files. The site only says where to get them.
-- The offset of `resload_Audio` in the function table.
+- A document that describes the `.RTB` relocation files byte by byte. The layout above was worked out from three of them, and how WHDLoad itself reads them was not seen.
 - The layout of the files RawDIC writes; it differs from install to install.
 - The layout of the `.info` icon file is not given here; it belongs on a page about Workbench icons, which is not written.
 
@@ -475,8 +673,9 @@ Pages of whdload.de that were opened and used, with what each backs:
 - [WHDLoadCD32](https://whdload.de/docs/en/cd32.html), [Bugs](https://whdload.de/docs/en/bugs.html), [FAQ](https://whdload.de/docs/en/faq.html), [DIC](https://whdload.de/docs/en/dic.html), [RawDIC](https://whdload.de/docs/en/rawdic.html), [WHDInfo](https://whdload.de/docs/en/whdinfo.html), [Copyright](https://whdload.de/docs/en/copy.html).
 - [Download Installs](https://whdload.de/download.html) and the page for one install, [Blastar](https://whdload.de/games/Blastar.html), with its archive `Blastar.lha`: how installs are passed on, the measured Slave and icon.
 - [kick.txt](https://whdload.de/whdload/kick.txt): sizes and CRC16 of the Kickstart images.
-- The developer package [WHDLoad_dev.lha](https://whdload.de/whdload/WHDLoad_dev.lha), files `Include/whdload.i` (structure offsets, flag bits, function order, reason codes), `Src/sources/whdload/kick.readme` and `kick13.s` (how a Slave uses a Kickstart image, the stored image name) and `S/WHDLoad.prefs` (example prefs file).
+- The developer package [WHDLoad_dev.lha](https://whdload.de/whdload/WHDLoad_dev.lha), files `Include/whdload.i` (structure offsets, flag bits, function order, reason codes), `Src/sources/whdload/kick.readme` and `kick13.s` (how a Slave uses a Kickstart image, the stored image name), `Src/sources/whdload/wildwestworld.asm` (the Slave described above) and `S/WHDLoad.prefs` (example prefs file).
 
 Other sources:
 
+- [skick346.lha](https://aminet.net/package/util/boot/skick346) on Aminet: the relocation files that were measured, and `SKick.doc`.
 - FS-UAE and WinUAE source, linked in the two boxes above.

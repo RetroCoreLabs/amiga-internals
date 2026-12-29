@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" width="960" height="590" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Who owns the memory while a game runs</title>
+<desc id="d">Before: AmigaOS and programs use chip and fast memory. While the game runs: chip memory from address 0 is BaseMem; the old content is kept in other memory together with WHDLoad, the Slave, ExpMem and the data read ahead.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="588" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">Who owns the memory while a game runs</text>
+<text x="190" y="80" font-size="16" fill="#1B5E20" font-weight="700" text-anchor="middle">Before: AmigaOS</text>
+<text x="610" y="80" font-size="16" fill="#6A1B9A" font-weight="700" text-anchor="middle">While the game runs</text>
+<text x="28" y="118" font-size="14" fill="#455A64" font-weight="700" text-anchor="start">Fast</text>
+<text x="28" y="136" font-size="14" fill="#455A64" font-weight="700" text-anchor="start">memory</text>
+<text x="28" y="372" font-size="14" fill="#455A64" font-weight="700" text-anchor="start">Chip</text>
+<text x="28" y="390" font-size="14" fill="#455A64" font-weight="700" text-anchor="start">memory</text>
+<rect x="90" y="98" width="200" height="214" rx="5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="190.0" y="200.5" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">AmigaOS, programs</text>
+<text x="190.0" y="219.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">and free memory</text>
+<rect x="90" y="336" width="200" height="60" rx="5" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="190.0" y="361.5" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">Free, or screens</text>
+<text x="190.0" y="380.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">of AmigaOS</text>
+<rect x="90" y="396" width="200" height="132" rx="5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="190.0" y="448.0" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">AmigaOS</text>
+<text x="190.0" y="467.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">vectors, system data,</text>
+<text x="190.0" y="486.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">Workbench screen</text>
+<text x="300" y="526" font-size="13.5" fill="#455A64" font-weight="600" text-anchor="start">address 0</text>
+<rect x="490" y="98" width="240" height="38" rx="5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="610.0" y="122.0" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">AmigaOS, resting</text>
+<rect x="490" y="136" width="240" height="38" rx="5" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8"/>
+<text x="610.0" y="160.0" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">WHDLoad</text>
+<rect x="490" y="174" width="240" height="34" rx="5" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="610.0" y="196.0" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">The Slave</text>
+<rect x="490" y="208" width="240" height="52" rx="5" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="610.0" y="229.5" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">ExpMem</text>
+<text x="610.0" y="248.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">extra memory, if the Slave asks</text>
+<rect x="490" y="260" width="240" height="52" rx="5" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="610.0" y="281.5" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">Data read ahead (Preload)</text>
+<text x="610.0" y="300.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">and the saved chip memory</text>
+<rect x="490" y="336" width="240" height="60" rx="5" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="610.0" y="361.5" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">Chip memory above BaseMem</text>
+<text x="610.0" y="380.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">AmigaOS rests here too</text>
+<rect x="490" y="396" width="240" height="132" rx="5" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="610.0" y="438.5" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">BaseMem</text>
+<text x="610.0" y="457.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">from address 0 up,</text>
+<text x="610.0" y="476.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">8 KB to 2 MB,</text>
+<text x="610.0" y="495.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">all for the game</text>
+<path d="M290 446L396 446L396 286L486 286" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="388" y="344" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="end">kept in</text>
+<text x="388" y="362" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="end">safety</text>
+<text x="480" y="566" font-size="14" fill="#455A64" font-weight="600" text-anchor="middle">Example with fast memory. Without it, everything lies in the chip memory above BaseMem.</text>
+<path d="M758 528L758 400" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)" marker-start="url(#a-purple)"/>
+<text x="772" y="440" font-size="14" fill="#6A1B9A" font-weight="700" text-anchor="start" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">ws_BaseMemSize</text>
+<text x="772" y="460" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">the Slave says</text>
+<text x="772" y="478" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">how much</text>
+<path d="M758 258L758 210" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)" marker-start="url(#a-purple)"/>
+<text x="772" y="232" font-size="14" fill="#6A1B9A" font-weight="700" text-anchor="start" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">ws_ExpMem</text>
+<text x="772" y="250" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">chip memory if there</text>
+<text x="772" y="268" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">is not enough fast</text>
+</svg>

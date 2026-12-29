@@ -26,7 +26,7 @@ Each section's `index.md` says what a page of that kind must hold.
 - Plain, everyday English. Short sentences.
 - The first line of a page is its `# ` heading. That heading is the page's name in the menu.
 - Hex numbers with `$` or `0x`. Decimal numbers plain.
-- Diagrams in Mermaid, every styled node with `fill`, `stroke` and `color` from the RetroCore Labs colour standard.
+- Diagrams in Mermaid, every styled node with `fill`, `stroke` and `color` from the RetroCore Labs colour standard. Pictures Mermaid cannot draw are SVG files under `src/docs/assets/`, written by a script in `src/eng/` (`gen_whdload_figures.py` is the example). Change the script, not the SVG.
 - Paths relative to the repository root. Never a path from your own computer.
 
 ## Before you send a change

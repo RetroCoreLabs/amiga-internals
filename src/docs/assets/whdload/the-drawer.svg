@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">What lies in the drawer of an installed game</title>
+<desc id="d">An installed game is a drawer with a Slave, an icon, the game&#x27;s data and a read-me. WHDLoad itself, its settings file and the Kickstart images are shared by all games.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="428" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">What lies in the drawer of an installed game</text>
+<rect x="28" y="66" width="560" height="336" rx="12" fill="#FAFBFC" stroke="#37474F" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="48" y="94" font-size="16" fill="#37474F" font-weight="700" text-anchor="start">The game&#x27;s drawer</text>
+<rect x="48" y="112" width="250" height="122" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M48 144V120a8 8 0 0 1 8 -8H290a8 8 0 0 1 8 8V144z" fill="#006978"/>
+<text x="173.0" y="134" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Game.slave</text>
+<text x="61" y="167" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">The helper program</text>
+<text x="61" y="188" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">that knows this one game.</text>
+<text x="61" y="209" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">Says how much memory it wants.</text>
+<rect x="318" y="112" width="250" height="122" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M318 144V120a8 8 0 0 1 8 -8H560a8 8 0 0 1 8 8V144z" fill="#0D47A1"/>
+<text x="443.0" y="134" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Game.info</text>
+<text x="331" y="167" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">The icon to click.</text>
+<text x="331" y="188" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">Its default tool is WHDLoad;</text>
+<text x="331" y="209" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">its tooltypes are the options.</text>
+<rect x="48" y="256" width="250" height="124" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M48 288V264a8 8 0 0 1 8 -8H290a8 8 0 0 1 8 8V288z" fill="#6A1B9A"/>
+<text x="173.0" y="278" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The game&#x27;s data</text>
+<text x="61" y="311" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">Disk.1, Disk.2: whole floppies,</text>
+<text x="61" y="332" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">or a drawer, often &quot;data&quot;,</text>
+<text x="61" y="353" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">with the single files.</text>
+<rect x="318" y="256" width="250" height="124" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M318 288V264a8 8 0 0 1 8 -8H560a8 8 0 0 1 8 8V288z" fill="#1B5E20"/>
+<text x="443.0" y="278" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">ReadMe</text>
+<text x="331" y="311" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">Which version of the game,</text>
+<text x="331" y="332" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">how much memory,</text>
+<text x="331" y="353" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">which key quits.</text>
+<rect x="612" y="66" width="320" height="336" rx="12" fill="#FAFBFC" stroke="#37474F" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="632" y="94" font-size="16" fill="#37474F" font-weight="700" text-anchor="start">Shared by all games</text>
+<rect x="632" y="112" width="280" height="72" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M632 144V120a8 8 0 0 1 8 -8H904a8 8 0 0 1 8 8V144z" fill="#0D47A1"/>
+<text x="772.0" y="134" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">C:WHDLoad</text>
+<text x="645" y="167" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">The program itself.</text>
+<rect x="632" y="198" width="280" height="72" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M632 230V206a8 8 0 0 1 8 -8H904a8 8 0 0 1 8 8V230z" fill="#B53D00"/>
+<text x="772.0" y="220" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">S:WHDLoad.prefs</text>
+<text x="645" y="253" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">Options for all games. Not needed.</text>
+<rect x="632" y="284" width="280" height="96" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M632 316V292a8 8 0 0 1 8 -8H904a8 8 0 0 1 8 8V316z" fill="#6A1B9A"/>
+<text x="772.0" y="306" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">DEVS:Kickstarts/</text>
+<text x="645" y="339.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">Only for games that need AmigaOS:</text>
+<text x="645" y="359.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">ROM images and their .RTB files.</text>
+</svg>

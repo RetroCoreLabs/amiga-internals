@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">The two ways a load can go</title>
+<desc id="d">If the data is in memory, WHDLoad copies it. If not, it brings AmigaOS back for a moment, reads the disk and switches AmigaOS off again.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="518" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">The two ways a load can go</text>
+<rect x="28" y="66" width="250" height="92" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 98V74a8 8 0 0 1 8 -8H270a8 8 0 0 1 8 8V98z" fill="#6A1B9A"/>
+<text x="153.0" y="88" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The game</text>
+<text x="153.0" y="121" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">calls its loader;</text>
+<text x="153.0" y="142" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the call ends in the Slave</text>
+<path d="M278 112L346 112" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<rect x="350" y="66" width="250" height="92" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M350 98V74a8 8 0 0 1 8 -8H592a8 8 0 0 1 8 8V98z" fill="#006978"/>
+<text x="475.0" y="88" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The Slave</text>
+<text x="475.0" y="121" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">calls resload_LoadFile</text>
+<text x="475.0" y="142" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">or resload_DiskLoad</text>
+<path d="M600 112L668 112" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="672" y="66" width="260" height="92" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M672 98V74a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V98z" fill="#0D47A1"/>
+<text x="802.0" y="88" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">WHDLoad</text>
+<text x="802.0" y="121" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Is the data already</text>
+<text x="802.0" y="142" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">in memory?</text>
+<rect x="28" y="212" width="420" height="230" rx="12" fill="#F6FBF6" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="48" y="240" font-size="16.5" fill="#1B5E20" font-weight="700" text-anchor="start">Yes: the fast way</text>
+<path d="M740 158L740 180L238 180L238 208" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<text x="720" y="174" font-size="13.5" fill="#1B5E20" font-weight="600" text-anchor="end">yes</text>
+<rect x="68" y="256" width="340" height="72" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M68 288V264a8 8 0 0 1 8 -8H400a8 8 0 0 1 8 8V288z" fill="#1B5E20"/>
+<text x="238.0" y="278" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Copy</text>
+<text x="238.0" y="311" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">from the data read ahead to the game</text>
+<text x="238" y="360" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">AmigaOS stays off.</text>
+<text x="238" y="382" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">The game goes on at once.</text>
+<text x="238" y="412" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">This is why Preload should be on.</text>
+<rect x="480" y="212" width="452" height="230" rx="12" fill="#FFFAF3" stroke="#B53D00" stroke-width="1.8"/>
+<text x="500" y="240" font-size="16.5" fill="#B53D00" font-weight="700" text-anchor="start">No: the long way</text>
+<path d="M860 158L860 208" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="870" y="186" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">no</text>
+<rect x="520" y="256" width="392" height="34" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<circle cx="520" cy="273" r="14" fill="#B53D00"/>
+<text x="520" y="278" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="546" y="278" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">Save what can be saved, bring AmigaOS partly back</text>
+<rect x="520" y="300" width="392" height="34" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<circle cx="520" cy="317" r="14" fill="#B53D00"/>
+<text x="520" y="322" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="546" y="322" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">AmigaOS reads the file from the hard disk</text>
+<rect x="520" y="344" width="392" height="34" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<circle cx="520" cy="361" r="14" fill="#B53D00"/>
+<text x="520" y="366" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="546" y="366" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">Switch AmigaOS off again, give the chips back</text>
+<text x="706" y="410" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="middle">The screen or the sound can stumble. Some chip registers</text>
+<text x="706" y="428" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="middle">cannot be read, so they cannot be put back.</text>
+<path d="M238 442L238 468" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M706 442L706 468" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<rect x="28" y="472" width="904" height="32" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8"/>
+<text x="480" y="493" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">WHDLoad empties the processor caches and returns. The game goes on.</text>
+</svg>

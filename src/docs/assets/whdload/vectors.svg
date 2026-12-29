@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Why the quit key works without help from the game</title>
+<desc id="d">On a 68010 or better WHDLoad moves the processor&#x27;s vector table. Every interrupt reaches WHDLoad first; it looks at the keyboard and then goes on to the game&#x27;s own routine.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="558" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">Why the quit key works without help from the game</text>
+<rect x="28" y="66" width="220" height="112" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 98V74a8 8 0 0 1 8 -8H240a8 8 0 0 1 8 8V98z" fill="#37474F"/>
+<text x="138.0" y="88" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">An interrupt</text>
+<text x="138.0" y="121.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">example: level 3,</text>
+<text x="138.0" y="141.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">the picture is done.</text>
+<text x="138.0" y="162.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">Table place $6C</text>
+<path d="M248 124L314 124" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<rect x="318" y="74" width="270" height="100" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M318 106V82a8 8 0 0 1 8 -8H580a8 8 0 0 1 8 8V106z" fill="#B53D00"/>
+<text x="453.0" y="96" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The processor</text>
+<text x="453.0" y="129" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">fetches the address from</text>
+<text x="453.0" y="150" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">VBR + $6C, and not from $6C</text>
+<path d="M588 124L654 124" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<rect x="658" y="74" width="274" height="100" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M658 106V82a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V106z" fill="#0D47A1"/>
+<text x="795.0" y="96" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">WHDLoad&#x27;s own table</text>
+<text x="795.0" y="129" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the VBR points here;</text>
+<text x="795.0" y="150" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the game never sees it</text>
+<path d="M795 174L795 214" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<rect x="618" y="218" width="314" height="96" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M618 250V226a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V250z" fill="#0D47A1"/>
+<text x="775.0" y="240" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">WHDLoad&#x27;s routine</text>
+<text x="775.0" y="273" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Was a key pressed?</text>
+<text x="775.0" y="294" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Is it the quit key?</text>
+<path d="M618 270L526 270" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<text x="574" y="262" font-size="13.5" fill="#B71C1C" font-weight="600" text-anchor="middle">yes</text>
+<rect x="258" y="218" width="264" height="96" rx="8" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M258 250V226a8 8 0 0 1 8 -8H514a8 8 0 0 1 8 8V250z" fill="#B71C1C"/>
+<text x="390.0" y="240" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The end</text>
+<text x="390.0" y="273" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the game stops,</text>
+<text x="390.0" y="294" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Workbench comes back</text>
+<path d="M795 314L795 364" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<text x="808" y="344" font-size="13.5" fill="#1B5E20" font-weight="600" text-anchor="start">no</text>
+<rect x="618" y="368" width="314" height="90" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M618 400V376a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V400z" fill="#6A1B9A"/>
+<text x="775.0" y="390" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The game&#x27;s table at $0</text>
+<text x="775.0" y="423" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the game has written its own</text>
+<text x="775.0" y="444" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">address at $6C, as it always does</text>
+<path d="M618 414L526 414" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<rect x="258" y="368" width="264" height="90" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M258 400V376a8 8 0 0 1 8 -8H514a8 8 0 0 1 8 8V400z" fill="#6A1B9A"/>
+<text x="390.0" y="390" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The game&#x27;s routine</text>
+<text x="390.0" y="423" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">runs as on the real floppy</text>
+<text x="390.0" y="444" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">version</text>
+<rect x="28" y="484" width="904" height="56" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="480" y="507" font-size="14.5" fill="#1B2631" font-weight="700" text-anchor="middle">A plain 68000 has no VBR: the table is always at $0 and belongs to the game.</text>
+<text x="480" y="528" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">There the quit key works only if the Slave itself looks for it (or with an ACA500 board).</text>
+</svg>

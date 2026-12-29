@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Inside a relocation file (.RTB)</title>
+<desc id="d">The first bytes of kick34005.A500.RTB read as a checksum followed by distances from one address in the ROM to the next, and what one correction does.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="638" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">Inside a relocation file (.RTB)</text>
+<text x="28" y="74" font-size="15.5" fill="#1B2631" font-weight="700" text-anchor="start">The first bytes of kick34005.A500.RTB</text>
+<rect x="28" y="88" width="56" height="40" rx="3" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8"/>
+<text x="56.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">15</text>
+<rect x="84" y="88" width="56" height="40" rx="3" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8"/>
+<text x="112.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">26</text>
+<rect x="140" y="88" width="56" height="40" rx="3" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8"/>
+<text x="168.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">7D</text>
+<rect x="196" y="88" width="56" height="40" rx="3" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8"/>
+<text x="224.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">B3</text>
+<rect x="252" y="88" width="56" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="280.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<rect x="308" y="88" width="56" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="336.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<rect x="364" y="88" width="56" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="392.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<rect x="420" y="88" width="56" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="448.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">04</text>
+<rect x="476" y="88" width="56" height="40" rx="3" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="504.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">B4</text>
+<rect x="532" y="88" width="56" height="40" rx="3" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="560.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">04</text>
+<rect x="588" y="88" width="56" height="40" rx="3" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="616.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">08</text>
+<rect x="644" y="88" width="56" height="40" rx="3" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="672.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">04</text>
+<rect x="700" y="88" width="56" height="40" rx="3" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="728.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">04</text>
+<rect x="756" y="88" width="56" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="784.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<rect x="812" y="88" width="56" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="840.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">02</text>
+<rect x="868" y="88" width="56" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="896.0" y="113.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">42</text>
+<path d="M140 128L140 152" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<rect x="28" y="156" width="224" height="112" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 188V164a8 8 0 0 1 8 -8H244a8 8 0 0 1 8 8V188z" fill="#0D47A1"/>
+<text x="140.0" y="178" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Which ROM</text>
+<text x="41" y="211.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">the checksum that stands</text>
+<text x="41" y="231.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">in the ROM itself,</text>
+<text x="41" y="252.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">24 bytes before its end</text>
+<path d="M364 128L364 152" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<rect x="266" y="156" width="206" height="112" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M266 188V164a8 8 0 0 1 8 -8H464a8 8 0 0 1 8 8V188z" fill="#B53D00"/>
+<text x="369.0" y="178" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">$00: a long step</text>
+<text x="279" y="211.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">skip to an even address,</text>
+<text x="279" y="231.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">the next 2 bytes are</text>
+<text x="279" y="252.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">the distance: 4</text>
+<path d="M616 128L616 152" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="486" y="156" width="256" height="112" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M486 188V164a8 8 0 0 1 8 -8H734a8 8 0 0 1 8 8V188z" fill="#006978"/>
+<text x="614.0" y="178" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Not $00: a short step</text>
+<text x="499" y="211.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">the byte is the distance,</text>
+<text x="499" y="231.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">$B4 = 180 bytes on,</text>
+<text x="499" y="252.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">then 4, 8, 4 and 4</text>
+<path d="M840 128L840 152" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<rect x="756" y="156" width="176" height="112" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M756 188V164a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V188z" fill="#B53D00"/>
+<text x="844.0" y="178" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">A long step</text>
+<text x="769" y="211.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">$0242 = 578</text>
+<text x="769" y="231.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">bytes on</text>
+<text x="28" y="306" font-size="15.5" fill="#1B2631" font-weight="700" text-anchor="start">So the places are</text>
+<rect x="176" y="286" width="84" height="30" rx="15" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="218" y="306" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$4</text>
+<rect x="268" y="286" width="84" height="30" rx="15" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="310" y="306" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$B8</text>
+<rect x="360" y="286" width="84" height="30" rx="15" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="402" y="306" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$BC</text>
+<rect x="452" y="286" width="84" height="30" rx="15" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="494" y="306" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$C4</text>
+<rect x="544" y="286" width="84" height="30" rx="15" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="586" y="306" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$C8</text>
+<rect x="636" y="286" width="84" height="30" rx="15" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="678" y="306" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$CC</text>
+<rect x="728" y="286" width="84" height="30" rx="15" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="770" y="306" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$30E</text>
+<rect x="820" y="286" width="84" height="30" rx="15" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="862" y="306" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">…</text>
+<text x="28" y="352" font-size="15" fill="#1B2631" font-weight="700" text-anchor="start">What happens at each place, here at $4, when the ROM moves from $FC0000 to $280000 (made-up address)</text>
+<rect x="28" y="366" width="56" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="56.0" y="391.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<rect x="84" y="366" width="56" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="112.0" y="391.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">FC</text>
+<rect x="140" y="366" width="56" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="168.0" y="391.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<rect x="196" y="366" width="56" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="224.0" y="391.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">D2</text>
+<text x="140" y="428" font-size="14" fill="#455A64" font-weight="400" text-anchor="middle">$FC00D2, as in the ROM</text>
+<path d="M268 386L596 386" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="432" y="376" font-size="13.5" fill="#006978" font-weight="600" text-anchor="middle">add the new place, take away the old</text>
+<text x="432" y="408" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">+ $280000 − $FC0000</text>
+<rect x="604" y="366" width="56" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="632.0" y="391.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<rect x="660" y="366" width="56" height="40" rx="3" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="688.0" y="391.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">28</text>
+<rect x="716" y="366" width="56" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="744.0" y="391.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<rect x="772" y="366" width="56" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="800.0" y="391.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">D2</text>
+<text x="716" y="428" font-size="14" fill="#455A64" font-weight="400" text-anchor="middle">$2800D2, right for the copy</text>
+<rect x="28" y="456" width="442" height="160" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="46" y="484" font-size="15.5" fill="#1B2631" font-weight="700" text-anchor="start">The end of the list</text>
+<text x="46" y="510" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="start">A long step with the distance 0.</text>
+<text x="46" y="532" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="start">Kickstart 1.3 has 3,604 places in the list,</text>
+<text x="46" y="554" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="start">Kickstart 1.2 has 3,419 and</text>
+<text x="46" y="576" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="start">Kickstart 3.1 of the A1200 has 4,223.</text>
+<rect x="490" y="456" width="442" height="160" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<text x="508" y="484" font-size="15.5" fill="#1B2631" font-weight="700" text-anchor="start">A second list, for Kickstart 1.2 and 1.3</text>
+<text x="508" y="510" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">After $FFFFFFFF come 19 offsets, 4 bytes each, then 0 and 0.</text>
+<text x="508" y="532" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">There the ROM holds an address divided by 4,</text>
+<text x="508" y="554" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">as the language BCPL does: $003FD2A2 × 4 = $FF4A88.</text>
+<text x="508" y="576" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">Kickstart 3.1 has none of them.</text>
+</svg>

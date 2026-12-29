@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">From a floppy to a number in a file</title>
+<desc id="d">A disk image holds the floppy&#x27;s sectors one after the other. Block 880 is at byte 450,560. resload_DiskLoad copies any run of bytes from it.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="428" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">From a floppy to a number in a file</text>
+<circle cx="150" cy="235" r="112" fill="#CFD8DC" stroke="#78909C"/>
+<circle cx="150" cy="235" r="94" fill="#B0BEC5" stroke="#78909C"/>
+<circle cx="150" cy="235" r="76" fill="#CFD8DC" stroke="#78909C"/>
+<circle cx="150" cy="235" r="58" fill="#B0BEC5" stroke="#78909C"/>
+<circle cx="150" cy="235" r="40" fill="#CFD8DC" stroke="#78909C"/>
+<path d="M150 235L226 235A76 76 0 0 0 215.8 197z" fill="#B53D00" opacity="0.9"/>
+<circle cx="150" cy="235" r="58" fill="#CFD8DC" stroke="#78909C"/><circle cx="150" cy="235" r="20" fill="#FFFFFF" stroke="#78909C"/>
+<text x="150" y="90" font-size="16" fill="#1B2631" font-weight="700" text-anchor="middle">Floppy</text>
+<text x="150" y="378" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="middle">80 cylinders × 2 sides</text>
+<text x="150" y="397" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="middle">× 11 sectors × 512 bytes</text>
+<path d="M272 235L332 235" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="302" y="222" font-size="13.5" fill="#006978" font-weight="600" text-anchor="middle">DIC</text>
+<text x="630" y="90" font-size="16" fill="#1B2631" font-weight="700" text-anchor="middle">File Disk.1: 901,120 bytes, block after block</text>
+<rect x="340" y="206" width="59" height="56" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="369.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">0</text>
+<rect x="399" y="206" width="59" height="56" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="428.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">1</text>
+<rect x="458" y="206" width="59" height="56" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="487.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">2</text>
+<rect x="517" y="206" width="59" height="56" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="546.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">…</text>
+<rect x="576" y="206" width="59" height="56" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="605.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">879</text>
+<rect x="635" y="206" width="59" height="56" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="664.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">880</text>
+<rect x="694" y="206" width="59" height="56" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="723.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">881</text>
+<rect x="753" y="206" width="59" height="56" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="782.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">882</text>
+<rect x="812" y="206" width="59" height="56" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="841.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">…</text>
+<rect x="871" y="206" width="59" height="56" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="900.5" y="239.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">1759</text>
+<path d="M340 288L631 288" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)" marker-start="url(#a-orange)"/>
+<text x="486" y="310" font-size="14.5" fill="#B53D00" font-weight="700" text-anchor="middle">offset 880 × 512 = 450,560</text>
+<path d="M637 288L751 288" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+<text x="694" y="310" font-size="14.5" fill="#0D47A1" font-weight="700" text-anchor="middle">2 × 512 = 1,024</text>
+<path d="M694 202L694 150" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<rect x="560" y="112" width="268" height="36" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="694" y="135" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">memory of the game, $80000</text>
+<rect x="340" y="336" width="592" height="66" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<text x="636" y="363" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">resload_DiskLoad (offset 450560, size 1024,</text>
+<text x="636" y="385" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">disk 1, destination $80000)</text>
+</svg>

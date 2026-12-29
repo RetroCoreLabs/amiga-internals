@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">A game that needs AmigaOS gets its own</title>
+<desc id="d">WHDLoad reads a Kickstart image and its relocation file, places the image in ExpMem with every address corrected, and the Slave starts it. It finds the game&#x27;s drawer as a disk.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="598" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">A game that needs AmigaOS gets its own</text>
+<rect x="28" y="62" width="260" height="94" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 94V70a8 8 0 0 1 8 -8H280a8 8 0 0 1 8 8V94z" fill="#B53D00"/>
+<text x="158.0" y="84" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">kick34005.A500</text>
+<text x="158.0" y="117.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">the ROM image, 262,144 bytes,</text>
+<text x="158.0" y="137.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">supplied by the user</text>
+<rect x="28" y="170" width="260" height="94" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 202V178a8 8 0 0 1 8 -8H280a8 8 0 0 1 8 8V202z" fill="#006978"/>
+<text x="158.0" y="192" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">kick34005.A500.RTB</text>
+<text x="158.0" y="225.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">a list of the places in it</text>
+<text x="158.0" y="245.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">that hold a ROM address</text>
+<path d="M288 116L340 116L340 150L376 150" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<path d="M288 218L340 218L340 184L376 184" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="380" y="96" width="260" height="138" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M380 128V104a8 8 0 0 1 8 -8H632a8 8 0 0 1 8 8V128z" fill="#0D47A1"/>
+<text x="510.0" y="118" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">WHDLoad</text>
+<text x="510.0" y="151.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">checks size and CRC16,</text>
+<text x="510.0" y="171.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">loads the image into ExpMem,</text>
+<text x="510.0" y="192.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">corrects every listed address</text>
+<text x="510.0" y="212.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">for the new place</text>
+<text x="790" y="90" font-size="15.5" fill="#1B2631" font-weight="700" text-anchor="middle">ExpMem</text>
+<path d="M640 168L694 168" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<rect x="698" y="104" width="190" height="128" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="793" y="160" font-size="15.5" fill="#1B2631" font-weight="700" text-anchor="middle">Kickstart 1.3</text>
+<text x="793" y="182" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">a copy at a new address</text>
+<rect x="698" y="232" width="190" height="44" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="793" y="259" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">extra, if asked for</text>
+<path d="M793 276L793 316" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<rect x="28" y="300" width="660" height="194" rx="12" fill="#FCF7FD" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="48" y="328" font-size="16" fill="#6A1B9A" font-weight="700" text-anchor="start">What then runs: a whole small Amiga</text>
+<rect x="698" y="320" width="234" height="116" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M698 352V328a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V352z" fill="#006978"/>
+<text x="815.0" y="342" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The Slave</text>
+<text x="815.0" y="375.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">changes many places in the</text>
+<text x="815.0" y="395.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">Kickstart too, then starts it</text>
+<text x="815.0" y="416.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">with a jump to its start + 2</text>
+<path d="M698 378L664 378" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="476" y="344" width="184" height="130" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M476 376V352a8 8 0 0 1 8 -8H652a8 8 0 0 1 8 8V376z" fill="#B53D00"/>
+<text x="568.0" y="366" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Kickstart</text>
+<text x="568.0" y="399.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">starts up as after</text>
+<text x="568.0" y="419.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">power-on: exec, dos,</text>
+<text x="568.0" y="440.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">graphics, the lot</text>
+<path d="M476 408L448 408" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<rect x="260" y="344" width="184" height="130" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M260 376V352a8 8 0 0 1 8 -8H436a8 8 0 0 1 8 8V376z" fill="#1B5E20"/>
+<text x="352.0" y="366" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Disks it finds</text>
+<text x="352.0" y="399.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">DF0: from Disk.1</text>
+<text x="352.0" y="419.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">or DH0:, the game&#x27;s</text>
+<text x="352.0" y="440.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">drawer as a hard disk</text>
+<path d="M260 408L232 408" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="48" y="344" width="180" height="130" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M48 376V352a8 8 0 0 1 8 -8H220a8 8 0 0 1 8 8V376z" fill="#6A1B9A"/>
+<text x="138.0" y="366" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The game</text>
+<text x="138.0" y="399.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">calls AmigaOS</text>
+<text x="138.0" y="419.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">as it always did</text>
+<rect x="28" y="520" width="904" height="56" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="480" y="543" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Two different Kickstarts: the Amiga&#x27;s own one rests meanwhile (it must be 2.0 or later).</text>
+<text x="480" y="564" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">The one the game sees is a copy, of the version the game was written for.</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">How a game is changed so that it asks WHDLoad</title>
+<desc id="d">The game&#x27;s call to its own disk loader is overwritten with a call into the Slave. The Slave turns the game&#x27;s wishes into a WHDLoad call. The example addresses are made up.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="558" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">How a game is changed so that it asks WHDLoad</text>
+<text x="28" y="76" font-size="14.5" fill="#455A64" font-weight="400" text-anchor="start">Example. The game&#x27;s program lies at $10000 and calls its own disk loader at $1A400.</text>
+<text x="28" y="112" font-size="17" fill="#B53D00" font-weight="700" text-anchor="start">Before</text>
+<text x="118" y="112" font-size="14" fill="#455A64" font-weight="400" text-anchor="start" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">at $10560</text>
+<rect x="28" y="124" width="58" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="57.0" y="149.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">4E</text>
+<rect x="86" y="124" width="58" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="115.0" y="149.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">B9</text>
+<rect x="144" y="124" width="58" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="173.0" y="149.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<rect x="202" y="124" width="58" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="231.0" y="149.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">01</text>
+<rect x="260" y="124" width="58" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="289.0" y="149.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">A4</text>
+<rect x="318" y="124" width="58" height="40" rx="3" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8"/>
+<text x="347.0" y="149.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">00</text>
+<text x="392" y="149" font-size="16" fill="#1B2631" font-weight="700" text-anchor="start" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">jsr $1A400</text>
+<path d="M516 144L596 144" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<rect x="600" y="96" width="332" height="94" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M600 128V104a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V128z" fill="#B53D00"/>
+<text x="766.0" y="118" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">The game&#x27;s own loader</text>
+<text x="613" y="151.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">turns the motor on, steps the head,</text>
+<text x="613" y="171.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">reads and decodes the track</text>
+<rect x="28" y="206" width="440" height="118" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 238V214a8 8 0 0 1 8 -8H460a8 8 0 0 1 8 8V238z" fill="#006978"/>
+<text x="248.0" y="228" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Patch list in the Slave</text>
+<text x="41" y="261" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">PL_START</text>
+<text x="41" y="282" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">PL_PS   $560,_load   ; put a jsr here</text>
+<text x="41" y="303" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">PL_END</text>
+<text x="486" y="252" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="start">resload_Patch walks the list and</text>
+<text x="486" y="272" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="start">writes 6 bytes over the old call,</text>
+<text x="486" y="292" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="start">then empties the processor caches.</text>
+<path d="M248 324L248 372" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="28" y="364" font-size="17" fill="#1B5E20" font-weight="700" text-anchor="start">After</text>
+<text x="118" y="364" font-size="14" fill="#455A64" font-weight="400" text-anchor="start" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">at $10560</text>
+<rect x="28" y="376" width="58" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="57.0" y="401.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">4E</text>
+<rect x="86" y="376" width="58" height="40" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="115.0" y="401.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">B9</text>
+<rect x="144" y="376" width="232" height="40" rx="3" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="260.0" y="401.04" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">address of _load</text>
+<text x="392" y="401" font-size="16" fill="#1B2631" font-weight="700" text-anchor="start" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">jsr _load</text>
+<path d="M516 396L596 396" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="600" y="344" width="332" height="118" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M600 376V352a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V376z" fill="#006978"/>
+<text x="766.0" y="366" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">_load, in the Slave</text>
+<text x="613" y="399.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">reads what the game wanted from the</text>
+<text x="613" y="419.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">registers, puts it in WHDLoad&#x27;s order:</text>
+<text x="613" y="440.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="start">offset, length, disk number, address</text>
+<path d="M766 462L766 490" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="28" y="460" width="520" height="76" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 492V468a8 8 0 0 1 8 -8H540a8 8 0 0 1 8 8V492z" fill="#0D47A1"/>
+<text x="288.0" y="482" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">WHDLoad</text>
+<text x="41" y="515" font-size="14" fill="#1B2631" font-weight="400" text-anchor="start">resload_DiskLoad copies the bytes to where the game wants them</text>
+<rect x="600" y="494" width="332" height="40" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8"/>
+<text x="766" y="519" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">jsr (resload_DiskLoad,a2)</text>
+<path d="M600 514L552 514" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+</svg>
