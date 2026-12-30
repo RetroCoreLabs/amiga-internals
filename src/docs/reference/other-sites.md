@@ -20,9 +20,7 @@ Places with good Amiga hardware and file format documentation. Found by web sear
 - [The .ADF format FAQ by Laurent Clevy, on Aminet](https://aminet.net/package/docs/misc/ADFfaq). Floppy and hard disk layout, both file systems.
 - [ADFlib](https://github.com/adflib/ADFlib). The library by the same author; the FAQ is in its documentation folder.
 
-## Games, demos and ready-made collections
-
-- [AmigaVision](https://amiga.vision). Read. A project that builds a ready hard disk image of installed Amiga games and demos with a launcher. Its documentation and its [GitHub repository](https://github.com/amigavision/AmigaVision) give exact machine settings and a list of titles with faults, which is useful to emulator writers. Its install pages are useful to people who only want to run the collection. Described on [Ready-made game and demo collections](../software/ready-made-collections.md).
+## Games and demos
 
 - [WHDLoad](https://whdload.de/). Read. The home of WHDLoad, run by its author. It has the program packages, the full documentation (options, requirements, the Slave programming interface, the Kickstart image names) and one page and archive for each of about 3,750 installs. Emulator writers need the requirements, options, MMU, cache and Autodoc pages; tool writers need the Autodoc and the developer package. Described on [WHDLoad](../software/whdload.md) and [WHDLoad in an emulator](../software/whdload-in-an-emulator.md).
 

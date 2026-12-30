@@ -649,28 +649,6 @@ def boot_order():
     return f
 
 
-def collection_build():
-    f = Figure("collection-build", 960, 420, "How the collection is built",
-               "Python scripts turn the WHDLoad archives, the title table and the base system into a folder tree. An emulator copies "
-               "the tree onto a formatted hard disk image, and that becomes a package for each machine.")
-    f.card(28, 72, 280, 90, "purple", "WHDLoad archives", ["LhA files, supplied", "by the builder"], centre=True)
-    f.card(340, 72, 280, 90, "green", "Title table", ["titles.csv,", "one row per title"], centre=True)
-    f.card(652, 72, 280, 90, "purple", "Base system", ["a folder, and the", "Kickstart ROM"], centre=True)
-    f.rect(28, 206, 904, 46, "blue", shadow=True, fill=COLOURS["blue"][1])
-    f.text(480, 235, "Python build scripts", 16, "#FFFFFF", 700, "middle")
-    for x, colour in ((168, "purple"), (480, "green"), (792, "purple")):
-        f.arrow([(x, 162), (x, 202)], colour)
-    f.card(28, 296, 232, 97, "purple", "Folder tree", ["DH0 system,", "DH1 launcher and titles"], centre=True, size=13.5)
-    f.card(296, 296, 212, 97, "blue", "Emulator run", ["formats two PFS3 partitions,", "copies the tree in"], centre=True, size=13.5)
-    f.card(544, 296, 176, 97, "purple", "AmigaVision.hdf", ["the hard disk image"], centre=True, size=13.5)
-    f.card(756, 296, 176, 97, "purple", "Packages", ["one per machine"], centre=True, size=13.5)
-    f.arrow([(144, 252), (144, 292)], "blue")
-    f.arrow([(260, 345), (292, 345)], "purple")
-    f.arrow([(508, 345), (540, 345)], "blue")
-    f.arrow([(720, 345), (752, 345)], "purple")
-    return f
-
-
 def sound_states():
     f = Figure("sound-states", 960, 500, "The five states of a sound channel",
                "State 000 is idle. With DMA the channel goes through 001 and 101 to 010 and then plays the high and the low byte in "
@@ -729,7 +707,7 @@ FIGURES = [site_map, blitter_path, denise_path, sprite_flow, paula_disk, clock_t
            floppy_path, interrupt_path, slot_choice, reset_kinds, sound_path, sound_states,
            sound_filter, video_path, autoconfig_flow, blizzard_board, cyberstorm_board, powerup_board,
            powerup_interrupts, rigid_disk, a1222_board, x1000_board, amigaone_board, pegasos_board,
-           powerpc_kinds, sam440_board, sam460_board, boot_order, collection_build]
+           powerpc_kinds, sam440_board, sam460_board, boot_order]
 
 
 if __name__ == "__main__":

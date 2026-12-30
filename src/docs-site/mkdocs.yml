@@ -159,7 +159,6 @@ nav:
     - "AROS ROM": software/aros-rom.md
     - "Boot sequence": software/boot-sequence.md
     - "Kickstart versions": software/kickstart-versions.md
-    - "Ready-made game and demo collections": software/ready-made-collections.md
     - "WHDLoad: introduction": software/whdload-1-introduction.md
     - "WHDLoad: how it works": software/whdload-2-how-it-works.md
     - "WHDLoad in an emulator": software/whdload-in-an-emulator.md
