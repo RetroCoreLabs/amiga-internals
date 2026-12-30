@@ -1,10 +1,10 @@
 # Chip memory above 2 MB
 
-No real Amiga has more than 2 MB of chip memory. Two emulators, WinUAE and FS-UAE, also offer 4 and 8 MB. This page says why 2 MB is the limit, and exactly what those emulators do to get past it, for anybody who builds an emulator.
+No real Amiga has more than 2 MB of chip memory. An emulator can offer 4 and 8 MB. This page says why 2 MB is the limit, and exactly what it takes to get past it, for anybody who builds an emulator.
 
 In short:
 
-| | Real Amiga | Emulators |
+| | Real Amiga | Emulator |
 |---|---|---|
 | Most chip memory | 2 MB | 8 MB |
 | How far the graphics chips reach | 2 MB (Alice, and the later Agnus chips) | The size that is chosen |
@@ -62,10 +62,10 @@ Older ones: Kickstart 1.0 and 1.1 hold `$80000` (512 KB) at this place, and so d
 
 Memory above 2 MB is therefore not found, even when it is there and works.
 
-## What the emulators do
+## What an emulator has to do
 
 !!! info "Not in the Commodore documents"
-    Everything in this section is an invention of the emulators, read in their source code. WinUAE itself calls the change of the memory list an "ugly hack". Both programs do the same.
+    Nothing in this section exists on a real Amiga.
 
 ### 1. One block of memory
 
@@ -73,13 +73,11 @@ The chosen size, 4 or 8 MB, is one block from address 0. The processor sees all 
 
 The addresses the graphics chips use are cut to the size of the memory: with 4 MB to 22 bits, with 8 MB to 23. The high word of each pointer is kept whole when it is written, so the chips reach all of the memory. The sizes must be powers of two for this.
 
-Sources: WinUAE, [memory.cpp lines 2601 to 2626](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2601-L2626) (size and masks), [lines 813 to 823](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L813-L823) (a read by the chips) and [custom.cpp lines 3665 to 3668](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3665-L3668) (the high word of a bitplane pointer).
-
 ### 2. Kickstart is told about the rest
 
-Kickstart counts to 2 MB and makes one entry for that memory in the list of exec.library. The emulator then makes this entry larger.
+Kickstart counts to 2 MB and makes one entry for that memory in the list of exec.library. The emulator must then make this entry larger.
 
-**When.** Once after a reset, at the first byte the processor reads in the area where expansion cards show themselves (`$E80000`). By then exec's memory list exists. It cannot be done later: Kickstart keeps things for the next start at the end of chip memory, and the start menu would stop working. (That reason is a remark in the source code.)
+**When.** Once after a reset, at the first byte the processor reads in the area where expansion cards show themselves (`$E80000`). By then exec's memory list exists. It cannot be done later: Kickstart keeps things for the next start at the end of chip memory, and the start menu would stop working.
 
 **Where the list is.** The long word at address 4 points to ExecBase. The memory list starts 322 bytes after it. Each entry has these fields:
 
@@ -107,17 +105,13 @@ A free piece starts with the address of the next free piece (4 bytes, 0 for the 
 
 After this AmigaOS hands out the memory like any other chip memory.
 
-Source: WinUAE, [expansion.cpp lines 303 to 361](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L303-L361) (the change) and [lines 734 to 740](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L734-L740) (when). FS-UAE has [the same function](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/expansion.cpp#L303-L361).
-
 ### 3. No Zorro II memory card beside it
 
 Kickstart gives a memory card the lowest free place from `$200000` ([Autoconfig](../expansion/autoconfig.md)). It does not know that chip memory lies there now, so the two would end at the same addresses.
 
-Both emulators refuse the mix. With more than 2 MB of chip memory and a memory card of more than 256 KB, they show a message and go back to 2 MB of chip memory. A Zorro II graphics card is refused in the same way.
+So the mix must be refused. With more than 2 MB of chip memory and a memory card of more than 256 KB, the emulator must go back to 2 MB of chip memory. A Zorro II graphics card has to be refused in the same way.
 
-Memory that lies outside `$200000` to `$9FFFFF`, such as Zorro III memory, is not refused.
-
-Source: WinUAE, [main.cpp lines 556 to 586](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/main.cpp#L556-L586).
+Memory that lies outside `$200000` to `$9FFFFF`, such as Zorro III memory, need not be refused.
 
 ## Is it of any use?
 

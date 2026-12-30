@@ -55,8 +55,6 @@ Source: ECMA-130, clause 14.
 !!! info "Not in the Commodore documents"
     The three address bytes are written as two decimal digits each (BCD): 59 seconds is the byte $59. The address in the header of block n is the time of n + 150 frames.
 
-    Source: [WinUAE, cdrom.cpp lines 213 to 236](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cdrom.cpp#L213-L236) and [WinUAE, blkdev_cdimage.cpp lines 946 to 955](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blkdev_cdimage.cpp#L946-L955).
-
 ### EDC
 
 A 32-bit CRC over bytes 0 to 2,063. The standard gives the polynomial as (x^16 + x^15 + x^2 + 1) x (x^16 + x^2 + x + 1), with the lowest bit of each byte used first. Multiplied out this is x^32 + x^31 + x^16 + x^15 + x^4 + x^3 + x + 1. With bits taken lowest first, the working constant is $D8018001:
@@ -75,8 +73,6 @@ Source: ECMA-130, clause 14.3 (polynomial, bit order, place). The start value 0,
 
 !!! info "Not in the Commodore documents"
     The EDC starts from 0, is not turned over at the end, and is stored lowest byte first.
-
-    Source: [WinUAE, cdrom.cpp lines 218 to 236](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cdrom.cpp#L218-L236).
 
 ### P and Q parity
 
@@ -187,8 +183,6 @@ Block n of the file is the user data (bytes 16 to 2,063) of the mode 1 sector at
 
     When a full sector is asked for from a 2,048-byte image, the missing parts are made: sync, address of block + 150, mode 01, EDC, zeros and parity. When 2,048 bytes are asked for from a 2,352-byte image, the mode byte at offset 15 is looked at: mode 2 gives the 2,048 bytes from offset 24, other modes the 2,048 bytes from offset 16.
 
-    Source: [WinUAE, blkdev_cdimage.cpp lines 2165 to 2180](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blkdev_cdimage.cpp#L2165-L2180) (plain file), [lines 946 to 955](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blkdev_cdimage.cpp#L946-L955) and [lines 980 to 990](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blkdev_cdimage.cpp#L980-L990) (making and cutting sectors).
-
 The offset 24 for mode 2 is the place of the data in a "mode 2 form 1" sector, which has 8 more bytes of header after the mode byte. That layout is not in ECMA-130; it comes from the CD-ROM XA standard, which was not opened for this page.
 
 ## BIN + CUE
@@ -277,8 +271,6 @@ disc address (MSF) = that block + 150 frames
     - A file given as `WAVE` (or `BINARY` that starts with `RIFF` and `WAVE`) has its header passed over: the chunks are walked until the one named `data`, and the samples start after its 8-byte chunk header.
     - Track types accepted: `AUDIO`, `MODE1/2048`, `MODE1/2352`, `MODE2/2336`, `CDI/2336`, `MODE2/2352`, `CDI/2352`.
 
-    Source: [WinUAE, blkdev_cdimage.cpp lines 1717 to 1729](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blkdev_cdimage.cpp#L1717-L1729) (flags), [lines 1745 to 1761](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blkdev_cdimage.cpp#L1745-L1761) (track types), [lines 1820 to 1876](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blkdev_cdimage.cpp#L1820-L1876) (gaps and index), [lines 138 to 146](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blkdev_cdimage.cpp#L138-L146) (silence), [lines 1880 to 1897](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blkdev_cdimage.cpp#L1880-L1897) (sound file header).
-
 ECMA-130, clause 22.3.1, gives the same four bits as the control field of the disc's q-channel: 0100 is digital data that may not be copied, 0110 digital data that may be copied. The audio settings are in IEC 908, which was not opened for this page.
 
 ### Audio bytes
@@ -349,4 +341,3 @@ Track 1 is 3,000 sectors long in the file. The pause before track 2 (150 frames)
 - [ECMA-130, "Data interchange on read-only 120 mm optical data disks (CD-ROM)"](https://ecma-international.org/wp-content/uploads/ECMA-130_2nd_edition_june_1996.pdf), 2nd edition, June 1996: the sector, EDC, parity, addresses.
 - [ECMA-119, "Volume and file structure of CDROM for information interchange"](https://ecma-international.org/wp-content/uploads/ECMA-119_4th_edition_june_2019.pdf), 4th edition, June 2019 (the same as ISO 9660): the file system fields.
 - [libodraw, "CUE sheet format"](https://github.com/libyal/libodraw/blob/main/documentation/CUE%20sheet%20format.asciidoc), Joachim Metz: the CUE commands, file types and track types.
-- The reference code linked in each box.

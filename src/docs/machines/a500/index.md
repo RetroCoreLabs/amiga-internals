@@ -105,8 +105,6 @@ Under a cover on the bottom is a header for one cartridge. Commodore's A501 hold
 How much slow RAM the trapdoor can carry:
 
 - **The manual.** The memory map in the Hardware Reference Manual, Appendix D, gives slow RAM `$C00000`-`$D7FFFF`, 1.5 MB, and marks `$D80000`-`$DBFFFF` reserved ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node00d3.html)). The A501 itself is 512 KB.
-- **WinUAE.** Sizes of 512 KB, 1 MB, 1.5 MB and 1.75 MB; the last one ends at `$DBFFFF` ([main.cpp, lines 546-554](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/main.cpp#L546-L554); [memory.cpp, lines 3247-3258](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3247-L3258)).
-- **FS-UAE.** The same ([main.cpp, lines 562-570](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/main.cpp#L562-L570); [memory.cpp, lines 3242-3253](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3242-L3253)).
 - **What the search found.** Trapdoor cards with "1.8 MB" (1.75 MB) of slow RAM were sold, for example the RocTec RM2MC. Anything above 512 KB needs an adapter in the Gary socket, because Gary selects trapdoor memory only for `$C00000`-`$C7FFFF` ([Big Book of Amiga Hardware, RM2MC](https://www.bigbookofamigahardware.com/bboah/product.aspx?id=1992); [A500/A2000 Gary Specification](https://haynie.amigaworld.de/systems/amiga2k/docs/gary.txt)).
 - **Value used here.** Up to 1.75 MB, `$C00000`-`$DBFFFF`, with such a card and adapter; 512 KB with what Commodore sold. More on [Memory map](../../components/memory-map.md#the-largest-size-15-mb-or-175-mb).
 

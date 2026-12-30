@@ -59,8 +59,6 @@ Rates worked out from the numbers above (not printed in the manuals):
     - The vertical blank inside the chip ends on line 25 (PAL) or line 20 (NTSC); the first line that can carry bitplane or sprite fetches is 26 (PAL) or 21 (NTSC). These, not the $15 and $1D of table 3-13, are the values to build.
     - The last line with an equalising strobe and the lines of vertical sync also differ between the two standards by one or two lines; see [Beam counters and memory access](../chips/agnus/beam-and-dma.md#strobes).
 
-    Source: [WinUAE, include/custom.h lines 117 to 133](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/include/custom.h#L117-L133), [WinUAE, custom.cpp lines 11482 to 11487](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L11482-L11487), [WinUAE, custom.cpp lines 10535 to 10538](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10535-L10538), [WinUAE, custom.cpp lines 10559 to 10562](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10559-L10562).
-
 ## Display values that differ
 
 The horizontal values are the same in both standards. Only the bottom edge of the display window moves ([HRM chapter 3, Setting Display Window Stopping Position](https://amigadev.grimore.org/Hardware_Manual_guide/node0071.html), table 3-9; [Maximum Display Window Size](https://amigadev.grimore.org/Hardware_Manual_guide/node0085.html)):
@@ -133,7 +131,6 @@ A program can also count: wait for line 0, then watch the highest line number th
 
 !!! info "Not in the Commodore documents"
     The NTSC identity bit shows the standard the machine is set for by its board. It does not follow BEAMCON0 bit 5.
-    Source: [WinUAE, custom.cpp lines 2553 to 2555](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2553-L2555).
 
 Not known:
 

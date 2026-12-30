@@ -15,7 +15,7 @@ The control registers, interrupts, start-up order and PCI bridge are the same as
 | Memory speed | Up to 68 MB/s for the 68060, about 160 MB/s for the PowerPC | Manual, page 6 |
 | Second level cache | None | Manual, page 6 |
 | SCSI | Symbios 53C770, Ultra Wide (Fast-20, 16 bits), 40 MB/s, bus master, 68-pin plug | Manual |
-| Flash ROM | 128 KB on phase5 cards | WinUAE, see [PowerUP card logic](powerup-logic.md) |
+| Flash ROM | 128 KB on phase5 cards | See [PowerUP card logic](powerup-logic.md) |
 | Expansion | 120-pin slot for the [CyberVision PPC](cybervision-ppc.md) | CyberVision PPC manual |
 | Autoconfig | Maker 8512, product 100 | Database; NetBSD |
 
@@ -34,12 +34,12 @@ The control registers, interrupts, start-up order and PCI bridge are the same as
     | $80000000 and up | PCI memory with a G-REX; $E0000000 with a CyberVision PPC |
     | $F00000-$F3FFFF | Flash ROM (128 KB, seen twice) |
     | $F40000 | 53C770 registers |
-    | $F41000-$F41FFF | 4 KB of RAM inside the 53C770 for its programs (by the chip's data manual; WinUAE has 8 KB, up to $F42FFF) |
+    | $F41000-$F41FFF | 4 KB of RAM inside the 53C770 for its programs (by the chip's data manual) |
     | $F60000 | Control registers |
     | $FFF00000-$FFF7FFFF | The top of card RAM once more, for the PowerPC's vectors |
     | $FFFA0000, $FFFC0000, $FFFE0000 | PCI I/O, PCI configuration, PCI bridge |
 
-    Source: [WinUAE, memory.cpp lines 2725 to 2729](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2725-L2729) and [WinUAE, cpuboard.cpp line 146](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L146) (RAM), [WinUAE, cpuboard.cpp lines 1443 to 1460](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L1443-L1460), [WinUAE, ncr_scsi.cpp lines 48 to 50](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ncr_scsi.cpp#L48-L50), [WinUAE, ncr_scsi.cpp lines 518 to 524](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ncr_scsi.cpp#L518-L524), [WinUAE, cpuboard.cpp lines 1161 to 1186](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L1161-L1186); [NetBSD, cbiiisc.c lines 121 to 132](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/dev/cbiiisc.c#L121-L132). "Seen twice" is worked out from the size of the chip and of the window.
+    Source: [NetBSD, cbiiisc.c lines 121 to 132](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/dev/cbiiisc.c#L121-L132). "Seen twice" is worked out from the size of the chip and of the window.
 
 RAM at $08000000 is the place the A3000 and A4000 keep for memory on a processor card; see the [Amiga 4000 page](../../machines/a4000/index.md).
 
@@ -70,23 +70,20 @@ The [NCR 53C710 page](../../chips/ncr53c710/index.md) tells how this family of c
 | Clock | 50 MHz | [NetBSD, cbiiisc.c lines 127 to 132](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/dev/cbiiisc.c#L127-L132) |
 | Own SCSI address | 7; 16 addresses on the bus | [NetBSD, cbiiisc.c lines 148 to 154](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/dev/cbiiisc.c#L148-L154) |
 | Interrupt | Amiga level 2 | [NetBSD, cbiiisc.c lines 161 to 164](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/dev/cbiiisc.c#L161-L164). The driver marks this line with a question mark |
-| Its own RAM | 4 KB by the data manual, 8 KB in WinUAE. The chip shows it at $1000 from its registers only while bit 2 of its CTEST5 register is 1 and bit 1 is 0 | Data manual, revision 2.0 |
+| Its own RAM | 4 KB. The chip shows it at $1000 from its registers only while bit 2 of its CTEST5 register is 1 and bit 1 is 0 | Data manual, revision 2.0 |
 | Reset | Bit 0 of the RESET register | [PowerUP card logic](powerup-logic.md) |
 
 ## Processor details
 
 !!! info "Not in the Commodore documents"
-    WinUAE runs the card as a "604e" with $A0000000 in HID1, a clock ratio of 4 to 1.
-    Source: [WinUAE, ppc.cpp lines 507 to 526](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ppc/ppc.cpp#L507-L526).
+    The PowerPC is a "604e" with $A0000000 in HID1, a clock ratio of 4 to 1.
 
 The processor's version register has 9 or 10 in its upper half on a 604e: [NetBSD, machdep.c lines 279 to 296](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amigappc/amigappc/machdep.c#L279-L296).
 
 !!! info "Not in the Commodore documents"
-    The start program in the flash ROM switches on the 68k's memory management unit and moves $EA0000-$EFFFFF to another place. The remark in the source names the CyberStorm PPC, but the line under it tests for the BlizzardPPC. The change log also names the BlizzardPPC: [WinUAE, winuaechangelog.txt lines 7986 to 7987](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7986-L7987). So it holds for that card. Whether it holds for the CyberStorm PPC is not known.
-    Source: [WinUAE, expansion.cpp lines 2417 to 2419](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L2417-L2419).
+    The start program in the flash ROM switches on the 68k's memory management unit and moves $EA0000-$EFFFFF to another place. This holds for the BlizzardPPC. Whether it holds for the CyberStorm PPC is not known.
 
     The code in the flash ROM uses instructions that only a 68040 or 68060 has.
-    Source: [WinUAE, winuaechangelog.txt lines 7906 to 7907](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7906-L7907).
 
 ## CyberStorm Mk III
 
@@ -105,5 +102,5 @@ The same card without the PowerPC: 68040 or 68060, the same 53C770, the same reg
 - phase5 digital products, *CyberStorm PPC* user manual, German and English: <https://amiga.resource.cx/manual/CSPPC.pdf>. Read (German part).
 - Amiga Hardware Database, *CyberStorm PPC*: <https://amiga.resource.cx/exp/cyberstormppc>. Read.
 - Symbios Logic, *SYM53C770 Data Manual*, version 2.0, July 1996: <https://bitsavers.computerhistory.org/components/ncr_symbios/scsi/53C770/SYM53C770_V2.0_199607.pdf>. Read in part.
-- NetBSD and WinUAE source at the lines linked above. Read.
+- NetBSD source at the lines linked above. Read.
 - Not found: a phase5 schematic or a programmer's document.

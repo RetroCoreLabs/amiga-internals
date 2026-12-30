@@ -1,6 +1,6 @@
 # Amiga Internals
 
-Hardware documentation for the Commodore Amiga: every model, board, chip and file format, each fact with its source.
+Hardware documentation for the Commodore Amiga: every model, board, chip and file format, with the sources named on each page.
 
 [![Docs site](https://github.com/RetroCoreLabs/amiga-internals/actions/workflows/docs.yml/badge.svg)](https://github.com/RetroCoreLabs/amiga-internals/actions/workflows/docs.yml)
 [![Licence: CC BY 4.0 and MIT](https://img.shields.io/badge/licence-CC%20BY%204.0%20%2B%20MIT-blue)](LICENSE)
@@ -13,7 +13,7 @@ The site: <https://retrocorelabs.github.io/amiga-internals/>
 
 Writing an Amiga emulator, repairing a board or reading a disk image all need the same facts: which chip sits at which address, what each register bit does, what happens on each clock, how a track is laid out. Those facts are spread over Commodore manuals, schematics, data sheets and many web pages, and the sources do not always agree.
 
-This repository collects them in one place, organised two ways: from the machine down to its chips, and from each chip up to the machines that carry it. Every fact names its source, so it can be checked.
+This repository collects them in one place, organised two ways: from the machine down to its chips, and from each chip up to the machines that carry it. Each page names its sources, and marks the details that no Commodore document gives.
 
 It is written alongside the Amiga machines of the RetroCore emulator. What that work finds out goes in here.
 

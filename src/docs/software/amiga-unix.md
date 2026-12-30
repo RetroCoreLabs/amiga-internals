@@ -23,8 +23,8 @@ Sources: Amiga Unix wiki, [home page](https://www.amigaunix.com/doku.php/home) a
 | Disk controller | The SCSI controller on the Amiga 3000 main board, or an A2090 or A2091 card. |
 | Hard disk | SCSI. The smallest install of version 2.1 takes less than 70 MB; everything on the tape takes about 300 MB. Drives up to at least 4 GB work. Partitions should stay near 1 GB at most. |
 | Fast memory | The kernel only knows 4 to 16 MB of fast memory. With more than 16 MB the kernel gets the address of the SCSI controller wrong. 32-bit memory beyond that is said to be ignored. |
-| Chip memory | The wiki's set-up for WinUAE uses 2 MB. |
-| Kickstart | Not needed to run Amiga Unix. A machine that loads Kickstart from disk does not have to load it first. For WinUAE the wiki uses an Amiga 3000 ROM, 2.04 (37.175) or 3.1 (40.68). |
+| Chip memory | The wiki's set-up uses 2 MB. |
+| Kickstart | Not needed to run Amiga Unix. A machine that loads Kickstart from disk does not have to load it first. The wiki uses an Amiga 3000 ROM, 2.04 (37.175) or 3.1 (40.68). |
 | Chipset | The wiki's set-up uses ECS with the Amiga 3000 extras. |
 
 Sources: Amiga Unix wiki, [Compatible hardware](https://www.amigaunix.com/doku.php/requirements) and [Installation](https://www.amigaunix.com/doku.php/installation).
@@ -126,7 +126,7 @@ Source: Amiga Unix wiki, [History](https://www.amigaunix.com/doku.php/history).
 
 ## What a model of the machine must get right
 
-- A 68030 or 68020 with a working MMU and FPU (the wiki's WinUAE set-up: 68030 with MMU and 68882).
+- A 68030 or 68020 with a working MMU and FPU (the wiki's set-up: 68030 with MMU and 68882).
 - The SCSI controller with a disk at ID 6 and a tape drive at ID 4. The tape must behave as a tape: files one after the other, 32 KB blocks, winding back.
 - Floppy drive reading 720 KB disks.
 - 4 to 16 MB of fast memory at the place an Amiga 3000 has it.

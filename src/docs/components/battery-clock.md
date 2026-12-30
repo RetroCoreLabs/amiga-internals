@@ -25,8 +25,6 @@ Source for the two chip types by model: the Amiga platform code of the Linux ker
 !!! info "Not in the Commodore documents"
     The rows for the A500 Plus, CDTV, A600, A1200, A1000, A3000T, A4000 and A4000T. The chip is fitted on the main board of the A2000, A500 Plus and CDTV (MSM6242B) and of the A3000, A3000T, A4000 and A4000T (RP5C01A). The A500, A600, A1000 and A1200 have a clock only when an add-on memory board brings one; such a clock is of the MSM6242B type at the same address. The CD32 has no clock chip of its own.
 
-    Source: [WinUAE, cfgfile.cpp lines 9937 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9937-L10087).
-
 ## Where it sits in memory
 
 | | |
@@ -56,8 +54,6 @@ Offsets 1 and 3 of each group of four both work:
     - On machines with the Gary chip of the A3000 and A4000 family, only the lower half of the area, `$DC0000`-`$DC7FFF`, is the clock. The upper half is unmapped.
     - On the CDTV the upper half, `$DC8000`-`$DCFFFF`, is the battery-backed memory, not the clock.
     - One A2000-type clock variant answers at `$D80000`-`$DBFFFF` instead of `$DC0000`.
-
-    Source: [WinUAE, cia.cpp lines 3075 to 3172](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L3075-L3172), [WinUAE, memory.cpp lines 3271 to 3282](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3271-L3282).
 
 Not known: which A2000 board has its clock at `$D80000`. A comment in the NetBSD driver asks the same question about the first A2000 ("A2000 A") board. That board's schematic settles it.
 

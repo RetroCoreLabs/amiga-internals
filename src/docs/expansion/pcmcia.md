@@ -20,8 +20,6 @@ Common memory lies inside the Zorro II memory area (`$200000` to `$9FFFFF`).
 !!! info "Not in the Commodore documents"
     If a board is placed anywhere in `$600000` to `$9FFFFF` by [Autoconfig](autoconfig.md), that board is seen there and the card's common memory is hidden. With no card in the slot, or with the slot switched off, nothing answers in `$A00000` to `$A7FFFF` or in the common memory range.
 
-    Source: [WinUAE, gayle.cpp lines 1901 to 1932](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1901-L1932); [FS-UAE, same file and lines](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L1901-L1932).
-
 ## Rules from the system software
 
 From the `card.resource` documentation, for this kind of slot ("CARD_INTERFACE_AMIGA_0"):
@@ -70,8 +68,6 @@ Sources: Linux `amigayle.h` (GAYLE_CS_ names, bits 6 to 2); NetBSD `gayle.h` (GA
     - When bit 0 changes, the chip looks at the card again: switching the slot back on with a card inside is seen as a card being put in.
     - Bit 7 follows the interrupt line of the hard disk port at the moment of reading.
 
-    Source: [WinUAE, gayle.cpp lines 357 to 380](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L357-L380); [FS-UAE, same file and lines](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L357-L380).
-
 The Linux driver reads this register and keeps only bits 6 to 2 (mask `$7C`) (Linux `arch/m68k/amiga/pcmcia.c`).
 
 ### `$DA9000` Interrupt request
@@ -96,18 +92,15 @@ Bits 1 and 0: the sources do not agree.
 | Commodore documents | not described | not described |
 | Linux `amigayle.h` | `IDEACK1` | `IDEACK0` |
 | NetBSD `gayle.h` | `IDEACK0` | `IDEACK1` |
-| WinUAE | reset the machine when card detect changes | bus error when card detect changes |
-| FS-UAE | the same as WinUAE | the same as WinUAE |
+| Used here, not from a document | reset the machine when card detect changes | bus error when card detect changes |
 
-**This site uses** the meanings in WinUAE and FS-UAE, because they are the only ones tied to something the chip does; the two driver sources only give names, and those names do not agree with each other.
+**This site uses** the meanings in the last row, because they are the only ones tied to something the chip does; the two driver sources only give names, and those names do not agree with each other.
 
 !!! info "Not in the Commodore documents"
     - **Writing:** bits 7 to 2 are ANDed with the value written. Writing a 0 to a bit clears it; writing a 1 leaves it as it is. Bits 1 and 0 take the value written.
     - Bit 1 means "reset the machine when the card detect line changes". Bit 0 means "give a bus error when the card detect line changes". These are the meanings this site uses for the two bits the drivers name differently.
     - When both bit 1 and bit 0 are written as 1, the card is reset.
     - A status line that changes sets the request bit with the same bit number.
-
-    Source: [WinUAE, gayle.cpp lines 285 to 310](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L285-L310); [FS-UAE, same file and lines](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L285-L310) and [WinUAE, gayle.cpp lines 339 to 348](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L339-L348); [FS-UAE, same file and lines](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L339-L348).
 
 The Linux driver clears the card causes by writing `$F8` to this register (Linux `arch/m68k/include/asm/amipcmcia.h`, `pcmcia_ack_int`). NetBSD writes `(value read XOR $2C) OR $C0` (NetBSD `gayle_pcmcia.c`).
 
@@ -140,8 +133,6 @@ Bits 7 to 2 have the same order as in the request register. A 1 lets that cause 
     | Busy / card interrupt (bit 2) | 2, or 6 when enable bit 0 is 1 | PORTS or EXTER |
 
     The interrupt line stays active for as long as a request bit and its enable bit are both 1.
-
-    Source: [WinUAE, gayle.cpp lines 233 to 272](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L233-L272); [FS-UAE, same file and lines](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L233-L272).
 
 NetBSD's driver handles card detect on level 6 and the card's own interrupt on level 2, which fits this table (source: NetBSD `sys/arch/amiga/dev/gayle_pcmcia.c`).
 
@@ -237,8 +228,6 @@ Sources: Linux kernel source, `arch/m68k/include/asm/io_mm.h` (the `gayle` port 
 !!! info "Not in the Commodore documents"
     A 16-bit access to the I/O area of a network card reaches the card with its two bytes swapped: the byte the processor has in bits 15 to 8 is the card's low byte.
 
-    Source: [WinUAE, gayle.cpp lines 1784 to 1853](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1784-L1853); [FS-UAE, same file and lines](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L1784-L1853).
-
 ## Interrupt handling, step by step
 
 1. The card pulls its interrupt line. Gayle sets request bit 2.
@@ -262,4 +251,3 @@ For one I/O card worked through, see [NE2000-type Ethernet cards](cards/pcmcia-n
 - Amiga ROM Kernel Reference Manual: Includes and Autodocs, 3rd edition, `card.resource` documentation. Read as web pages at amigadev.elowar.com.
 - Linux kernel source: `arch/m68k/include/asm/amigayle.h`, `arch/m68k/include/asm/amipcmcia.h`, `arch/m68k/amiga/pcmcia.c`, `arch/m68k/include/asm/io_mm.h`, `drivers/net/ethernet/8390/apne.c`. The header says the register layout was found by taking `card.resource` apart.
 - NetBSD source: `sys/arch/amiga/dev/gayle.h`, `gayle.c`, `gayle_pcmcia.c`.
-- WinUAE and FS-UAE source code, file `gayle.cpp`, linked in the boxes above.

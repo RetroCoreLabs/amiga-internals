@@ -29,7 +29,7 @@ The processor sees PCI and the other parts through windows. Each window has a ba
     | 19 | Memory inside the chip | $268 | none, 256 KB |
     | 20 | The registers themselves | $068 | none, 64 KB |
 
-    A base register holds the address divided by 64 KB. For addresses of 32 bits that is the top 16 bits; QEMU keeps 20 bits, for an address of 36 bits. A size register holds the number of 64 KB steps, minus one. The PCI windows also have "remap" registers that give the address on the PCI bus; writing the base sets the remap to the same address unless bit 27 of register $000 is set.
+    A base register holds the address divided by 64 KB. For addresses of 32 bits that is the top 16 bits; for an address of 36 bits it is 20 bits. A size register holds the number of 64 KB steps, minus one. The PCI windows also have "remap" registers that give the address on the PCI bus; writing the base sets the remap to the same address unless bit 27 of register $000 is set.
     
     | PCI window | Remap register, bus 0 | Remap register, bus 1 |
     |---|---|---|
@@ -39,9 +39,7 @@ The processor sees PCI and the other parts through windows. Each window has a ba
     | Memory 2 | $2F8, upper half $330 | $310, upper half $350 |
     | Memory 3 | $300, upper half $338 | $318, upper half $358 |
 
-    Source: [QEMU, mv643xx.h lines 22 to 101](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv643xx.h#L22-L101), [QEMU, mv64361.c lines 234 to 352](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L234-L352), [QEMU, mv64361.c lines 696 to 757](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L696-L757).
-
-The registers are little-endian: [QEMU, mv64361.c lines 829 to 835](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L829-L835).
+The registers are little-endian.
 
 ## PCI configuration
 
@@ -51,8 +49,7 @@ The registers are little-endian: [QEMU, mv64361.c lines 829 to 835](https://gith
     | PCI 0 | $CF8 | $CFC | $C34 |
     | PCI 1 | $C78 | $C7C | $CB4 |
 
-    The chip itself is device 0 on both buses, maker $11AB, device $6460. QEMU answers interrupt acknowledge only on PCI 1.
-    Source: [QEMU, mv643xx.h lines 451 to 456](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv643xx.h#L451-L456), [QEMU, mv64361.c lines 80 to 99](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L80-L99).
+    The chip itself is device 0 on both buses, maker $11AB, device $6460.
 
 ## Interrupts
 
@@ -81,8 +78,6 @@ The registers are little-endian: [QEMU, mv64361.c lines 829 to 835](https://gith
 
     Numbers that are not in the table (28, 39, 42 to 50, 60) are left out here; the first link below has the names of all.
 
-    Source: [QEMU, mv64361.c lines 153 to 209](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L153-L209), [QEMU, mv64361.c lines 521 to 542](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L521-L542), [QEMU, mv643xx.h lines 889 to 896](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv643xx.h#L889-L896).
-
 ## General purpose pins
 
 There are 32. On the Pegasos II they carry the PCI interrupts and the output of the south bridge.
@@ -98,17 +93,15 @@ There are 32. On the Pegasos II they carry the PCI interrupts and the output of 
     | $F118, $F11C | Set pins, clear pins |
     | $F300 bit 10 | 1 = pin interrupts follow the level, 0 = the edge |
 
-    Source: [QEMU, mv643xx.h lines 872 to 879](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv643xx.h#L872-L879), [QEMU, mv64361.c lines 785 to 826](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L785-L826), [QEMU, mv64361.c lines 837 to 860](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L837-L860).
-
 ## Network ports and timers
 
-Linux has a driver for the network ports, `mv643xx_eth`, also used for later Marvell chips. The Pegasos II uses port 1 with its cable chip at address 7, and keeps the lists of packets in the memory inside the chip: [Linux, pegasos_eth.c lines 20 to 110](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/platforms/chrp/pegasos_eth.c#L20-L110). QEMU does not emulate the network ports, the timers, the serial controllers, DMA or the inner memory. It answers two network registers with fixed values: [QEMU, mv64361.c lines 543 to 548](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv64361.c#L543-L548).
+Linux has a driver for the network ports, `mv643xx_eth`, also used for later Marvell chips. The Pegasos II uses port 1 with its cable chip at address 7, and keeps the lists of packets in the memory inside the chip: [Linux, pegasos_eth.c lines 20 to 110](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/platforms/chrp/pegasos_eth.c#L20-L110).
 
-The four timers have their counters at $850 to $85C and their control at $864: [QEMU, mv643xx.h lines 846 to 852](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/mv643xx.h#L846-L852).
+The four timers have their counters at $850 to $85C and their control at $864.
 
 ## Values after reset
 
-The chip can load its registers from a small memory on the board. What the Pegasos II loads is not known. The values QEMU starts with are on the [Pegasos page](../../machines/pegasos/index.md#memory-map-of-the-pegasos-ii).
+The chip can load its registers from a small memory on the board. What the Pegasos II loads is not known. The map its firmware leaves is on the [Pegasos page](../../machines/pegasos/index.md#memory-map-of-the-pegasos-ii).
 
 ## Not known
 
@@ -120,4 +113,4 @@ The chip can load its registers from a small memory on the board. What the Pegas
 ## Sources
 
 - Marvell, *Discovery II MV64360, MV64361 and MV64362 System Controllers*: <https://tvsat.com.pl/PDF/M/MV64360_marv.pdf>. Read.
-- QEMU and Linux source at the lines linked above. Read.
+- Linux source at the lines linked above. Read.

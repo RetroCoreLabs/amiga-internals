@@ -7,7 +7,7 @@ These are two "south bridges" by VIA Technologies. Each puts the parts of a norm
 | VT82C686B | [AmigaOne SE, XE and Micro-A1](../../machines/amigaone/index.md) | 7 |
 | VT8231 | [Pegasos I and II](../../machines/pegasos/index.md) | 7 on the I, 12 on the second bus of the II |
 
-Source for the device numbers: [U-Boot 2010.06, articiaS_pci.c lines 124 to 137](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS_pci.c#L124-L137), [QEMU, pegasos.c lines 242 to 244](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/pegasos.c#L242-L244).
+Source for the device numbers: [U-Boot 2010.06, articiaS_pci.c lines 124 to 137](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS_pci.c#L124-L137).
 
 Data sheets:
 
@@ -80,11 +80,10 @@ Super I/O registers: write the register number to $3F0, then read or write $3F1.
 
 The base values are those of the overview table. The longer descriptions in the same data sheets say 0, so the sheets disagree with themselves.
 
-Source: data sheets, "Super-I/O Configuration Registers"; the port bits: [QEMU, vt82c686.c lines 331 to 340](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/isa/vt82c686.c#L331-L340).
+Source: Data sheets, "Super-I/O Configuration Registers". The port bits are not from the data sheets.
 
 !!! info "Not in the Commodore documents"
-    QEMU starts the 686B with $0F in register $E2, not the $00 of the data sheet, because a board's firmware was seen to use the serial port without turning it on.
-    Source: [QEMU, vt82c686.c lines 424 to 454](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/isa/vt82c686.c#L424-L454).
+    The 686B may start with $0F in register $E2, not the $00 of the data sheet: a board's firmware was seen to use the serial port without turning it on.
 
 In the configuration space of function 4:
 
@@ -93,7 +92,7 @@ In the configuration space of function 4:
 | $48 | Base of the power control ports; turned on by bit 7 of $41 |
 | $90 | Base of the 16 SMBus ports; turned on by bit 0 of $D2 |
 
-Source: VT8231 data sheet, function 4; [QEMU, vt82c686.c lines 55 to 73](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/isa/vt82c686.c#L55-L73). The power control ports hold a timer at offset 8, which some systems use to measure time.
+Source: VT8231 data sheet, function 4. The power control ports hold a timer at offset 8, which some systems use to measure time.
 
 ## Interrupts
 
@@ -103,7 +102,6 @@ Source: VT8231 data sheet, function 4; [QEMU, vt82c686.c lines 55 to 73](https:/
 
 !!! info "Not in the Commodore documents"
     Several sources may share one number; the input stays active as long as one of them is.
-    Source: [QEMU, vt82c686.c lines 645 to 715](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/isa/vt82c686.c#L645-L715), [QEMU, vt82c686.c lines 758 to 792](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/isa/vt82c686.c#L758-L792).
 
 The [Pegasos II](../../machines/pegasos/index.md) has a trap here. Its firmware of August 2004 sets the disk port to the old PC way, but its registers say otherwise. The port works only the old way: [Linux, pci.c lines 360 to 387](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/platforms/chrp/pci.c#L360-L387).
 
@@ -125,8 +123,6 @@ Function 5 plays sound from memory without the processor. Its ports are at base 
 
 The block list has 8 bytes for each block: a 32-bit address and a 32-bit word with the length in bits 23 to 0, bit 31 = last block, bit 30 = mark, bit 29 = stop. Source: VT8231 data sheet, function 5.
 
-QEMU emulates only the play channel: [QEMU, via-ac97.c lines 9 to 30](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/audio/via-ac97.c#L9-L30).
-
 ## Known fault
 
 On the AmigaOne XE, using the disk ports with fast DMA together with the network chip can stop the machine. The cause given by the maker is a wrong signal from the VT82C686B on the PCI bus. See [AmigaOne](../../machines/amigaone/index.md#known-faults-of-the-boards).
@@ -134,4 +130,4 @@ On the AmigaOne XE, using the disk ports with fast DMA together with the network
 ## Sources
 
 - The two data sheets named at the top. Register overview and the named registers read, not every page.
-- U-Boot 2010.06, Linux and QEMU source at the lines linked above. Read.
+- U-Boot 2010.06 and Linux source at the lines linked above. Read.

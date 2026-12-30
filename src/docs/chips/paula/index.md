@@ -107,8 +107,6 @@ Paula asks for all its memory slots over this one pin. The Commodore documents n
     - Of the two bits of a sound channel, the first says "load the pointer again from AUDxLC before this fetch" and the second "this slot is wanted". That puts the four "wanted" bits in `$09`, `$0B`, `$0D` and `$0F`, each 4 colour clocks before its memory slot, as measured for the disk.
     - Paula works out the requests in the colour clock after the line strobe (STRHOR, STRVBL or STREQU), which is count 4 in VHPOSR and chart slot `$00`.
 
-    Source: [WinUAE, custom.cpp lines 9981 to 10011](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9981-L10011), [WinUAE, custom.cpp lines 10062 to 10095](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10062-L10095), [WinUAE, custom.cpp line 12228](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12228), [WinUAE, audio.cpp lines 1560 to 1574](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1560-L1574), [WinUAE, disk.cpp lines 5205 to 5235](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L5205-L5235).
-
 ## Clock
 
 Paula's only clocks are CCK, the colour clock, and CCKQ, the same clock delayed. One colour clock is 279.36 ns on an NTSC machine (3,579,545 Hz) and 281.94 ns on a PAL machine (3,546,895 Hz). The serial port, the sound periods and the disk bit time are all counted in colour clocks. Where the colour clock comes from is on the page [PAL and NTSC](../../chipsets/pal-and-ntsc.md).
@@ -226,8 +224,6 @@ Sources: HRM appendix A, [INTENA, INTENAR](https://amigadev.grimore.org/Hardware
     - VERTB: Paula makes the vertical blank request from the strobe addresses that Agnus puts on the register address bus once every line. The request is made on the first line whose strobe is no longer the plain line strobe STRHOR (`$03C`) but one of the vertical blank strobes (STREQU `$038` or STRVBL `$03A`), after a line that had STRHOR. That is the first line of vertical blank. The bit shows in INTREQ one colour clock after that strobe.
     - PORTS and EXTER follow the level of their pins. As long as the 8520 chip (or a card) holds INT2* or INT6* low, the bit is 1 again right after a clear write to INTREQ. The interrupt routine must first make the source let go of the line (for an 8520: read its interrupt control register) and then clear the bit.
 
-    Source: [WinUAE, custom.cpp lines 7020 to 7022](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7020-L7022), [WinUAE, custom.cpp line 7095](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7095), [WinUAE, custom.cpp lines 2398 to 2409](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2398-L2409), [WinUAE, custom.cpp lines 3263 to 3291](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3263-L3291), [WinUAE, custom.cpp lines 3388 to 3433](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3388-L3433), [WinUAE, custom.cpp lines 3363 to 3373](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3363-L3373), [WinUAE, blitter.cpp line 435](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L435), [WinUAE, custom.cpp lines 12212 to 12222](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12212-L12222), [WinUAE, custom.cpp lines 3474 to 3482](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3474-L3482), [WinUAE, cia.cpp lines 321 to 333](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L321-L333).
-
 Not known: how COPER and BLIT differ on the INT3* pin. Agnus has one INT3* output and Paula one INT3* input; the Fat Agnus pin list names it for the blitter. The copper needs no line because it writes INTREQ as the processor does. The Paula schematics would settle whether INT3* sets bit 6 only.
 
 ## ADKCON
@@ -259,8 +255,6 @@ When a channel is used to change another, its data words do not go to its own co
 
 !!! info "Not in the Commodore documents"
     A channel whose volume bit or period bit is set gives no sound of its own. This holds for channel 3 as well: with bit 3 or bit 7 set, channel 3 is silent and changes nothing.
-
-    Source: [WinUAE, audio.cpp lines 2778 to 2786](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L2778-L2786).
 
 Sources: HRM appendix A, [ADKCON, ADKCONR](https://amigadev.grimore.org/Hardware_Manual_guide/node0012.html); chapter 8, "ADKCON and ADKCONR" ([node0194](https://amigadev.grimore.org/Hardware_Manual_guide/node0194.html)). The AA spec gives the same bit table and words the alternating case as above.
 
@@ -323,8 +317,6 @@ The AA spec gives other Paula pin numbers for these bits (pins 33 and 32 for the
     - After START the counters are held for 8 lines while the capacitors are emptied, then they start from 0. The manual says 7 lines on NTSC and 8 on PAL; 8 on both is the value to use.
     - A pin read as an input gives 1 when the voltage on its capacitor is above the level, 0 when below. With nothing but a pull-up on the pin it reads 1; a pressed button to ground reads 0.
 
-    Source: [WinUAE, inputdevice.cpp lines 4527 to 4532](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L4527-L4532), [WinUAE, inputdevice.cpp lines 4496 to 4525](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L4496-L4525), [WinUAE, inputdevice.cpp lines 3936 to 3941](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L3936-L3941), [WinUAE, inputdevice.cpp line 487](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L487), [WinUAE, inputdevice.cpp lines 3901 to 3912](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L3901-L3912), [WinUAE, inputdevice.cpp lines 4102 to 4109](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L4102-L4109).
-
 Sources: HRM appendix A, [POTGO, POTGOR](https://amigadev.grimore.org/Hardware_Manual_guide/node003b.html); chapter 8, "Digital I/O on the Controller Port", table 8-4 ([node018B](https://amigadev.grimore.org/Hardware_Manual_guide/node018b.html)), "Registers used with the Controller Port" ([node017E](https://amigadev.grimore.org/Hardware_Manual_guide/node017e.html)); AA spec, entries POTGO and POTINP.
 
 ## The sound part
@@ -352,8 +344,6 @@ Source: HRM chapter 5, "The Audio State Machine" ([node00F2](https://amigadev.gr
     - A word written by Agnus is seen by the channel 1 colour clock after the write; one from the processor is seen at once.
     - The channel's interrupt request reaches INTREQ 1 colour clock after the channel made it.
     - Whether Agnus fetches depends only on the "wanted" bit from Paula. The channel bits of DMACON do their work in Paula, which stops asking when they are 0.
-
-    Source: [WinUAE, audio.cpp lines 1581 to 1590](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1581-L1590), [WinUAE, audio.cpp lines 2623 to 2636](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L2623-L2636), [WinUAE, custom.cpp lines 10062 to 10082](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10062-L10082).
 
 Not known: whether every Paula has channels 0 and 3 on pin 31, as the A500 points to. Reports from an A2000 and an A3000 do not fit it. A tone on one channel at a time and a probe on pin 31 of each machine would settle it.
 
@@ -403,8 +393,6 @@ Source: the measurement, step 11. In VHPOSR counts the three slots are `$0B`, `$
     - A write uses the slots from the front: one free place takes the first slot, two take the first and second.
     - Near the end of a write Paula asks for fewer words: at most two slots when two words are left to send, one when one is left.
 
-    Source: [WinUAE, disk.cpp lines 5205 to 5235](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L5205-L5235).
-
 Not known: whether Agnus can fetch a word or two more than DSKLEN asked for at the end of a write. A program would only see it in the memory pointer, which cannot be read back.
 
 ### Starting: DSKLEN must be written twice
@@ -429,8 +417,6 @@ What the odd cases do:
 
     When a transfer ends by itself, Paula forgets DSKLEN: DSKBYTR bits 14 and 13 read 0.
 
-    Source: [WinUAE, disk.cpp lines 4887 to 4952](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4887-L4952), [WinUAE, disk.cpp lines 3881 to 3887](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3881-L3887); the second implementation does the same: [FS-UAE, disk.cpp lines 4972 to 5037](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L4972-L5037).
-
 A trap that follows from this: the enable bit stays on after the transfer has ended. A program that then writes a new length with bit 15 on starts a new transfer with that *one* write. This is why the manual says to write `$4000` when a transfer is done.
 
 ### Reading: where the words begin
@@ -454,7 +440,7 @@ Where the first word begins in that case, the sources do not agree:
 | Source | First bit of the first word |
 |---|---|
 | Measurement on a real Amiga 500, step 5 | The bit that comes at the second write to DSKLEN. One read was followed. |
-| Reference implementations | The bit counter runs all the time and the start of a read does not touch it, so the first word can come up to 15 bits earlier or later. [WinUAE, disk.cpp lines 4650 to 4662](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4650-L4662), [FS-UAE, disk.cpp lines 4724 to 4736](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L4724-L4736). |
+| Not from a document | The bit counter runs all the time and the start of a read does not touch it, so the first word can come up to 15 bits earlier or later. |
 
 This page takes the measurement. For a program it makes no difference, as it must look for the sync word at all bit positions in both cases. More reads measured on a real machine would settle it.
 
@@ -463,8 +449,6 @@ This page takes the measurement. For a program it makes no difference, as it mus
     - A write to DSKSYNC asks for it at once when the last 16 bits are the same as the new value.
     - MSBSYNC turns the sync compare off for the DMA start and for the DSKSYN interrupt.
     - During a write with WORDSYNC on, Paula first *reads* until it finds the sync word, and writes from the next bit on.
-
-    Source: [WinUAE, disk.cpp lines 4328 to 4368](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4328-L4368), [WinUAE, disk.cpp lines 4541 to 4549](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4541-L4549), [WinUAE, disk.cpp lines 5191 to 5203](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L5191-L5203), [WinUAE, disk.cpp lines 4854 to 4859](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4854-L4859).
 
 ### Reading: the last word can be lost
 
@@ -479,8 +463,6 @@ Source: circuit study, 6.3, which joins the circuit with measurements by Toni Wi
 
 !!! info "Not in the Commodore documents"
     There is a second way to lose it. The last word can also be whole after Paula has asked for the slots of this line but before the last of them is over. The transfer then ends with that slot.
-
-    Source: [WinUAE, disk.cpp lines 3965 to 3996](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3965-L3996), [WinUAE, disk.cpp lines 4296 to 4326](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4296-L4326).
 
 **Tested in an emulator**, with a mark put in the last place of the buffer before each read:
 
@@ -499,7 +481,7 @@ A program must therefore send at least one word more than it needs.
 
 Not known: what is on the disk in the place of those three bits, and why it is just three. Writing a known pattern on a real drive and reading it back would settle the first.
 
-The two reference implementations do not have this fault: they put the whole last word on the track ([WinUAE, disk.cpp lines 4066 to 4104](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4066-L4104), [FS-UAE, disk.cpp lines 4140 to 4178](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L4140-L4178)). The manual's word is used here.
+This page uses what the manual says.
 
 ### Bit time: FAST
 
@@ -520,7 +502,7 @@ FAST works for both reading and writing, as both use the same clock (circuit stu
     | 0 1 | 1 | 3 |
     | 1 1 | 1 | 3 |
 
-    This is a simple picture of what the real bit clock does with pulses. Source: [WinUAE, disk.cpp lines 3807 to 3850](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3807-L3850).
+    This is a simple picture of what the real bit clock does with pulses.
 
 ### Lining up on the top bit: MSBSYNC
 
@@ -528,8 +510,6 @@ In the common GCR code every byte begins with a 1. With MSBSYNC on (ADKCON bit 9
 
 !!! info "Not in the Commodore documents"
     When the first bit of a byte is 0, it is dropped and does not count. Paula waits like this until a 1 comes, and that 1 is bit 7 of the byte. It does so for both bytes of a word.
-
-    Source: [WinUAE, disk.cpp lines 4524 to 4533](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4524-L4533).
 
 What the circuit of this bit does exactly has not been worked out yet (circuit study, 7.4).
 
@@ -540,9 +520,7 @@ What the circuit of this bit does exactly has not been worked out yet (circuit s
     - It works with no transfer on. It does not work after DSKLEN was written with bit 15 = 0 and bit 14 = 1: with the usual `$4000` in DSKLEN no new bytes come. A program that wants to read single bytes must write a value with bit 14 = 0.
     - During a write the "new byte" bit is still set every 8 bits, but the byte is 0.
 
-    Source: [WinUAE, disk.cpp lines 4017 to 4038](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4017-L4038), [WinUAE, disk.cpp lines 4126 to 4128](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4126-L4128), [WinUAE, disk.cpp lines 4599 to 4619](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4599-L4619).
-
-Bit 14, DMAON: chapter 8 of the manual says it needs DMAEN in DSKLEN and both DSKEN and DMAEN in DMACON ([node0193](https://amigadev.grimore.org/Hardware_Manual_guide/node0193.html)); appendix A leaves DSKEN out ([node0030](https://amigadev.grimore.org/Hardware_Manual_guide/node0030.html)). The reference code supports chapter 8 ([WinUAE, disk.cpp lines 4618 to 4619](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4618-L4619)).
+Bit 14, DMAON: chapter 8 of the manual says it needs DMAEN in DSKLEN and both DSKEN and DMAEN in DMACON ([node0193](https://amigadev.grimore.org/Hardware_Manual_guide/node0193.html)); appendix A leaves DSKEN out ([node0030](https://amigadev.grimore.org/Hardware_Manual_guide/node0030.html)). This page follows chapter 8.
 
 ### With no drive on the pins
 
@@ -556,8 +534,6 @@ Bit 14, DMAON: chapter 8 of the manual says it needs DMAEN in DSKLEN and both DS
     | A drive selected and turning, no disk in it | bits that are all 0 |
 
     A read without WORDSYNC therefore ends in the normal time with useless data. A read with WORDSYNC waits for ever for a sync word, so a program must have a time limit of its own.
-
-    Source: [WinUAE, disk.cpp lines 4370 to 4406](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4370-L4406), [WinUAE, disk.cpp lines 4408 to 4445](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4408-L4445), [WinUAE, disk.cpp lines 4476 to 4484](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4476-L4484), [WinUAE, disk.cpp lines 4863 to 4880](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4863-L4880).
 
 ### What the operating system uses
 

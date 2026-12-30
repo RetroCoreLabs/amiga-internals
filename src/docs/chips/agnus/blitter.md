@@ -114,8 +114,6 @@ Sources: HRM appendix C, "Big Blits" ([node00AA](https://amigadev.grimore.org/Ha
 !!! info "Not in the Commodore documents"
     A value of 0 in bits 14-0 of BLTSIZV means 32768 rows. A value of 0 in bits 10-0 of BLTSIZH means 2048 words. An OCS Agnus ignores writes to BLTSIZV, BLTSIZH and BLTCON0L. A write to BLTSIZE on any Agnus loads both counters (height from bits 15-6, width from bits 5-0), so the height left by an earlier BLTSIZV is replaced.
 
-    Source: [WinUAE, custom.cpp lines 4042 to 4075](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4042-L4075), [WinUAE, custom.cpp lines 4077 to 4095](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4077-L4095), [WinUAE, custom.cpp lines 3943 to 3950](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3943-L3950).
-
 ### BLTCON0L, `$DFF05A` (ECS and AGA)
 
 A write here changes bits 7-0 of BLTCON0 (the logic function) and leaves bits 15-8 as they were.
@@ -226,8 +224,6 @@ In descending mode the shift is to the left.
 !!! info "Not in the Commodore documents"
     In descending mode, for a shift count `s`: `word used = low 16 bits of (((this word << 16) | previous word) >> (16 - s))`. So the bits pushed out at the left of one word come in at the right of the next word fetched. The "previous word" of A and of B is set to zero when a blit starts, in both modes. For A the previous word is the masked word. For B the shifted value is made when BLTBDAT is loaded, by DMA or by the processor, and it is kept until the next load.
 
-    Source: [WinUAE, blitter.cpp lines 878 to 899](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L878-L899), [WinUAE, blitter.cpp lines 1426 to 1435](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1426-L1435), [WinUAE, blitter.cpp lines 2018 to 2019](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L2018-L2019).
-
 Sources: HRM chapter 6, "Shifts and Masks" ([node011F](https://amigadev.grimore.org/Hardware_Manual_guide/node011f.html)), "Descending Mode" ([node0120](https://amigadev.grimore.org/Hardware_Manual_guide/node0120.html)), "Blitter Block Diagram" ([node012C](https://amigadev.grimore.org/Hardware_Manual_guide/node012c.html)).
 
 ## Descending mode
@@ -278,8 +274,6 @@ Exclusive fill keeps the edge on the right of a filled run and removes the edge 
     - Fill is on when IFE or EFE is 1 and LINE is 0. With both IFE and EFE at 1 the blitter fills as in exclusive mode.
     - Inside each word the fill always goes from bit 0 up to bit 15, in ascending mode too. The state is carried from one word to the next word fetched, and is set back to FCI at the start of each row. In ascending mode the words of a row are fetched from left to right, so the state travels the wrong way from word to word; only a row of one word comes out right.
     - The zero flag looks at the word after fill.
-
-    Source: [WinUAE, blitter.cpp lines 264 to 290](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L264-L290), [WinUAE, blitter.cpp lines 1138 to 1146](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1138-L1146), [WinUAE, blitter.cpp lines 907 to 927](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L907-L927), [WinUAE, blitter.cpp lines 1703 to 1705](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1703-L1705).
 
 Source: HRM chapter 6, "Area Fill Mode" ([node0122](https://amigadev.grimore.org/Hardware_Manual_guide/node0122.html)); appendix A, [BLTCON0, BLTCON1](https://amigadev.grimore.org/Hardware_Manual_guide/node001a.html).
 
@@ -373,8 +367,6 @@ Appendix A of the manual names `$4A` as the value to load. Chapter 6 names both.
     - With USEB at 1 the B channel fetches a word from BLTBPT for each dot and adds BLTBMOD to BLTBPT. Programs do not use this.
     - On ECS and AGA a line can also be started with BLTSIZV and BLTSIZH. The height counter is the same 15-bit counter, so the line can be up to 32768 dots long. The width is still written as 2.
 
-    Source: [WinUAE, blitter.cpp lines 682 to 875](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L682-L875), [WinUAE, blitter.cpp lines 1569 to 1651](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1569-L1651), [WinUAE, blitter.cpp lines 2021 to 2022](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L2021-L2022), [WinUAE, blitter.cpp lines 1127 to 1129](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1127-L1129), [WinUAE, custom.cpp lines 4055 to 4075](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4055-L4075).
-
 Not known: what a line does with a width other than 2 in every case. The manual only says the width must be 2.
 
 Sources: HRM chapter 6, "Line Mode" ([node0128](https://amigadev.grimore.org/Hardware_Manual_guide/node0128.html)) and "Register Summary for Line Mode" ([node0129](https://amigadev.grimore.org/Hardware_Manual_guide/node0129.html)); appendix A entries for [BLTCON0, BLTCON1](https://amigadev.grimore.org/Hardware_Manual_guide/node001a.html), [BLTxDAT](https://amigadev.grimore.org/Hardware_Manual_guide/node001e.html), [BLTxMOD](https://amigadev.grimore.org/Hardware_Manual_guide/node001f.html), [BLTxPTH](https://amigadev.grimore.org/Hardware_Manual_guide/node0020.html), [BLTSIZE](https://amigadev.grimore.org/Hardware_Manual_guide/node001d.html).
@@ -404,8 +396,6 @@ The zero flag looks at the word after fill (see the box under "Fill modes"); the
 
 !!! info "Not in the Commodore documents"
     BZERO is set to 1 in the first cycle that the blitter gets after the start, not at the write to BLTSIZE. It then stays as it is until the next blit.
-
-    Source: [WinUAE, blitter.cpp lines 1780 to 1787](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1780-L1787).
 
 ### Interrupt
 
@@ -468,8 +458,6 @@ The manual warns that this table is an example of the usual order and not a prom
 
     The manual's table fits this order in every row once the empty cycles before the first fetch are left out, as the manual does. The one difference is the end of the row for `$F`: the manual prints "D1 D2", the order here gives "D1 - D2", as in all the other rows with D. The order here is the one to use.
 
-    Source: [WinUAE, blitter.cpp lines 1191 to 1274](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1191-L1274), [WinUAE, blitter.cpp lines 1277 to 1396](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1277-L1396), [WinUAE, blitter.cpp lines 1156 to 1165](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1156-L1165), [WinUAE, blitter.cpp lines 411 to 421](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L411-L421).
-
 Source: HRM chapter 6, "Pipeline Register", table 6-2 ([node0127](https://amigadev.grimore.org/Hardware_Manual_guide/node0127.html)).
 
 ### Sharing the memory
@@ -504,8 +492,6 @@ Source: HRM chapter 6, "Blitter Operations and System DMA" ([node012B](https://a
     - The BLIT bit shows in INTREQ four colour clocks after the request.
 
     Sharing with the processor when BLTPRI is 0: Agnus counts the colour clocks that a waiting processor access has lost, to any DMA user and to blitter cycles with no memory access alike. When the count has reached 3, the blitter gives up its next cycle and the processor takes it.
-
-    Source: [WinUAE, custom.cpp lines 4077 to 4095](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4077-L4095), [WinUAE, custom.cpp lines 148 to 163](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L148-L163), [WinUAE, blitter.cpp lines 141 to 142](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L141-L142), [WinUAE, blitter.cpp line 2132](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L2132), [WinUAE, blitter.cpp lines 1750 to 1775](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1750-L1775), [WinUAE, custom.cpp lines 4302 to 4308](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4302-L4308), [WinUAE, custom.cpp lines 2362 to 2390](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2362-L2390), [WinUAE, custom.cpp lines 3225 to 3227](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3225-L3227), [WinUAE, blitter.cpp lines 1156 to 1165](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1156-L1165), [WinUAE, blitter.cpp lines 411 to 421](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L411-L421), [WinUAE, blitter.cpp lines 1883 to 1894](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L1883-L1894), [WinUAE, blitter.cpp lines 459 to 460](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L459-L460), [WinUAE, blitter.cpp line 435](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L435), [WinUAE, custom.cpp lines 3363 to 3373](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3363-L3373), [WinUAE, blitter.cpp line 76](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/blitter.cpp#L76), [WinUAE, custom.cpp lines 12785 to 12806](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12785-L12806).
 
 ## What each chip set changes
 

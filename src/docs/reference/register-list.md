@@ -48,7 +48,6 @@ The Hardware Reference Manual, appendix C, section "Interpretational Differences
 
 !!! info "Not in the Commodore documents"
     The table above is what the chips do. With CDANG = 0 the copper is refused every address below `$080`, on all three chip sets. With CDANG = 1 an OCS Agnus refuses every address below `$040`; an ECS Agnus or Alice refuses nothing. What the copper does when it is refused is on the [Copper](../chips/agnus/copper.md) page.
-    Source: [WinUAE, custom.cpp lines 2953 to 2956](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2953-L2956).
 
 ## Note on pointer width
 
@@ -60,7 +59,6 @@ A pointer is two registers: the high word (name ending in H) and the low word (e
 
 !!! info "Not in the Commodore documents"
     The bitplane and sprite pointers are as wide as all the other pointers on every Agnus. An ECS Agnus with more than 512 KB of chip memory fetches bitplane and sprite data from anywhere in that memory. The "high 3 bits" wording in appendix B is left over from the OCS list.
-    Source: [WinUAE, custom.cpp lines 3665 to 3672](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3665-L3672), [WinUAE, custom.cpp lines 4152 to 4161](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4152-L4161).
 
 How many of the 5 bits a given Agnus really uses (an 8372A reaches 1 MB, not 2 MB) is on the [Agnus](../chips/agnus/index.md) page.
 
@@ -389,15 +387,12 @@ Described on: [Agnus beam counters and DMA](../chips/agnus/beam-and-dma.md), [EC
 
     The exact word the processor gets back in every slot of a line is not fully worked out. What would settle it: on a real machine of each chip set, read each write-only address in each slot of a line, with and without bitplane DMA in the slot before.
 
-    Sources: [WinUAE custom.cpp, lines 7371-7411](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7371-L7411) and [FS-UAE custom.cpp, lines 7508-7548](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/custom.cpp#L7508-L7548).
-
 Reading a write-only register, source by source:
 
 - **The manual.** It gives the rule and not the result: every register is read-only or write-only, and a program must not read a write-only one ([chapter 1, "Hardware Programming Guidelines"](https://amigadev.grimore.org/Hardware_Manual_guide/node000d.html)). The one place where it says what comes back is DENISEID on an original Denise: the value left on the bus by the cycle before ([appendix C, "Determining Chip Revisions"](https://amigadev.grimore.org/Hardware_Manual_guide/node00a2.html)). It does not say that anything is written.
-- **WinUAE.** A read of a write-only address, of an address with no register, of DENISEID on an original Denise, of `$DFF1DA` on an original Agnus, or of a colour register on the original and enhanced sets, is carried out as a write to that address. Original and enhanced sets: the word written is the last word that was on the chip data lines; for a byte read by a 68000 it is the low byte of that word in both halves. Advanced set: the word written is 0. What the processor gets: the last word on the chip data lines if a chip fetch used the slot just before; if not, `$FFFF` on the original and enhanced sets and one half of the last 32-bit value on the advanced set. COPJMP1 and COPJMP2 are started by a read and are not written ([custom.cpp, lines 7342-7411](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7342-L7411)).
-- **FS-UAE.** The same routine ([custom.cpp, lines 7479-7548](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/custom.cpp#L7479-L7548)).
+- **Used here, not from a document.** A read of a write-only address, of an address with no register, of DENISEID on an original Denise, of `$DFF1DA` on an original Agnus, or of a colour register on the original and enhanced sets, is carried out as a write to that address. Original and enhanced sets: the word written is the last word that was on the chip data lines; for a byte read by a 68000 it is the low byte of that word in both halves. Advanced set: the word written is 0. What the processor gets: the last word on the chip data lines if a chip fetch used the slot just before; if not, `$FFFF` on the original and enhanced sets and one half of the last 32-bit value on the advanced set. COPJMP1 and COPJMP2 are started by a read and are not written.
 - **What the search found.** No page that gives the value read on a real machine. The WHDLoad documents list a read of a write-only register among the accesses its checking mode stops a program for, but give no value ([WHDLoad, "Snoop"](https://discmaster.textfiles.com/file/1063/Amiga%20Format%20AFCD52%20(Issue%20136,%20May%202000).iso/-serious-/programming/other/whdload/docs/snoop.html)).
-- **Value used here.** The programs' behaviour, as in the box above. It agrees with the manual's one statement (old bus contents come back) and adds the write. The `$FFFF` case and the values in between rest on the programs alone.
+- **Value used here.** The behaviour in the line above and in the box. It agrees with the manual's one statement (old bus contents come back) and adds the write. The `$FFFF` case and the values in between have no other source.
 
 ## Sources
 
@@ -405,5 +400,4 @@ Reading a write-only register, source by source:
 - Amiga Hardware Reference Manual, appendix C, "ECS Registers": which registers are new and which are changed in ECS. [Page](https://amigadev.grimore.org/Hardware_Manual_guide/node00ad.html). Section "Other ECS Modifications" for the pointer widths: [page](https://amigadev.grimore.org/Hardware_Manual_guide/node00ab.html). Section "Interpretational Differences" for COPCON, POTxDAT and AUDxPER: [page](https://amigadev.grimore.org/Hardware_Manual_guide/node00ac.html). Section "Determining Chip Revisions" for DENISEID on an OCS Denise: [page](https://amigadev.grimore.org/Hardware_Manual_guide/node00a2.html).
 - Amiga Hardware Reference Manual, appendix A, entry "STREQU, STRHOR, STRLONG, STRVBL": the strobes are sent in the refresh slots. [Page](https://amigadev.grimore.org/Hardware_Manual_guide/node0042.html).
 - "Specification for the Advanced Amiga (AA) Chip Set", a Commodore document as retyped and passed around in 1993, sections 3 and 4: every AGA register, the ultra-high-resolution registers, the marks for "new for the hires chip set" and "new for AA", POTINP as the older name, the owners of VHPOSW, DIWSTRT, DIWSTOP, HBSTRT and HBSTOP. [File](https://ftp.icm.edu.pl/packages/demos/resources/docs/industry_news/c18_aam.doc). The retyped text has typing errors (for example it prints BPLCON0 at `$040`, where BLTCON0 is meant); where it disagrees with the Hardware Reference Manual on a name, the manual's name is used.
-- Reading a write-only register: reference code [WinUAE custom.cpp, lines 7342-7411](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7342-L7411) and [FS-UAE custom.cpp, lines 7479-7548](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/custom.cpp#L7479-L7548).
 - The one-line meanings are short forms of the "function" column of those two lists and of the entries in the AA specification, section 4.

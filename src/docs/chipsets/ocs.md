@@ -45,7 +45,6 @@ The difference between Agnus and Fat Agnus is not in the registers. The pin list
 
     !!! info "Not in the Commodore documents"
         On a Denise without half-bright, six bitplanes with HAM off and dual playfield off show 32 colours: bitplane 6 is left out of the colour number, so the colour comes from planes 1 to 5 alone and is never halved.
-        Source: [WinUAE, drawing.cpp line 3383](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3383).
 
 - **Colour composite output.** The Amiga 1000 makes a colour composite signal, and the COLOR bit (BPLCON0 bit 9) must be 1 for the colour to be in it. The RGB output does not depend on the bit. Other models have no colour composite output of their own. Source: Hardware Reference Manual, chapter 3, "Enabling the Color Display".
 - **Chip memory:** 256 KB in the base machine, 512 KB at most. Source: Hardware Reference Manual, chapter 1, table 1-1.

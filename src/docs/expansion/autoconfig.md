@@ -64,17 +64,13 @@ Sources: Amiga Hardware Reference Manual, appendix K, [The Autoconfig Mechanism]
 | Amiga Hardware Reference Manual, appendix K | All read registers except `00` are inverted. Taken by the letter this includes register `40`. |
 | Amiga ROM Kernel Reference Manual: Libraries, chapter 32 | Only offsets `$00`/`$02` are not inverted. |
 | Commodore include file `libraries/configregs.i` | The first 16 bytes (registers `00` to `3C`) are inverted by the system when read in, except `er_Type`. The second 16 bytes (from register `40`) are the control part with the read/write registers; nothing is said about inverting them. |
-| WinUAE | Registers `00` and `40` are stored as they are. All others are inverted. |
-| FS-UAE | The same as WinUAE (the file is the same). |
 
 A web search for card designs and bus notes found no page that tests register `40` on a real card. The pages found repeat the manuals: [Expansion Library on the AmigaOS wiki](https://wiki.amigaos.net/wiki/Expansion_Library), [configregs.i from the Developer CD](https://discmaster.textfiles.com/file/18/Amiga%20Developer%20CD%20v2.1.iso/Reference/HTML/Includes_and_Autodocs_2._guide/node00F9.html?html=true).
 
-**This site uses:** registers `00` and `40` are not inverted, all other read registers are. Reason: the include file limits the inverting to the first 16 bytes, and both reference programs do the same. Register `40` is reserved and is 0 on normal cards, so on a real card the question only decides whether it reads as `$0` or `$F` half-bytes.
+**This site uses:** registers `00` and `40` are not inverted, all other read registers are. Reason: the include file limits the inverting to the first 16 bytes. Register `40` is reserved and is 0 on normal cards, so on a real card the question only decides whether it reads as `$0` or `$F` half-bytes.
 
 !!! info "Not in the Commodore documents"
     A card's register `40` reads back as stored (not inverted), like register `00`.
-
-    Source: [WinUAE, expansion.cpp lines 432 to 451](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L432-L451); [FS-UAE, expansion.cpp lines 432 to 451](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/expansion.cpp#L432-L451).
 
 ## The read registers, byte by byte
 
@@ -246,8 +242,6 @@ Source: Amiga Hardware Reference Manual, appendix K, [Register Bit Assignments](
     - A write to `4C` moves on to the next card whether or not the card says it can be shut up. The card then answers nowhere.
     - After the last card has been configured, a machine with a 68000 or 68010 has nothing answering at `$E80000`: reads give whatever an address with no device gives. On a machine with a 68020 or later the area still answers, and reads look like an empty card that gives no valid type.
 
-    Source: [WinUAE, expansion.cpp lines 772 to 843](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L772-L843) (word writes), [lines 845 to 933](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L845-L933) (byte writes) and [lines 397 to 410](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L397-L410) (after the last card). FS-UAE has the same file: [expansion.cpp lines 772 to 933](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/expansion.cpp#L772-L933).
-
 **Not known:** the exact test Kickstart uses to decide that no card is left in the chain. It would be settled by reading the `expansion.library` code of a Kickstart ROM, or by a test with an empty machine.
 
 ## Where Kickstart puts the cards
@@ -266,7 +260,7 @@ A bus master on a Zorro III machine that reads Zorro II memory space always gets
 Sources: Amiga Hardware Reference Manual, appendix K, [The Zorro III Rationale](https://amigadev.grimore.org/Hardware_Manual_guide/node028f.html) (figure K-1) and [Bus Memory Mapping and Cache Support](https://amigadev.grimore.org/Hardware_Manual_guide/node0293.html).
 
 !!! info "Not in the Commodore documents"
-    The manuals do not give the rule Kickstart uses to pick an address. WinUAE works out ahead of time which address Kickstart will give each card, with this rule:
+    The manuals do not give the rule Kickstart uses to pick an address. The address can be worked out ahead of time with this rule:
 
     - Zorro II space is handled as slots of 64 KB. A card always gets a place whose address is a multiple of its own size.
     - A Zorro II card of 512 KB or more goes to the lowest free place in `$200000` to `$9FFFFF`.
@@ -274,9 +268,7 @@ Sources: Amiga Hardware Reference Manual, appendix K, [The Zorro III Rationale](
     - A very old kind of card with type bits `01` (from before the final Autoconfig rules) gets its address through a byte write to offset `22` and is placed as a 64 KB card.
     - A Zorro III card goes to the lowest free address from `$40000000` upward that is a multiple of its size. A Zorro III card that does not use the extended size table takes a 16 MB place, whatever its size code says.
 
-    The manual gives `$10000000` to `$7FFFFFFF` as the Zorro III area. WinUAE and FS-UAE both start real Zorro III cards at `$40000000` and keep `$10000000` for a memory layout of their own, which is left out here.
-
-    Source: [WinUAE, expansion.cpp lines 2635 to 2713](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L2635-L2713) (the rule), [lines 2734 to 2736](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L2734-L2736) (first slot kept back) and [include/memory.h lines 36 to 41](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/include/memory.h#L36-L41) (start addresses). FS-UAE: [expansion.cpp lines 2635 to 2713](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/expansion.cpp#L2635-L2713).
+    The manual gives `$10000000` to `$7FFFFFFF` as the Zorro III area. The cards are placed from `$40000000` upward.
 
 ## What Kickstart does with a card after it is placed
 

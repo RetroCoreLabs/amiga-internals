@@ -87,7 +87,6 @@ Lisa reads `$F8` in the low byte; ECS Denise reads `$FC`.
 
 !!! info "Not in the Commodore documents"
     The whole word reads `$00F8` on the Amiga 1200 and `$FCF8` on the Amiga 4000. The high byte differs because it comes from the board's shift register, not from Lisa.
-    Source: [WinUAE, custom.cpp lines 2339 to 2359](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2339-L2359).
 
 ### BPLCON0, `$DFF100`, write
 
@@ -134,7 +133,6 @@ ZDBPSEL (bits 14 to 12) now chooses among 8 planes: 0 is plane 1, 7 is plane 8.
 
 !!! info "Not in the Commodore documents"
     With RDRAM = 1, a read of `$DFF180` to `$DFF1BE` gives the colour of the bank chosen in BPLCON3. With LOCT = 0 the word holds the high 4 bits of red, green and blue in bits 11 to 0, and the colour's genlock bit in bit 15. With LOCT = 1 it holds the low 4 bits of each. With RDRAM = 0 the read gives `$FFFF`. Writes to the colour registers are ignored while RDRAM is 1.
-    Source: [WinUAE, custom.cpp lines 4208 to 4234](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4208-L4234).
 
 ### BPLCON3, `$DFF106`, write
 
@@ -218,10 +216,8 @@ All bits are 0 after reset. CLXDAT is not changed. A plane that is not enabled c
 A write to CLXCON clears CLXCON2:
 
 - **The Commodore documents.** The AA specification says so twice: in its compatibility notes ("CLXCON2 is reset by a write to CLXCON, so that old game programs will be able to correctly detect collisions") and in the CLXCON entry. The Lisa chip specification (Commodore part 391227-01, 15 August 1991) lists CLXCON2 at `$10E` among the registers cleared by the reset pin and says nothing about CLXCON clearing it ([scan](https://oldcrap.org/wp-content/uploads/2023/04/amiga-all-spec-lisa-391227.pdf)).
-- **WinUAE.** The part that works out collisions sets its copy of CLXCON2 to 0 each time CLXCON is written, and takes a new CLXCON2 value only from a write to `$10E` ([drawing.cpp, lines 3628-3638](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3628-L3638)). A second copy of the register, kept only for saving the machine state, is not cleared ([custom.cpp, lines 4164-4172](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4164-L4172)); it takes no part in collisions.
-- **FS-UAE.** The same ([drawing.cpp, lines 3536-3546](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/drawing.cpp#L3536-L3546); [custom.cpp, lines 4172-4180](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/custom.cpp#L4172-L4180)).
 - **What the search found.** Only copies of the AA specification text; no test on a real machine.
-- **Value used here.** A write to CLXCON clears CLXCON2. The AA specification and both programs agree; there is no disagreement. A program that uses planes 7 and 8 in collisions must write CLXCON first and CLXCON2 after it.
+- **Value used here.** A write to CLXCON clears CLXCON2. The AA specification says so and nothing found says otherwise. A program that uses planes 7 and 8 in collisions must write CLXCON first and CLXCON2 after it.
 
 The AA specification's alphabetical list prints the address of CLXCON2 as `10C`; its address list and the box above agree on `$10E`.
 
@@ -323,7 +319,6 @@ Source: the AA specification, sections 2 and 5.
 
     !!! info "Not in the Commodore documents"
         The table above is what the chip does: control 0 takes a new colour, 1 changes blue, 2 changes red, 3 changes green, and only the top 6 bits of the part are replaced.
-        Source: [WinUAE, drawing.cpp lines 4522 to 4531](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4522-L4531).
 
 - **HAM with 6 planes** works as in OCS, and now also in high resolution and SuperHires.
 - **Half-bright** is still there, for programs that use it: 6 planes with HAM and DPF both 0. KILLEHB (BPLCON2 bit 9) switches it off to get 64 true colours. The AA specification gives two answers on resolution: its section 2 says half-bright needs SHRES and HIRES both 0, its section 5 lists half-bright among the high resolution and SuperHires modes. The [Denise](../chips/denise/index.md) page has the rule the chip follows (every resolution).

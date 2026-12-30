@@ -16,9 +16,7 @@ The test program notes that RAMSEY -07 lets its registers be read only in superv
 The chips are marked with a revision number: the Amiga Hardware Database names "Ramsey 4" on A4000 boards of revision 1, and "Ramsey-04" and "Ramsey-07" for the Amiga 3000. The Big Book of Amiga Hardware says that the SCSI DMA chip marked -02 is meant to work with Ramsey-04 and the one marked -04 with Ramsey-07, and that the pairs cannot be mixed.
 
 !!! info "Not in the Commodore documents"
-    WinUAE gives the version code $0D to the Amiga 3000 and the Amiga 3000 tower and $0F to the Amiga 4000 and the Amiga 4000 tower. It treats a board whose code is below $0F as carrying the older SCSI DMA chip.
-
-    Source: [WinUAE, cfgfile.cpp lines 10044 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10044-L10087); [WinUAE, a2091.cpp line 4054](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L4054).
+    The version code is $0D on the Amiga 3000 and the Amiga 3000 tower and $0F on the Amiga 4000 and the Amiga 4000 tower. A board whose code is below $0F carries the older SCSI DMA chip.
 
 Not known: the Commodore part numbers and the pin list. The A3000 schematic sheets show the pins; the scan has no usable text. The parts list of the A3000 calls the chip only "RAM CONTROLLER".
 
@@ -74,9 +72,7 @@ RAMWIDTH is 1 after power-on on the A3000+. RAMSIZE follows a jumper on the boar
 The RAM needs a refresh cycle at least every 15.625 microseconds in the plain mode and at least every 10 microseconds in page-detect mode. Source: A3000+ specification, section 2.2.1 and table 2-3.
 
 !!! info "Not in the Commodore documents"
-    In WinUAE the control register is 0 after power-on, keeps its value through a keyboard reset, and reads back the written value at once. The control register is seen at every address in $DE0000-$DE7FFF whose two lowest bits are 11 and whose bits 7 and 6 are 00; the version register at every such address whose bits 7 and 6 are 01. Addresses with the two lowest bits 11 and bits 7 and 6 equal to 10 or 11 read $FF.
-
-    Source: [WinUAE, gayle.cpp lines 898 to 915](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L898-L915) (writing); [WinUAE, gayle.cpp lines 917 to 958](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L917-L958) (reading); [WinUAE, gayle.cpp lines 2295 to 2300](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L2295-L2300) (power-on values).
+    The control register is 0 after power-on, keeps its value through a keyboard reset, and reads back the written value at once. The control register is seen at every address in $DE0000-$DE7FFF whose two lowest bits are 11 and whose bits 7 and 6 are 00; the version register at every such address whose bits 7 and 6 are 01. Addresses with the two lowest bits 11 and bits 7 and 6 equal to 10 or 11 read $FF.
 
 Not known: what the bits mean on the Amiga 4000, where the RAM is in SIMM modules and the access time can be set to 60 or 80 ns by a program (Amiga Hardware Database, A4000). A RAMSEY specification for the A4000 chip, or the A4000 ROM code that writes $DE0003, would settle it.
 

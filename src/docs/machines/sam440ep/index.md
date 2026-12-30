@@ -137,7 +137,7 @@ The firmware can start from two of the four SATA ports only, J20 and J23. Source
 
 ## In emulators
 
-QEMU has no Sam440ep. No emulator of the board was found.
+No emulator of the board was found.
 
 ## Not known
 

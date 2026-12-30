@@ -134,8 +134,6 @@ Write only.
     - The 12/24 hour select register keeps only bit 0, and the leap year counter only bits 1 and 0.
     - A memory cell in block 10 and the cell with the same number in block 11 are fully separate; a write to one does not change the other.
 
-    Source: [WinUAE, rtc.cpp lines 88 to 196](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rtc.cpp#L88-L196).
-
 ## Reading the time
 
 1. Write MODE = `0` (Timer EN = 0, page 00). The counters stand still.

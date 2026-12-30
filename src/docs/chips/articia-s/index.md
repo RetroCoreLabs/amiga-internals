@@ -2,7 +2,7 @@
 
 The Articia S by Mai Logic is the chip between processor, memory and PCI (the "north bridge") on the [AmigaOne SE, XE and Micro-A1](../../machines/amigaone/index.md) and on the [Pegasos I](../../machines/pegasos/index.md). It holds the memory controller, a PCI bus and an AGP port, which counts as a second PCI bus.
 
-**There is no public data sheet.** The AmigaOne XE manual refers to an "Articia S Data Book version 1.0.5". No copy was found. What stands here is read from programs that use the chip: the first U-Boot of the AmigaOne, Linux, and QEMU.
+**There is no public data sheet.** The AmigaOne XE manual refers to an "Articia S Data Book version 1.0.5". No copy was found. What stands here is read from programs that use the chip: among them the first U-Boot of the AmigaOne, and Linux.
 
 ## Address map
 
@@ -18,20 +18,20 @@ The Articia S by Mai Logic is the chip between processor, memory and PCI (the "n
     | $FEF00000 | 1 byte | PCI interrupt acknowledge: a read gives the vector of the 8259 pair in the south bridge |
     | $FFF00000 | 512 KB | Boot ROM |
 
-    Source: [Linux, amigaone.dts lines 40 to 51](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/boot/dts/amigaone.dts#L40-L51); [U-Boot 2010.06, articiaS.h lines 116 to 134](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.h#L116-L134); [QEMU, articia.c lines 90 to 130](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/articia.c#L90-L130); ROM: [U-Boot 2010.06, AmigaOneG3SE.h lines 126 to 133](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/include/configs/AmigaOneG3SE.h#L126-L133).
+    Source: [Linux, amigaone.dts lines 40 to 51](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/boot/dts/amigaone.dts#L40-L51); [U-Boot 2010.06, articiaS.h lines 116 to 134](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.h#L116-L134); ROM: [U-Boot 2010.06, AmigaOneG3SE.h lines 126 to 133](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/include/configs/AmigaOneG3SE.h#L126-L133).
 
-QEMU maps only the first $E0000 bytes at $FD000000 on the AmigaOne, because the settings memory sits at $FD0E0000: [QEMU, amigaone.c lines 38 to 43](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/amigaone.c#L38-L43). For the Pegasos I it maps all 16 MB: [QEMU, pegasos.c lines 220 to 231](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/pegasos.c#L220-L231).
+On the AmigaOne only the first $E0000 bytes at $FD000000 can be used this way, because the settings memory sits at $FD0E0000. On the Pegasos I it is all 16 MB.
 
-The configuration registers work as on a PC: write bus, device, function and register number to the address register with bit 31 set, then read or write the data register. Both are little-endian: [QEMU, articia.c lines 90 to 138](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/articia.c#L90-L138).
+The configuration registers work as on a PC: write bus, device, function and register number to the address register with bit 31 set, then read or write the data register. Both are little-endian.
 
 ## As seen on the PCI bus
 
 | Device, function | Maker and device number | What it is |
 |---|---|---|
 | 0, 0 | $10CC, $0660 | Host bridge |
-| 1, 0 (U-Boot); 0, 1 (QEMU) | $10CC, $0661 | AGP bridge |
+| 1, 0 or 0, 1 | $10CC, $0661 | AGP bridge |
 
-Sources disagree on where the AGP bridge sits. The first U-Boot for the board lists it as device 1, function 0: [U-Boot 2010.06, articiaS_pci.c lines 124 to 137](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS_pci.c#L124-L137). QEMU puts it at device 0, function 1: [QEMU, articia.c lines 184 to 191](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/articia.c#L184-L191). A list of PCI devices from a real board would settle it.
+It is not certain where the AGP bridge sits. The first U-Boot for the board lists it as device 1, function 0: [U-Boot 2010.06, articiaS_pci.c lines 124 to 137](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS_pci.c#L124-L137). It may also be device 0, function 1. A list of PCI devices from a real board would settle it.
 
 ## Registers in its configuration space
 
@@ -40,8 +40,8 @@ Sources disagree on where the AGP bridge sits. The first U-Boot for the board li
 
     | Offset | Name | What is known |
     |---|---|---|
-    | $40 | | Base address of the general purpose pins, read by QEMU |
-    | $44 | | Writing $11 turns the pins on in QEMU |
+    | $40 | | Base address of the general purpose pins |
+    | $44 | | Writing $11 turns the pins on |
     | $50-$53 | GLOBALINFO | $52 bit 6: the arbiter of PCI bus 1 is inside the chip (worked out from the name B1ARBITER) |
     | $54-$55 | GLOBALCTL | |
     | $56 | NVRAMCTL | $0B turns the settings memory on |
@@ -62,7 +62,7 @@ Sources disagree on where the AGP bridge sits. The first U-Boot for the board li
     | $CC, $CD | RAS control | |
     | $D2 | | U-Boot sets bit 2, on device 1, function 0. Meaning not known |
 
-    Source: [U-Boot 2010.06, articiaS.h lines 9 to 113](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.h#L9-L113), [U-Boot 2010.06, articiaS.c lines 396 to 645](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.c#L396-L645), [U-Boot 2010.06, board_asm_init.S lines 40 to 85](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/board_asm_init.S#L40-L85); for $40 and $44 [QEMU, articia.c lines 207 to 228](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/articia.c#L207-L228).
+    Source: [U-Boot 2010.06, articiaS.h lines 9 to 113](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.h#L9-L113), [U-Boot 2010.06, articiaS.c lines 396 to 645](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.c#L396-L645), [U-Boot 2010.06, board_asm_init.S lines 40 to 85](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/board_asm_init.S#L40-L85). The rows $40 and $44 are not in it.
 
     A program that skips the memory set-up, as an emulator may, needs none of the registers from $90 on to do anything. That is worked out.
 
@@ -78,11 +78,10 @@ Sources disagree on where the AGP bridge sits. The first U-Boot for the board li
     | 2 | Direction: 0 = in, 1 = out |
 
     Pin 0 is the data line and pin 1 the clock line of a two-wire bus to the memory modules. The modules answer with their size and speed at addresses $51 and $52.
-    Source: [QEMU, articia.c lines 44 to 88](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/articia.c#L44-L88), [QEMU, articia.c lines 207 to 228](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/pci-host/articia.c#L207-L228); [QEMU, amigaone.c lines 335 to 345](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/amigaone.c#L335-L345).
 
 ## Interrupts
 
-The chip has no interrupt controller that the known software uses. PCI interrupts go to the south bridge, whose pair of 8259 controllers drives the processor's interrupt input: [QEMU, amigaone.c lines 358 to 370](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/amigaone.c#L358-L370). A read of $FEF00000 gives the vector: [Linux, setup.c lines 86 to 113](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/platforms/amigaone/setup.c#L86-L113).
+The chip has no interrupt controller that the known software uses. PCI interrupts go to the south bridge, whose pair of 8259 controllers drives the processor's interrupt input. A read of $FEF00000 gives the vector: [Linux, setup.c lines 86 to 113](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/platforms/amigaone/setup.c#L86-L113).
 
 ## Known faults
 
@@ -104,10 +103,10 @@ The AmigaOne SE handbook text speaks of an "Articia S with fix". What was fixed 
 |---|---|
 | Full meaning of the registers | The data book |
 | Differences between Articia S and Articia Sa | Mai Logic named the Sa in [August 2003](https://amiga-news.de/en/news/AN-2003-08-00067-EN.html) with its own interrupt controller, clock generator and timers. No board with it was found |
-| How $44 is built up | The data book. QEMU's own source marks it as unknown |
+| How $44 is built up | The data book |
 
 ## Sources
 
-- U-Boot 2010.06, Linux and QEMU source at the lines linked above. Read.
+- U-Boot 2010.06 and Linux source at the lines linked above. Read.
 - *AmigaOne XE Motherboard User Manual*: <https://intuitionbase.com/sites/default/files/2024-08/AmigaOne-XE_Motherboard_UserManual.pdf>. Read.
 - Not found: the Articia S Data Book.

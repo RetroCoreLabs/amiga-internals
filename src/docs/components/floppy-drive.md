@@ -42,7 +42,7 @@ All eight bits are outputs. A name ending in `*` is true when the line is low (b
 
 Source: Amiga Hardware Reference Manual, chapter 8, table 8-5, and appendix H "Signals When Driving a Disk".
 
-**Side numbers.** Table 8-5 of the manual only says "zero indicates the upper head". Appendix H says the plug pin SIDEB* is low for side 1 and high for side 0. The port bit drives that pin directly, so bit 2 = 0 is side 1 and bit 2 = 1 is side 0. Both reference implementations compute side = 1 - bit 2, which is the same ([WinUAE, disk.cpp lines 3528 to 3528](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3528-L3528), [FS-UAE, disk.cpp lines 3602 to 3602](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L3602-L3602)). Side 0, the lower head, is the side whose tracks come first in an image file and whose sectors carry even track numbers. The documents do not disagree here; they only use two names for the same head.
+**Side numbers.** Table 8-5 of the manual only says "zero indicates the upper head". Appendix H says the plug pin SIDEB* is low for side 1 and high for side 0. The port bit drives that pin directly, so bit 2 = 0 is side 1 and bit 2 = 1 is side 0. So side = 1 - bit 2. Side 0, the lower head, is the side whose tracks come first in an image file and whose sectors carry even track numbers. The documents do not disagree here; they only use two names for the same head.
 
 Rules the manual gives for these lines:
 
@@ -56,14 +56,12 @@ Rules the manual gives for these lines:
 - Track 0 is at the outer edge of the disk.
 
 !!! info "Not in the Commodore documents"
-    Exact behaviour of the lines, as the working reference code does it:
+    Exact behaviour of the lines:
 
     - **Step.** The head moves at the moment bit 0 goes from 0 to 1. Every drive whose select line was low just before that write moves. The direction is the direction bit as it was before the write. The head does not go below cylinder 0. Inward it stops at cylinder 83, three past the last one of a normal disk.
     - **Motor.** The drive looks at the motor line only at the moment its select line goes from high to low. If the motor bit is 0 in that write, or was 0 just before that write, the motor turns on. If it was 1 before and is 1 in the write, the motor turns off.
     - **Drive light.** The light of the inside drive follows its motor. An outside drive also lights while it is selected.
     - **Two drives at once.** Lines and steps work on every drive that is selected, so one step pulse can move several heads.
-
-    Source: [WinUAE, disk.cpp lines 1903 to 1907](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L1903-L1907) (cylinder 83), [WinUAE, disk.cpp lines 3613 to 3627](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3613-L3627) (step), [WinUAE, disk.cpp lines 1861 to 1862](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L1861-L1862) and [WinUAE, disk.cpp lines 3644 to 3665](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3644-L3665) (motor), [WinUAE, disk.cpp lines 3687 to 3689](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3687-L3689) (light).
 
 ## Input lines: CIA-A port A, $BFE001
 
@@ -84,8 +82,6 @@ Source: Amiga Hardware Reference Manual, chapter 8, table 8-5, and appendix E "E
     - **Ready.** The line goes true about 18 pictures of 312 lines (0.36 seconds on a PAL machine) after the motor is turned on, and only if a disk is in the drive. It goes false when the motor is turned off: at once on an outside drive, about 30 colour clocks (8.5 microseconds) later on the inside drive of an A500 or A2000.
     - **Disk change.** The line goes true the moment the disk is taken out. A step pulse clears it only if a disk is in the drive at that moment. The pulse counts even when the head cannot move, for example outward at cylinder 0.
     - **No disk.** An empty drive reads as write protected (bit 3 = 0).
-
-    Source: [WinUAE, disk.cpp lines 3743 to 3783](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3743-L3783) (the four lines), [WinUAE, disk.cpp lines 120 to 120](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L120-L120) and [WinUAE, disk.cpp lines 2003 to 2004](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2003-L2004) (ready delay; the code adds a small random time of its own, left out here), [WinUAE, disk.cpp lines 2035 to 2038](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2035-L2038) (ready off), [WinUAE, disk.cpp lines 2025 to 2033](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2025-L2033) and [WinUAE, disk.cpp lines 3764 to 3766](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3764-L3766) (the 30 colour clocks), [WinUAE, disk.cpp lines 1861 to 1862](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L1861-L1862) and [WinUAE, disk.cpp lines 1939 to 1942](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L1939-L1942) (disk change), [WinUAE, disk.cpp lines 835 to 847](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L835-L847) (write protect).
 
 The manual says to wait 500 milliseconds or for the ready line. The 0.36 seconds above is inside that, so the two do not disagree.
 
@@ -127,12 +123,9 @@ For the first two rows the two documents agree once one of them is turned over. 
 
 Other values in the manual: $80008000, $7FFF7FFF, $33333333 and $CCCCCCCC are reserved, $0Fxx0Fxx is free for users, $F0xxF0xx is kept for a longer identity.
 
-**What the two reference implementations do**
+**The identity bit by bit**
 
-Both work the same way. The identity is kept in the manual's turned-over form ($FFFFFFFF for a 3.5 inch drive, $55555555 for 5.25 inch, $AAAAAAAA for high density). A 1 bit pulls the ready line low. The bit counter is moved one place **before** each bit is given out, so the first bit read after the motor-off reset is the second bit of the pattern, and the first bit of the pattern comes last. For the two patterns that go 0101..., this one-place shift turns every bit over again. The result as read from the CIA is $55555555 for 5.25 inch and $AAAAAAAA for high density: the `resources/disk.h` values.
-
-- One reference implementation: [WinUAE, disk.cpp lines 160 to 174](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L160-L174) (values and which drive gives which), [WinUAE, disk.cpp lines 704 to 760](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L704-L760) (choice by drive type and disk), [WinUAE, disk.cpp lines 3648 to 3668](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3648-L3668) (counter and bit), [WinUAE, disk.cpp lines 3754 to 3761](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3754-L3761) (bit on the ready line), [WinUAE, disk.cpp lines 2013 to 2014](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2013-L2014) (reset at motor off).
-- A second reference implementation: [FS-UAE, disk.cpp lines 163 to 177](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L163-L177), [FS-UAE, disk.cpp lines 707 to 763](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L707-L763), [FS-UAE, disk.cpp lines 3722 to 3742](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L3722-L3742), [FS-UAE, disk.cpp lines 3828 to 3835](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L3828-L3835), [FS-UAE, disk.cpp lines 2040 to 2041](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L2040-L2041). It does the same.
+The Commodore documents do not give these steps. Think of the identity as kept in the manual's turned-over form ($FFFFFFFF for a 3.5 inch drive, $55555555 for 5.25 inch, $AAAAAAAA for high density). A 1 bit pulls the ready line low. The bit counter is moved one place **before** each bit is given out, so the first bit read after the motor-off reset is the second bit of the pattern, and the first bit of the pattern comes last. For the two patterns that go 0101..., this one-place shift turns every bit over again. The result as read from the CIA is $55555555 for 5.25 inch and $AAAAAAAA for high density: the `resources/disk.h` values.
 
 **What real machines do**
 
@@ -150,15 +143,13 @@ The values as read from bit 5 of $BFE001, first bit as the top bit:
 | 5.25 inch, 40 tracks | $55555555 |
 | No drive; the inside drive of an A500 or A2000 | $FFFFFFFF |
 
-Why: the include file, both reference implementations, the test report and the Linux driver all give these. Only the manual's table differs, and only in the two 0101 patterns, where it prints the as-read value under a heading that says turned over.
+Why: the include file, the test report and the Linux driver all give these. Only the manual's table differs, and only in the two 0101 patterns, where it prints the as-read value under a heading that says turned over.
 
 !!! info "Not in the Commodore documents"
     - The drive's bit counter goes back to the start when its motor goes from on to off. It moves one place each time the select line goes from high to low. After 32 bits it starts over.
     - A high density drive reports as a double density drive when it is empty or holds a double density disk, and as high density only while a high density disk is in it. The software must read the identity again after each disk change. (The test report above says a real empty drive keeps the answer of the last disk. The software reads the identity after a disk goes in, so the two give the same result in use.)
     - The drive inside an A500 or A2000 has no identity circuit. With the motor off its ready line simply shows "not ready" (high), which reads as $FFFFFFFF, "no drive". The operating system takes drive 0 as always present.
     - The drive inside an A1200 does give an identity: its ready line is low for all 32 bits, as a 3.5 inch drive on the plug. Kickstart 3.0 and 3.1 for the A1200 ask drive 0 for it. The loop that reads the 32 bits is at $FC0462 in 3.1 (40.68) and $F952E6 in 3.0 (39.106). When the answer is "no drive", Kickstart 3.1 stays at the insert-disk picture with a disk in the drive (seen in an emulator).
-
-    Source: [WinUAE, cfgfile.cpp line 9922](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9922) (all models) and [WinUAE, cfgfile.cpp line 9990](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9990) (the A500 is the exception), [WinUAE, disk.cpp lines 160 to 174](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L160-L174), [WinUAE, disk.cpp lines 3648 to 3668](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3648-L3668), [WinUAE, disk.cpp lines 3754 to 3761](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3754-L3761).
 
 Sources for the documents: Amiga Hardware Reference Manual, appendix H "Device I.D." and appendix E "Identification Mode"; include file `resources/disk.h` (release 44.1); include file `devices/trackdisk.h`, which names the three drive kinds DRIVE3_5 = 1, DRIVE5_25 = 2 and DRIVE3_5_150RPM = 3.
 
@@ -198,8 +189,6 @@ Source: Amiga Hardware Reference Manual, chapter 8 "DSKLEN - Length, Direction, 
 
     Why the length must be written twice, why the last word is lost and how the three words work: [Paula, the disk part](../chips/paula/index.md#the-disk-part).
 
-    Source: [WinUAE, disk.cpp lines 4886 to 4945](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4886-L4945) (DSKLEN), [WinUAE, disk.cpp lines 132 to 134](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L132-L134) and [WinUAE, disk.cpp lines 3949 to 3961](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3949-L3961) (the three words).
-
 ## Paula: DSKBYTR, $DFF01A, read only
 
 | Bit | Name | Meaning |
@@ -231,8 +220,6 @@ Source: Amiga Hardware Reference Manual, chapter 8 "DSKSYNC - Disk Input Synchro
     - The sync interrupt is asked for once when a match starts, not again while the same match lasts.
     - It is not asked for while a write transfer is running.
     - Writing a new value to DSKSYNC that is equal to the 16 bits Paula holds right now asks for the interrupt at once.
-
-    Source: [WinUAE, disk.cpp lines 4328 to 4337](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4328-L4337) and [WinUAE, disk.cpp lines 5191 to 5201](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L5191-L5201).
 
 ## Paula: DSKDATR ($DFF008) and DSKDAT ($DFF026)
 
@@ -273,8 +260,6 @@ Source: Amiga Hardware Reference Manual, chapter 8 "Disk Interrupts".
 !!! info "Not in the Commodore documents"
     If DSKLEN is written with a length of 0 while the transfer is enabled, the disk block interrupt is asked for at once and the transfer is off again.
 
-    Source: [WinUAE, disk.cpp lines 4933 to 4936](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4933-L4936) and [WinUAE, disk.cpp lines 3881 to 3886](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3881-L3886).
-
 ## Bit rate and track length
 
 | | Value | Source |
@@ -289,8 +274,6 @@ Source: Amiga Hardware Reference Manual, chapter 8 "Disk Interrupts".
     - Paula makes its bit clock from the colour clock. One bit is 7 colour clocks: 1.974 microseconds on a PAL machine (3,546,895 Hz), 1.956 microseconds on an NTSC machine (3,579,545 Hz). The manual rounds this to 2.
     - The disk turns 5 times a second (300 turns a minute). One turn therefore holds colour clock / (7 x 5) bits: 101,340 bits = 12,668 bytes on PAL and 102,272 bits = 12,784 bytes on NTSC. This is the longest track that can be written without running over its own start.
     - The manual and these numbers do not disagree; the manual gives the rounded bit time and no track length.
-
-    Source: [WinUAE, disk.cpp lines 79 to 84](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L79-L84).
 
 ## Double density and high density
 
@@ -307,8 +290,6 @@ Paula cannot take bits faster than one every 2 microseconds. The high density dr
 !!! info "Not in the Commodore documents"
     The half speed applies only while a high density disk is in the drive: only then does the drive report as high density and only then is the track twice as long. With a double density disk the drive is a normal drive.
 
-    Source: [WinUAE, disk.cpp lines 734 to 739](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L734-L739) and [WinUAE, disk.cpp lines 2199 to 2211](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2199-L2211).
-
 Sector count and disk size: ADF FAQ, section 3.
 
 ### How many words go by in one line
@@ -323,7 +304,7 @@ One line of the picture is 227 colour clocks on a PAL machine, and one bit is 7.
 
 The word being written has left the three waiting places. That matters: if it kept its place until its last bit was out, the waiting words would run out about once every 4 to 6 words, one old bit would stay on the disk each time, and everything after it would lie one bit late. Such a track looks right at a glance and holds not one good sector. This was measured in an emulator that had that fault.
 
-Source: 227 colour clocks in a line: [Beam and memory slots](../chips/agnus/beam-and-dma.md); three words waiting, and the word leaving them when it starts to go out: [WinUAE, disk.cpp lines 4066 to 4082](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4066-L4082). The rest is worked out from the 7 colour clocks above.
+Source: 227 colour clocks in a line: [Beam and memory slots](../chips/agnus/beam-and-dma.md); three words waiting, and the word leaving them when it starts to go out: not from a document. The rest is worked out from the 7 colour clocks above.
 
 ## Reading a track, step by step
 

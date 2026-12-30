@@ -28,7 +28,7 @@ Not known: the pin list. The A600 and A1200 schematic sheets show it; the scans 
 ## Memory map that Gayle decodes
 
 !!! info "Not in the Commodore documents"
-    The whole table below. It is the address plan for Gayle as held in WinUAE, where it is noted as coming from a preliminary Gayle data sheet. The card slot addresses agree with the Linux header `amigayle.h` and the NetBSD header `gayle.h`.
+    The whole table below. It is said to come from a preliminary Gayle data sheet, which was not seen. The card slot addresses agree with the Linux header `amigayle.h` and the NetBSD header `gayle.h`.
 
     | Address range | Size | What is there |
     |---|---|---|
@@ -53,12 +53,10 @@ Not known: the pin list. The A600 and A1200 schematic sheets show it; the scans 
 
     On these two models the custom chip registers are seen only at $DFF000. They do not repeat through $C00000-$D7FFFF as on the Amiga 500.
 
-    Source: [WinUAE, gayle.cpp lines 45 to 63](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L45-L63) (the address plan); [WinUAE, gayle.cpp lines 487 to 491](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L487-L491) (answers only where address bits 19 and 17 are set, low 16 bits used); [WinUAE, gayle.cpp lines 1901 to 1930](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1901-L1930) (the card slot ranges and the hiding by a Zorro II board); [WinUAE, memory.cpp lines 3222 to 3238](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3238) (no custom register repeat).
-
 ## Registers
 
 !!! info "Not in the Commodore documents"
-    All of this section. The addresses and the bit names of bits 7 to 2 are in the Linux header `amigayle.h` (which says they were found by taking the card driver of the ROM apart) and in the NetBSD header `gayle.h`. Bits 1 and 0 of each register, the rules for writing, and the interrupt levels are from WinUAE.
+    All of this section. The addresses and the bit names of bits 7 to 2 are in the Linux header `amigayle.h` (which says they were found by taking the card driver of the ROM apart) and in the NetBSD header `gayle.h`. Bits 1 and 0 of each register, the rules for writing, and the interrupt levels are in neither header.
 
     Every register is one byte. The four registers are $1000 apart. Each answers at that one address only: the bytes beside it, and all other addresses from $DA4000 up, read 0.
 
@@ -158,8 +156,6 @@ Not known: the pin list. The A600 and A1200 schematic sheets show it; the scans 
 
     Not known: whether a reset clears the card status control bits and the card control register. A read of the four registers on a real machine straight after power-on would settle it.
 
-    Source: [WinUAE, gayle.cpp lines 91 to 140](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L91-L140) (addresses and bits); [WinUAE, gayle.cpp lines 331 to 380](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L331-L380) (reading and writing); [WinUAE, gayle.cpp lines 288 to 308](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L288-L308) (what a status change does); [WinUAE, gayle.cpp lines 232 to 271](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L232-L271) (interrupt levels); [WinUAE, gayle.cpp lines 190 to 225](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L190-L225) (the IDE flag and the drive's interrupt-off bit).
-
 ### What Kickstart does with them
 
 Read in Kickstart 3.1.4 for the Amiga 500 and 600 (46.143) as machine code; the addresses in brackets are in that ROM.
@@ -171,9 +167,7 @@ Read in Kickstart 3.1.4 for the Amiga 500 and 600 (46.143) as machine code; the 
 ## Card reset
 
 !!! info "Not in the Commodore documents"
-    A write of $00 to $A40000 starts a reset of the card. A read of one byte from $A40000 ends it. Source: Linux header `amigayle.h`. In WinUAE any write to $A40000-$A7FFFF resets the card's configuration.
-
-    Source: [WinUAE, gayle.cpp lines 1172 to 1182](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1172-L1182).
+    A write of $00 to $A40000 starts a reset of the card. A read of one byte from $A40000 ends it. Source: Linux header `amigayle.h`. Any write to $A40000-$A7FFFF resets the card's configuration.
 
 ## IDE port
 
@@ -195,8 +189,6 @@ Gayle gives the two chip selects of the drive and passes the drive's interrupt l
 
     Other addresses in $DD0000-$DEFFFF read 0. A write to any of them starts the code again.
 
-    Source: [WinUAE, gayle.cpp lines 827 to 846](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L827-L846); [WinUAE, memory.cpp lines 3260 to 3263](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3260-L3263) (the register block covers $DD0000-$DEFFFF).
-
 ### How a ROM uses it
 
 Kickstart 3.1.4 for the Amiga 500 and 600 runs on boards with and without Gayle. At $DE1000 a board without Gayle shows the custom chip registers again. The ROM must not mistake one for the other, so it tests for the repeat first ($F804C8 at the start, $FB7626 in the IDE driver):
@@ -217,8 +209,6 @@ Tested in an emulator with this ROM: with the custom registers repeated at $DE10
     On the Amiga 600 and 1200 the ROM is shown at $000000 after a reset, as on other models, but the overlay does not follow port A bit 0 of CIA-A. It ends at the first write to any register of CIA-A, whatever the value. Until then reads of $000000 upward give the ROM and writes there do not reach chip RAM.
 
     The Kickstart ROM is also seen at $A80000-$AFFFFF and again at $B00000-$B7FFFF on these two models.
-
-    Source: [WinUAE, cia.cpp lines 2128 to 2131](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2128-L2131) (overlay ends at a write to CIA-A); [WinUAE, cfgfile.cpp lines 10001 to 10037](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10001-L10037) (which models); [WinUAE, memory.cpp lines 3369 to 3384](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3369-L3384) (ROM at $A80000 and $B00000).
 
 The A600 schematic text names an OVL net, so a line for the overlay exists on the board. Which pin drives it was not read from the sheets.
 

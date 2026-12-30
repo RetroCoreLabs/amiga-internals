@@ -334,7 +334,7 @@ Rules from the same page:
 - Both files must be in `DEVS:Kickstarts/` with exactly the names below. Since WHDLoad 17.0 they may be in `WHDCOMMON:` instead.
 - The image must be an unchanged copy of the ROM. WHDLoad checks it (size and CRC16 from the Slave) and stops with a message if it is missing, of the wrong version, or changed.
 - The relocation files are in the archive `util/boot/skick346.lha` on Aminet. The archive may be passed on freely, but only whole and unchanged (`SKick.doc` in the archive).
-- The image has to be taken from a real machine by its owner, or come from a bought Amiga Forever set. Since WHDLoad 16.5 the Amiga Forever files work when renamed to the names below; the older coded ones also need the file `rom.key` in the same drawer.
+- The image has to be taken from a real machine by its owner, or come from a bought set. Since WHDLoad 16.5 the files of such a set work when renamed to the names below; the older coded ones also need the file `rom.key` in the same drawer.
 
 | Kickstart | Image file | Relocation file | Taken from |
 |---|---|---|---|
@@ -612,7 +612,6 @@ The one file under `data/` is a repaired sound file that the read-me says comes 
 
 !!! info "Not in the Commodore documents"
     Such an archive is an `.lha` file with the Slave and the data in it. The archive name carries the title, then marks split by `_`: a version such as `v1.3`, and words such as `AGA`, `CD32`, `NTSC`, `MT32`. An archive is taken to be a WHDLoad title when it holds at least one file ending in `.slave` and no `S/Startup-Sequence` at its top level.
-    Source: [FS-UAE, od-fs/Python/fsgameutil/whdload.py lines 99 to 133](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/od-fs/Python/fsgameutil/whdload.py#L99-L133) and [od-fs/Python/fsuae/whdload/runpreparation.py lines 538 to 551](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/od-fs/Python/fsuae/whdload/runpreparation.py#L538-L551).
 
 ## Known limits
 
@@ -646,8 +645,7 @@ WHDLoad runs on the emulated Amiga like any other program, so it asks for nothin
 | Enough memory beside the title's own | The saved chip memory and the preloaded files | "WHDLoadCD32", "Hints" |
 
 !!! info "Not in the Commodore documents"
-    Two of these points as met by one emulator. Its helper that sets the Amiga clock from the host clock waits before raising its level 2 interrupt, because WHDLoad may have replaced the interrupt handlers of AmigaOS at that moment and could not answer it. Its change log notes a correction to the timing of the 68020 in its exact mode for one Slave (Lionheart), and corrections to its 68030 MMU found with WHDLoad's own test programs.
-    Source: [WinUAE, filesys.cpp lines 1984 to 1991](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/filesys.cpp#L1984-L1991); [od-win32/winuaechangelog.txt line 2146](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L2146-L2146) and [line 3252](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L3252-L3252).
+    A helper that sets the Amiga clock from the host clock must wait before it raises its level 2 interrupt, because WHDLoad may have replaced the interrupt handlers of AmigaOS at that moment and could not answer it.
 
 Which chip set and processor a single title needs is told by its Slave: the flags Req68020 and ReqAGA, `ws_BaseMemSize` and `ws_ExpMem`, and the Kickstart image name. The install's read-me says the same in words, and names the title's display (the options `PAL` and `NTSC`). A table of all titles with their needs is not on whdload.de as one list; each title's page and read-me carries its own.
 
@@ -663,7 +661,7 @@ Pages of whdload.de that were opened and used, with what each backs:
 
 - [Front page](https://whdload.de/): what WHDLoad is, the packages and their names, the current version.
 - [What WHDLoad is for](https://whdload.de/docs/en/whatfor.html) and [Features](https://whdload.de/docs/en/feat.html): the purpose, memory limits, `MOVE SR` and 68060 handling.
-- [Requirements](https://whdload.de/docs/en/need.html): processor, Kickstart, memory, the Kickstart image and relocation file names, Amiga Forever, XPK.
+- [Requirements](https://whdload.de/docs/en/need.html): processor, Kickstart, memory, the Kickstart image and relocation file names, XPK.
 - [Installation](https://whdload.de/docs/en/install.html): where WHDLoad and its tools go.
 - [Usage and Options](https://whdload.de/docs/en/opt.html): every option, the prefs file, the return codes.
 - [Programming WHDLoad](https://whdload.de/docs/en/howto.html): the order of events, the icon rule, the differences between processors.
@@ -678,4 +676,3 @@ Pages of whdload.de that were opened and used, with what each backs:
 Other sources:
 
 - [skick346.lha](https://aminet.net/package/util/boot/skick346) on Aminet: the relocation files that were measured, and `SKick.doc`.
-- FS-UAE and WinUAE source, linked in the two boxes above.

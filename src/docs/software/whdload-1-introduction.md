@@ -45,7 +45,7 @@ Source: whdload.de, [What WHDLoad is for](https://whdload.de/docs/en/whatfor.htm
 | WHDLoad | One download | Free, from [whdload.de](https://whdload.de/). The package also has the tools that copy floppies: DIC, RawDIC and Patcher |
 | An "install" for each game | One small download each | The Slave with its icons and read-me |
 | The game itself | | The player's own disks, unchanged originals. Copies that were altered (a "cracked" game) usually do not work |
-| For some games: a Kickstart image | 256 or 512 KB | A copy of the ROM, from the owner's own Amiga or from the Amiga Forever set, which is sold |
+| For some games: a Kickstart image | 256 or 512 KB | A copy of the ROM, from the owner's own Amiga or from a set that is sold |
 | With each Kickstart image: its relocation file, ending in `.RTB` | Small | Free, in [skick346.lha](https://aminet.net/package/util/boot/skick346) on Aminet. Without it the image is not accepted |
 
 WHDLoad does not make a game for the A1200 run on an A500. What the game needs from the chips and the processor, it still needs.

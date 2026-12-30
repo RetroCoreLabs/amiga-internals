@@ -31,7 +31,6 @@ The device names follow one pattern (measured on floppy 2, 12 names): `4` plain,
 
 !!! info "Not in the Commodore documents"
     A tape drive that the installer accepts answers MODE SENSE with a block length of 512 bytes and density code `$10` (QIC-150). A READ that runs into the end of a tape file ends with CHECK CONDITION and the "file mark" bit set in the sense data, and the next READ starts in the next tape file.
-    Source: [WinUAE, scsitape.cpp lines 66](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scsitape.cpp#L66-L66), [lines 571 to 626](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scsitape.cpp#L571-L626) and [lines 628 to 667](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scsitape.cpp#L628-L667).
 
 ## The floppy image files
 
@@ -394,7 +393,6 @@ The Amiga Unix wiki offers two ZIP files of the version 2.1 tape. **Measured** o
 
 !!! info "Not in the Commodore documents"
     One program that uses these copies reads the tape as a folder or an archive with one file for each tape file. If a file named `index.tape` is there, its lines give the order, and it is not itself a tape file. A line that ends with a line feed means a file mark follows that tape file; an empty line means one more file mark. Without `index.tape`, the files are taken in the order the folder or archive gives them. Blocks are 512 bytes.
-    Source: [WinUAE, scsitape.cpp line 21](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scsitape.cpp#L21-L21), [lines 52 to 103](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scsitape.cpp#L52-L103) and [lines 205 to 305](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scsitape.cpp#L205-L305).
 
 To write a real tape, the wiki's method is: on a running Amiga Unix, wind the tape (`mt retension`), then copy each file in order with `dd if=<file> of=/dev/rmt/4hn bs=32k`, then `mt rewind`. Each `dd` ends with the device being closed, which writes the file mark. For versions before 2.1 the device is `/dev/rmt/4n`. (Amiga Unix wiki, "Creating a real installation tape".)
 
@@ -422,4 +420,3 @@ To read the copy without a tape drive at all, a program needs only the rules of 
 - libarchive, [cpio(5) manual page](https://github.com/libarchive/libarchive/blob/master/libarchive/cpio.5). Backs: the three cpio header layouts and the mode bits.
 - Linux kernel 6.1, [include/linux/sysv_fs.h](https://github.com/torvalds/linux/blob/v6.1/include/linux/sysv_fs.h) (superblock lines 66 to 96, inode lines 192 to 203, directory entry lines 205 to 210) and [fs/sysv/super.c](https://github.com/torvalds/linux/blob/v6.1/fs/sysv/super.c) (mark `$FD187E20` and block size lines 207 to 250, inode list start and sizes lines 309 to 327). Back: the s5 superblock, inode and directory layouts.
 - ncompress, [compress.c](https://github.com/vapier/ncompress/blob/main/compress.c), lines 101 to 107. Backs: the `compress` mark bytes and flag byte.
-- WinUAE, `scsitape.cpp`, linked in the two boxes above. Backs: the tape drive answers and the `index.tape` rules.

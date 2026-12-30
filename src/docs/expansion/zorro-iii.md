@@ -22,8 +22,6 @@ Source: Amiga Hardware Reference Manual, 3rd edition, appendix K, [The Zorro III
 !!! info "Not in the Commodore documents"
     Zorro III cards are placed from `$40000000` upward, each at a multiple of its own size. See [Autoconfig](autoconfig.md).
 
-    Source: [WinUAE, include/memory.h lines 36 to 37](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/include/memory.h#L36-L37) and [expansion.cpp lines 2685 to 2702](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L2685-L2702); FS-UAE has the same: [include/memory.h lines 39 to 40](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/include/memory.h#L39-L40).
-
 ## The basic cycle
 
 There is no bus clock in a Zorro III cycle. Each step follows a signal edge from the other side.

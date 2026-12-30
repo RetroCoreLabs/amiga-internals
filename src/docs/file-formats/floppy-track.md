@@ -165,8 +165,6 @@ The disk driver reads more than one turn, because it does not know where on the 
     - When a track is built from a sector image, sector 0 comes first after the gap and byte 3 of the info long of sector n is the sector count minus n.
     - The clock rule is applied over the whole track as one stream of bits, so the first word of each sector and the first word after the gap depend on the bit before.
 
-    Source: [WinUAE, disk.cpp lines 79 to 84](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L79-L84) (track and gap length), [WinUAE, disk.cpp lines 2196 to 2260](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2196-L2260) (building the track).
-
 ## High density
 
 The format is the same with 22 sectors. Sector numbers run 0 to 21 and byte 3 of the info long runs 22 down to 1. The bit time at Paula is the same, because the drive turns the disk at half speed. See [Floppy drive](../components/floppy-drive.md).

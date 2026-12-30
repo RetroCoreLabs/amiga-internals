@@ -77,14 +77,12 @@ Source: Amiga Hardware Database.
 | $F80000-$FFFFFF | Kickstart ROM | |
 
 !!! info "Not in the Commodore documents"
-    As WinUAE has this model:
+    How this model differs:
 
     - The memory map rules are those of the [Amiga 600](../a600/index.md): no repeat of the custom registers below $DF0000, 8520 chips only in $BF0000-$BFFFFF, Gayle answering in $DA0000-$DBFFFF, the ROM seen again at $A80000, $B00000 and $E00000.
     - A Zorro II type memory board placed inside $600000-$9FFFFF hides the card slot's common memory.
     - No clock chip unless an expansion brings one. When one is there it is at $DC0000.
     - The identity register gives $D1 (AA Gayle).
-
-    Source: [WinUAE, memory.cpp lines 3222 to 3285](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3285); [WinUAE, gayle.cpp lines 1901 to 1930](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1901-L1930) (the card slot and Zorro II boards); [WinUAE, gayle.cpp lines 832 to 846](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L832-L846) (the identity code); [WinUAE, cfgfile.cpp lines 10029 to 10037](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10029-L10037) (the settings of this model).
 
 ## Clocks
 
@@ -95,23 +93,17 @@ Not known: the dividers that make the 68EC020 clock, and which part makes the E 
 !!! info "Not in the Commodore documents"
     The time-of-day counter of CIA-A counts pictures (the vertical sync), not the mains frequency.
 
-    Source: [WinUAE, cfgfile.cpp line 9919](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9919) and [WinUAE, cfgfile.cpp lines 10029 to 10037](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10029-L10037); [WinUAE, cia.cpp lines 933 to 943](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L933-L943).
-
 ## Overlay
 
 !!! info "Not in the Commodore documents"
     As on the Amiga 600: after reset the ROM is seen at $000000, and the overlay ends at the first write to any CIA-A register, whatever is written. It does not follow port A bit 0.
-
-    Source: [WinUAE, cia.cpp lines 2128 to 2131](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2128-L2131); [WinUAE, cfgfile.cpp lines 10029 to 10037](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10029-L10037).
 
 ## Battery clock
 
 None on the board. A 22-pin header (the "clock port") takes a small card with a clock chip. The schematic marks the clock as optional and prints the chip name "RF5C01A" beside it. Source: A1200 Schematics; Amiga Hardware Database.
 
 !!! info "Not in the Commodore documents"
-    WinUAE gives this model a clock chip only when a fitted expansion carries one, and then uses a clock of the MSM6242B kind. So both kinds of clock chip may be met at $DC0000; a program tells them apart by how the registers behave.
-
-    Source: [WinUAE, cfgfile.cpp lines 10029 to 10037](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10029-L10037); [WinUAE, cia.cpp lines 2981 to 2984](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2981-L2984).
+    This model has a clock chip only when a fitted expansion carries one, and that clock may be of the MSM6242B kind. So both kinds of clock chip may be met at $DC0000; a program tells them apart by how the registers behave.
 
 ## Disk controllers
 

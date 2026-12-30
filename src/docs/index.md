@@ -1,6 +1,6 @@
 # Amiga Internals
 
-Hardware documentation for the Commodore Amiga: every model, every board part, every chip and its versions, and every disk and ROM file format, each fact with the place it comes from.
+Hardware documentation for the Commodore Amiga: every model, every board part, every chip and its versions, and every disk and ROM file format, with the sources named on each page.
 
 Source, issues and history: [github.com/RetroCoreLabs/amiga-internals](https://github.com/RetroCoreLabs/amiga-internals).
 

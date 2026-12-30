@@ -61,9 +61,9 @@ The 460EX has 36 address lines inside. A program uses 32-bit addresses, and the 
     | $FF000000 | $4_FF000000 | 2 MB | Programmable chip, 16 bits wide |
     | $FFF00000 | $4_FFF00000 | 1 MB | Flash ROM. The processor starts at $FFFFFFFC |
 
-    Source: [U-Boot for the Sam460ex, init.S lines 41 to 89](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/board/ACube/Sam460ex/init.S#L41-L89), [U-Boot for the Sam460ex, Sam460ex.h lines 40 to 101](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L40-L101), [U-Boot for the Sam460ex, Sam460ex.h lines 440 to 451](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L440-L451); start address [QEMU, sam460ex.c lines 51 to 57](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/sam460ex.c#L51-L57).
+    Source: [U-Boot for the Sam460ex, init.S lines 41 to 89](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/board/ACube/Sam460ex/init.S#L41-L89), [U-Boot for the Sam460ex, Sam460ex.h lines 40 to 101](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L40-L101), [U-Boot for the Sam460ex, Sam460ex.h lines 440 to 451](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L440-L451).
 
-    The size of the flash is not certain. U-Boot sets 1 MB. A note in QEMU says that the real board seems to have 512 KB: [QEMU, sam460ex.c lines 88 to 104](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/sam460ex.c#L88-L104).
+    The size of the flash is not certain. U-Boot sets 1 MB. The real board may have 512 KB.
 
 Parts inside the chip, at their real addresses:
 
@@ -79,8 +79,6 @@ Parts inside the chip, at their real addresses:
     | $C_08000000 | PCI I/O | |
     | $C_0EC00000 | PCI registers | Controller 1, input 0, for all four PCI lines |
 
-    Source: [QEMU, sam460ex.c lines 338 to 458](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/sam460ex.c#L338-L458).
-
 ## Interrupts
 
 The chip has four interrupt controllers with 32 inputs each. Controllers 1, 2 and 3 report to controller 0, on inputs 30, 10 and 16. Their critical output goes to the input one higher.
@@ -94,7 +92,7 @@ The chip has four interrupt controllers with 32 inputs each. Controllers 1, 2 an
     | 11 | Clock chip |
     | 12 | SM502 |
 
-    Source: [U-Boot for the Sam460ex, Sam460ex.c lines 105 to 111](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/board/ACube/Sam460ex/Sam460ex.c#L105-L111); the way they are joined: [QEMU, sam460ex.c lines 282 to 311](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/sam460ex.c#L282-L311).
+    Source: [U-Boot for the Sam460ex, Sam460ex.c lines 105 to 111](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/board/ACube/Sam460ex/Sam460ex.c#L105-L111). The way they are joined is not in it.
 
     The firmware writes a number in each PCI device: 116 for the SM502, 32 for everything in the PCI slot. The number is the controller times 32 plus the input, so 116 is input 20 of controller 3.
     Source: [U-Boot for the Sam460ex, Sam460ex.c lines 566 to 619](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/board/ACube/Sam460ex/Sam460ex.c#L566-L619).
@@ -108,11 +106,11 @@ The chip has four interrupt controllers with 32 inputs each. Controllers 1, 2 an
     |---|---|
     | Board clock into the 460EX | 50 MHz |
     | Serial port clock | 11.0592 MHz, from outside |
-    | Processor | 1150 MHz in QEMU |
-    | Main bus inside the chip | 230 MHz in QEMU |
-    | Bus of the simple parts, local bus | 115 MHz in QEMU |
+    | Processor | 1150 MHz |
+    | Main bus inside the chip | 230 MHz |
+    | Bus of the simple parts, local bus | 115 MHz |
 
-    Source: [U-Boot for the Sam460ex, Sam460ex.h line 40](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L40), [U-Boot for the Sam460ex, Sam460ex.h line 115](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L115), [QEMU, sam460ex.c lines 74 to 78](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/sam460ex.c#L74-L78).
+    Source: [U-Boot for the Sam460ex, Sam460ex.h line 40](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L40), [U-Boot for the Sam460ex, Sam460ex.h line 115](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L115).
 
 ## I2C devices
 
@@ -123,13 +121,13 @@ The chip has four interrupt controllers with 32 inputs each. Controllers 1, 2 an
     | $54 | Memory with the U-Boot settings |
     | $68 | Clock chip, M41T62 |
 
-    Source: [U-Boot for the Sam460ex, Sam460ex.h line 235](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L235), [U-Boot for the Sam460ex, Sam460ex.h lines 246 to 247](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L246-L247), [QEMU, sam460ex.c lines 342 to 348](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/sam460ex.c#L342-L348). QEMU has the similar M41T80 in place of the M41T62.
+    Source: [U-Boot for the Sam460ex, Sam460ex.h line 235](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L235), [U-Boot for the Sam460ex, Sam460ex.h lines 246 to 247](https://github.com/qemu/u-boot-sam460ex/blob/60b3916f33e617a815973c5a6df77055b2e3a588/include/configs/Sam460ex.h#L246-L247).
 
 ## Start-up
 
-The board starts with U-Boot. ACube's source for the 2010 version is [kept by the QEMU project](https://github.com/qemu/u-boot-sam460ex), and QEMU ships the built ROM. This makes the Sam460ex one of the few boards here whose firmware can be read and used freely.
+The board starts with U-Boot. ACube's source for the 2010 version is [kept on GitHub](https://github.com/qemu/u-boot-sam460ex). This makes the Sam460ex one of the few boards here whose firmware can be read and used freely.
 
-U-Boot starts from SATA disks, USB sticks, SD cards and the network. For AmigaOS it reads a second start program from the disk first. Source: *Sam460ex User Guide*, chapter Boot; [QEMU, amigang.rst lines 133 to 139](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/docs/system/ppc/amigang.rst#L133-L139).
+U-Boot starts from SATA disks, USB sticks, SD cards and the network. For AmigaOS it reads a second start program from the disk first. Source: *Sam460ex User Guide*, chapter Boot.
 
 What AmigaOS expects to find set up already:
 
@@ -147,10 +145,6 @@ What AmigaOS expects to find set up already:
 - MorphOS from version 3.8 ([hardware list](https://morphos-team.net/hardware)).
 - Linux. ACube has a kernel; the CRUX PPC 2 distribution ran without changes.
 
-## In emulators
-
-QEMU has `sam460ex`. It adds a SiI3112 SATA controller, which the real board does not have, because the SATA port of the 460EX is not emulated: [QEMU, sam460ex.c lines 424 to 444](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/sam460ex.c#L424-L444). AmigaOS runs on it. MorphOS stopped working in version 8.2 of QEMU ([QEMU for Amiga systems](https://qmiga.codeberg.page/)).
-
 ## Not known
 
 | What | What would settle it |
@@ -163,5 +157,5 @@ QEMU has `sam460ex`. It adds a SiI3112 SATA controller, which the real board doe
 ## Sources
 
 - ACube, *Sam460ex User Guide*, version 1.3, 8 December 2012: <https://www.acube-systems.biz/download.php?file=Sam460ex_EndUserManual_v1.3.pdf>. Read.
-- ACube's U-Boot source, QEMU and BBoot at the lines linked above. Read.
+- ACube's U-Boot source and BBoot at the lines linked above. Read.
 - Wikipedia, *Sam460ex*. Used for history and models.

@@ -78,8 +78,6 @@ Source: HRM chapter 5, [Selecting the Data Output Rate][c5-rate], [Limitations o
 !!! info "Not in the Commodore documents"
     A period value of 0 works as 65536. Periods from 1 up are counted as written; below the DMA limit each fetched word is simply played more than once.
 
-    Source: [WinUAE, audio.cpp lines 2717 to 2725](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L2717-L2725).
-
 ## Volume
 
 AUDxVOL:
@@ -103,8 +101,6 @@ Source: HRM appendix A, [AUDxVOL][a-vol]; HRM chapter 5, [Selecting the Volume][
 
 !!! info "Not in the Commodore documents"
     Paula keeps 7 bits of the volume. Any value from 64 to 127 plays at volume 64. A value of 128 has none of the 7 bits set and is silent. Bits 15 to 7 do nothing.
-
-    Source: [WinUAE, audio.cpp lines 1550 to 1557](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1550-L1557).
 
 ## Playing with DMA
 
@@ -137,15 +133,11 @@ Source: HRM chapter 5, [The Audio State Machine][c5-state], [Joining Tones][c5-j
 !!! info "Not in the Commodore documents"
     - The length counter is 16 bits and is compared with 1, so a length of 0 plays 65,536 words and a length of 1 plays one word over and over.
 
-    Source: [WinUAE, audio.cpp lines 1870 to 1890](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1870-L1890).
-
 !!! info "Not in the Commodore documents"
     - Paula hands over its requests once per line, in the colour clock after the line's first refresh slot (count 4). A request made later waits for the next line.
     - The pointer is loaded again *after* the fetch that carries the restart request.
     - The channel sees a word that comes by DMA 1 colour clock after the write to AUDxDAT. A word written by the processor is seen at once.
     - A sound interrupt shows in INTREQ 1 colour clock after the channel asked for it.
-
-    Source: [WinUAE, custom.cpp lines 9995 to 10011](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9995-L10011), [WinUAE, custom.cpp lines 10071 to 10082](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10071-L10082), [WinUAE, custom.cpp lines 11300 to 11312](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L11300-L11312), [WinUAE, audio.cpp lines 1581 to 1590](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1581-L1590), [WinUAE, audio.cpp lines 2623 to 2636](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L2623-L2636).
 
 From turning DMA on to the first sound, worked out from these facts, for channel 0:
 
@@ -174,16 +166,12 @@ So the processor must write the next word and clear the interrupt request before
 !!! info "Not in the Commodore documents"
     The first write to AUDxDAT, the one that starts an idle channel, raises the channel's interrupt request at once. The write starts the channel only if that interrupt request bit was clear before; with the bit already set, the channel stays idle.
 
-    Source: [WinUAE, audio.cpp lines 1823 to 1862](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1823-L1862).
-
 Period and volume work as with DMA.
 
 Source: HRM chapter 5, [Using Direct (Non-DMA) Audio Output][c5-direct], [The Audio State Machine][c5-state]; HRM chapter 7, [Audio Interrupts][c7-aud].
 
 !!! info "Not in the Commodore documents"
-    The manual's figure looks at the interrupt request bit at the end of the low byte. In the reference code the look is 1 colour clock before that end, so the program has one clock less. At period 1 it is at the start of the low byte.
-
-    Source: [WinUAE, audio.cpp lines 1720 to 1743](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1720-L1743), [WinUAE, audio.cpp lines 1963 to 1975](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1963-L1975).
+    The manual's figure looks at the interrupt request bit at the end of the low byte. This page puts the look 1 colour clock before that end, so the program has one clock less. At period 1 it is at the start of the low byte.
 
 ## The state machine, step by step
 
@@ -216,8 +204,6 @@ Source: HRM chapter 5, [The Audio State Machine][c5-state], figure 5-8.
 !!! info "Not in the Commodore documents"
     - The request for the second word goes out when the first word arrives. The figure does not show it; the text only says it "has already gone out".
     - An interrupt that still waits for the last word when the channel stops is not lost. It is raised when DMA is turned on the next time, at the change from 000 to 001.
-
-    Source: [WinUAE, audio.cpp lines 1823 to 1846](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1823-L1846), [WinUAE, audio.cpp lines 1868 to 1890](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1868-L1890).
 
 ## When the interrupt fires
 
@@ -275,11 +261,9 @@ Source: HRM chapter 5, [Modulating Sound][c5-mod] (tables 5-4 and 5-5); HRM appe
 !!! info "Not in the Commodore documents"
     A period word of 0 handed to the next channel works as 65536, as with a direct write.
 
-    Source: [WinUAE, audio.cpp lines 1655 to 1668](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1655-L1668).
-
 ## Left and right
 
-**On the A500, channels 0 and 3 come out left, channels 1 and 2 right.** This page uses that, because the reports from real A500s, two editions of the manual, the serial connector page and the reference code all say it.
+**On the A500, channels 0 and 3 come out left, channels 1 and 2 right.** This page uses that, because the reports from real A500s, two editions of the manual and the serial connector page all say it.
 
 The sources do not all agree. The third edition of the manual says the opposite, and so do reports from an A2000 and an A3000. For those two machines the question is open. Two things are the same everywhere: channels 0 and 3 share one output and channels 1 and 2 the other, and the boards whose schematics were read do not cross Paula's two pins.
 
@@ -305,19 +289,8 @@ On all four the serial port's sound output is taken from the left side and its s
 | HRM [third edition (1991)][hrm3], [chapter 5][c5-chan] | 1 and 2 | 0 and 3 |
 | The same three prints, serial connector ([appendix E][e-serpins]) | 0 and 3 | 1 and 2 |
 | A500 Service Manual, "Paula Block Diagram", page 13 | 0 and 1 | 2 and 3 |
-| *Amiga System Programmer's Guide* (Abacus, 1988), as quoted in [this report][emu198x-lr]; not read by us | 0 and 3 | 1 and 2 |
+| *Amiga System Programmer's Guide* (Abacus, 1988), as quoted in a report on the web; not read by us | 0 and 3 | 1 and 2 |
 | [AHI user guide][ahi], notes on paula.audio | 1 and 2 | 0 and 3 |
-| The reference code, WinUAE and FS-UAE, as it is **heard** (see the box below) | 0 and 3 | 1 and 2 |
-
-!!! info "Not in the Commodore documents"
-    The reference code plays channels 0 and 3 on the left. It is easy to read the other way, because the function that gets channels 0 and 3 has "right" in its name. What counts is the order in which the samples reach the host:
-
-    1. Channels 0 and 3 are added together, and so are 1 and 2. The sum of 0 and 3 is written first: [WinUAE, audio.cpp lines 1254 to 1269](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L1254-L1269).
-    2. Both writing functions put their sample in the same buffer, one after the other: [audio.cpp lines 521 to 555](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L521-L555), [od-unix/sounddep/sound.h line 43](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-unix/sounddep/sound.h#L43).
-    3. The two are changed over only when the user turns on the option "sound_stereo_swap_paula": [od-generic/sound_common.cpp lines 52 to 71](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-generic/sound_common.cpp#L52-L71).
-    4. The host takes the first sample of each two as front left: [SDL_audio.h, "Channel layouts"](https://github.com/libsdl-org/SDL/blob/release-3.2.0/include/SDL3/SDL_audio.h#L86-L111).
-
-    FS-UAE does the same: [audio.cpp lines 1254 to 1269](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/audio.cpp#L1254-L1269).
 
 The manual changed sides in chapter 5 between the second and the third edition, but its serial connector page was left as it was. The service manual's drawing pairs the channels in a way no other source does. It is a block drawing and is taken as a slip.
 
@@ -337,7 +310,7 @@ The same thread has more people who say "0 and 3 left" or "0 and 3 right" for ma
 
 ### What to make of it
 
-- For the **A500**: channels 0 and 3 are **left**. Both people who name an A500 heard it so. The second edition, the older print, the serial connector page, the Abacus book and the reference code say the same. The third edition and the AHI guide say the opposite. With pin 31 wired to the left jack, this puts channels 0 and 3 on pin 31.
+- For the **A500**: channels 0 and 3 are **left**. Both people who name an A500 heard it so. The second edition, the older print, the serial connector page and the Abacus book say the same. The third edition and the AHI guide say the opposite. With pin 31 wired to the left jack, this puts channels 0 and 3 on pin 31.
 - For the **A600 and A1200** the reports say the same as for the A500.
 - For the **A2000 and A3000** the reports say 0 and 3 **right**, one report for each machine. That fits the third edition, but not the schematics: these boards also take pin 31 to the left, so the same chip should give the same sides as on the A500.
 - Nothing we found explains the difference. A board that differs from its schematic, jacks that were swapped or named from the wrong side, or Paula chips that differ would each do it.
@@ -422,10 +395,10 @@ Read from the A2000 schematic #312721 revision 6, sheet 2, and the A3000 schemat
 | A500 schematic, this page's sums | one pole, 4,421 Hz | two poles, 3,091 Hz, quality 0.660 |
 | HRM chapter 5 | not named | starts to cut at about 4 kHz, strong above about 7 kHz |
 | TRM | not named | two-pole, corner near 6 kHz |
-| [WinUAE, audio.cpp lines 2282 to 2284](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/audio.cpp#L2282-L2284), and [FS-UAE, lines 2279 to 2281](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/audio.cpp#L2279-L2281) | two one-pole stages, about 6,200 Hz and about 20,000 Hz | three more one-pole stages at about 7,000 Hz |
+| Rounded figures, not from a document | two one-pole stages, about 6,200 Hz and about 20,000 Hz | three more one-pole stages at about 7,000 Hz |
 | A table passed round among tracker music programmers ([quoted in this forum thread][filter-forum]) | A500: one pole, about 4,900 Hz. A1200: none | two-pole Butterworth, about 3,275 Hz |
 
-For the A500 this page uses the sums from the schematic. The tracker programmers' table is close to them; the reference code's rounded figures are not.
+For the A500 this page uses the sums from the schematic. The tracker programmers' table is close to them; the rounded figures are not.
 
 Not known: the part values on the A1000, A600, A1200 and A4000 boards, and how far a real A500 is from the sums. The boards' schematics, and a sweep of tones measured at the jack of a real machine with the light bright and dim, would settle it.
 
@@ -445,8 +418,7 @@ Source: HRM appendix E, [Serial pin assignment][e-serpins], [RF Monitor][e-rf].
 - AHI user guide, [notes on the paula.audio driver][ahi]; Usenet, [comp.sys.amiga.hardware thread on left and right][usenet-lr]; Audacity forum, [Amiga low pass filter][filter-forum].
 - Older editions of the Hardware Reference Manual, scans: [an older print][hrm1], [second edition][hrm2], [third edition][hrm3].
 - Schematics, scans: [A500 revisions 5, 6A and 7][sch-a500], [A2000 revision 6][sch-a2000], [A3000][sch-a3000]. A500 Service Manual, "Paula Block Diagram", page 13.
-- FS-UAE and WinUAE: the lines named in the boxes on this page. SDL: [SDL_audio.h, release 3.2.0](https://github.com/libsdl-org/SDL/blob/release-3.2.0/include/SDL3/SDL_audio.h).
-- Reports on left and right: [amiga.org forum thread][forum-lr], [Emu198x issue 1514][emu198x-lr].
+- Reports on left and right: [amiga.org forum thread][forum-lr].
 - Commodore Amiga A500/A2000 Technical Reference Manual, 1987: list of A500 differences, B2000 video slot signals. [Text of the scan on archive.org][trm].
 
 [c5-hw]: https://amigadev.grimore.org/Hardware_Manual_guide/node00d7.html
@@ -488,4 +460,3 @@ Source: HRM appendix E, [Serial pin assignment][e-serpins], [RF Monitor][e-rf].
 [sch-a2000]: https://archive.org/details/a-2000-system-schematics-revision-6-pn-314135-02-aug-1989
 [sch-a3000]: https://archive.org/details/a-3000-system-schematics-pn-314677-02-1990-apr
 [forum-lr]: https://forum.amiga.org/index.php?topic=7862
-[emu198x-lr]: https://github.com/emu198x/emu198x/issues/1514

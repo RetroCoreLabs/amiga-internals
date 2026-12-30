@@ -40,8 +40,6 @@ How the bits can be read, from the table:
     - Bit 12 shows PAL or NTSC as the machine is built: by the chip type on OCS, by the PAL/NTSC pin on an ECS Fat Agnus. It does not change when a program changes the PAL bit of BEAMCON0.
     - On an OCS Agnus bits 7 and 2 to 1 read 0: there is no long-line bit and the line counter has 9 bits.
 
-    Source: [WinUAE, custom.cpp lines 2530 to 2566](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2530-L2566).
-
 The identity cannot be written. VPOSW (`$DFF02A`) writes only the long-picture bit and the line counter bits.
 
 ## Denise: DENISEID, `$DFF07C`
@@ -66,7 +64,6 @@ The high byte is "reserved" in the Hardware Reference Manual. On AGA it is loade
 
 !!! info "Not in the Commodore documents"
     The whole word reads `$FFFC` on an ECS Denise, `$00F8` on an Amiga 1200 and `$FCF8` on an Amiga 4000.
-    Source: [WinUAE, custom.cpp lines 2339 to 2359](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2339-L2359).
 
     On an OCS Denise the read is a read of a write-only address, with all that follows from it (see "Things the lists leave open" in the [Register list](../reference/register-list.md)): nothing drives the data lines. A 68000 machine gets `$FFFF`, or the data of a chip memory access if one was in the slot just before.
 

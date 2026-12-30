@@ -1,6 +1,6 @@
 # NE2000-type Ethernet cards in the card slot
 
-Many 16-bit PCMCIA Ethernet cards are built around the National Semiconductor DP8390 network chip (or a copy of it) wired the same way as the Novell NE2000 PC card. Such a card works in the [card slot](../pcmcia.md) of the Amiga 600 and Amiga 1200. Commodore never made or documented one. What is written here comes from the Linux driver for these cards on the Amiga (`apne.c`), from the reference programs and from the card slot rules.
+Many 16-bit PCMCIA Ethernet cards are built around the National Semiconductor DP8390 network chip (or a copy of it) wired the same way as the Novell NE2000 PC card. Such a card works in the [card slot](../pcmcia.md) of the Amiga 600 and Amiga 1200. Commodore never made or documented one. What is written here comes from the Linux driver for these cards on the Amiga (`apne.c`) and from the card slot rules, unless it says otherwise.
 
 The card used as the example is the CNet CN40BC.
 
@@ -31,9 +31,7 @@ The description of the example card, as tuples in attribute memory (even bytes f
 | `CISTPL_END` | `$FF` | | End. |
 
 !!! info "Not in the Commodore documents"
-    The bytes above are the description the reference programs give their NE2000 card. A driver that looks for the string "NE2000" or for function code 6 finds it.
-
-    Source: [WinUAE, gayle.cpp lines 1245 to 1263](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1245-L1263); [FS-UAE, same file and lines](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L1245-L1263).
+    The bytes above are the description used here for an NE2000 card. A driver that looks for the string "NE2000" or for function code 6 finds it.
 
 **Not known:** the meaning of each byte after the first in the `CISTPL_CFTABLE_ENTRY` tuple (voltage, timing, I/O range and interrupt description). The PCMCIA 2.0 "Card Metaformat" standard would settle it; it was not opened.
 
@@ -59,8 +57,6 @@ Source: Linux kernel source, `drivers/net/ethernet/8390/apne.c` (`init_pcmcia`, 
     - Before that write, the I/O ports do not answer.
     - A card reset (through `$A40000`, or by writing 1 to both bit 1 and bit 0 of the Gayle interrupt request register) puts the card back in the "not switched on" state.
 
-    Source: [WinUAE, gayle.cpp lines 1137 to 1151](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1137-L1151), [lines 1217 to 1230](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1217-L1230) and [lines 178 to 184](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L178-L184); FS-UAE has the same file: [gayle.cpp lines 1137 to 1230](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L1137-L1230).
-
 ## Where the registers are
 
 Port number = `$300` + register number.
@@ -79,8 +75,6 @@ Sources: Linux kernel source, `drivers/net/ethernet/8390/apne.c` (`IOBASE`, `NE_
 !!! info "Not in the Commodore documents"
     - Register number = (port number) - `$300`, where an address in `$A30000` to `$A3FFFF` counts as the odd port one above the even address.
     - A 16-bit read or write of the data port passes through Gayle with its two bytes swapped. The byte the Amiga sees in bits 15 to 8 is the byte the chip has in bits 7 to 0. This makes a stream of bytes read as words land in memory in the right order.
-
-    Source: [WinUAE, gayle.cpp lines 1031 to 1058](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1031-L1058) and [lines 1784 to 1853](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L1784-L1853); FS-UAE: [gayle.cpp lines 1031 to 1058](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L1031-L1058).
 
 ## The chip registers
 
@@ -194,8 +188,6 @@ Source: Linux kernel source, `drivers/net/ethernet/8390/apne.c` (`apne_interrupt
 !!! info "Not in the Commodore documents"
     While the chip's interrupt line is active, Gayle's request bit 2 is set again each time the interrupts are worked out. It only stays cleared once the chip's own ISR bits have been cleared.
 
-    Source: [WinUAE, gayle.cpp lines 186 to 191](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L186-L191) and [lines 246 to 251](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L246-L251); FS-UAE has the same lines: [gayle.cpp lines 186 to 251](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L186-L251).
-
 ## What a model in software needs
 
 - The tuple bytes above at even addresses of attribute memory.
@@ -207,5 +199,4 @@ Source: Linux kernel source, `drivers/net/ethernet/8390/apne.c` (`apne_interrupt
 ## Sources
 
 - Linux kernel source: `drivers/net/ethernet/8390/apne.c` (written by Alain Malek, 1998), `drivers/net/ethernet/8390/8390.h`, `arch/m68k/include/asm/amipcmcia.h`, `arch/m68k/include/asm/io_mm.h`, `arch/m68k/amiga/pcmcia.c`.
-- WinUAE and FS-UAE source code, file `gayle.cpp`, linked in the boxes above.
 - [Card slot of the Amiga 600 and Amiga 1200](../pcmcia.md) for the Gayle side.

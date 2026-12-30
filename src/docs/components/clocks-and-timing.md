@@ -63,8 +63,6 @@ A bus cycle that starts in step with the chip memory cycle (address strobe falli
 !!! info "Not in the Commodore documents"
     A processor access to chip RAM, slow RAM or a custom chip register first lines up with a colour clock and then needs one slot that no chip is using. The least cost is 2 colour clocks (4 processor clocks). Every slot that is taken by a chip while the processor waits adds 1 colour clock (2 processor clocks). Accesses to ROM, to memory on expansion cards and to empty addresses do not wait for a slot.
 
-    Source: [WinUAE, custom.cpp lines 12789 to 12806](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12789-L12806), [WinUAE, custom.cpp lines 12827 to 12899](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12827-L12899).
-
 Which chip gets which slot on a line is on the page [Memory access slots](memory-access-slots.md).
 
 ## The E clock and the 8520s
@@ -75,8 +73,6 @@ The CIA area answers the 68000 with VPA, which asks for the slow 6800-type bus c
 
 !!! info "Not in the Commodore documents"
     Cost of one access to an 8520, in processor clocks. Number the 10 processor clocks of an E period 0 to 9. An access that begins at step s first waits until step 2 comes round: 0 clocks when s is 2, (2 - s) clocks when s is below 2, (12 - s) clocks when s is above 2. From step 2 the access takes 10 more clocks: 4 until the chip is read or written, then 6 to the end. So an access costs between 10 and 19 processor clocks.
-
-    Source: [WinUAE, cia.cpp lines 108 to 110](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L108-L110), [WinUAE, cia.cpp lines 776 to 792](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L776-L792), [WinUAE, cia.cpp lines 2542 to 2565](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2542-L2565).
 
 ## Line and picture
 
@@ -118,12 +114,8 @@ Picture rate, worked out: NTSC with interlace 15,734.26 / 262.5 = 59.94 a second
     - At the end of each picture the copper starts again from the address in COP1LC.
     - A long line (NTSC) has one more colour clock at its end, count `$E3`.
 
-    Source: [WinUAE, custom.cpp lines 12606 to 12611](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12606-L12611), [WinUAE, custom.cpp lines 11396 to 11401](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L11396-L11401), [WinUAE, custom.cpp lines 11437 to 11448](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L11437-L11448).
-
 !!! info "Not in the Commodore documents"
     The first of the four refresh slots of every line carries a strobe address on the register bus that tells Denise and Paula what kind of line it is: STRHOR (`$03C`) on a normal line, and STRVBL (`$03A`) or STREQU (`$038`) on lines inside vertical blanking. With the first Fat Agnus line 0 gets STRVBL and line 1 STREQU; with the Amiga 1000 Agnus line 0 gets STRHOR and line 1 STREQU; with the enhanced Agnus lines 0 and 1 both get STREQU. Paula raises the vertical blank interrupt when a line with another strobe follows a line with STRHOR, which is the first line of the new picture.
-
-    Source: [WinUAE, custom.cpp lines 1274 to 1301](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1274-L1301), [WinUAE, custom.cpp lines 12643 to 12644](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12643-L12644).
 
 ## What counts what
 
@@ -154,12 +146,8 @@ On the Amiga 500 the counter is therefore a little off real time ("several minut
 !!! info "Not in the Commodore documents"
     Amiga 1000 and Amiga 2000, both models: the CIA-A event counter gets one tick per mains period, 50 a second on a PAL machine and 60 on an NTSC machine, not tied to the picture. Amiga 500 and 500 Plus: the tick comes once a picture, at the moment the vertical sync pulse ends. The CIA-B event counter gets its tick once a line on every model.
 
-    Source: [WinUAE, cia.cpp lines 933 to 943](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L933-L943), [WinUAE, cfgfile.cpp lines 10013 to 10043](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10013-L10043), [WinUAE, custom.cpp lines 10244 to 10274](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10244-L10274).
-
 !!! info "Not in the Commodore documents"
     The 8520s in these three models have a fault in the event counter. When the counter steps to a value whose low 12 bits are all 0, for example from `$002FFF` to `$003000`, it passes for a moment through a value in which the carry has not arrived yet. An alarm set to the new value minus `$1000` (here `$002000`) is therefore raised as well, at that step.
-
-    Source: [WinUAE, cia.cpp lines 832 to 849](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L832-L849).
 
 ## Sources
 

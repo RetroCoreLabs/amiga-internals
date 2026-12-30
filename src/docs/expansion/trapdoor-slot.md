@@ -63,19 +63,16 @@ Source: pinouts.ru, [Amiga 500 Trapdoor - Memory expansion + Realtime-Clock](htt
 
     **Clock.** The clock chip has 16 registers of 4 bits. Register n is read as a byte at the odd addresses `$DC0001 + 4 × n` and `$DC0003 + 4 × n`, and written at the same two addresses; only the low 4 bits count. The 16 registers repeat every 64 bytes. Bytes at even addresses do not reach the chip.
 
-    Source: [WinUAE, memory.cpp lines 3222 to 3226](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3226) and [lines 3246 to 3257](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3246-L3257) (memory), [cia.cpp lines 3092 to 3114](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L3092-L3114) and [lines 3143 to 3176](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L3143-L3176) (clock). FS-UAE: [memory.cpp lines 3217 to 3221](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3217-L3221), [cia.cpp lines 3120 to 3146](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/cia.cpp#L3120-L3146).
-
 ### The clock addresses with no card fitted: the sources do not agree
 
 | Source | What it says |
 |---|---|
 | A500/A2000 Technical Reference Manual | Without the card, the clock addresses reach the custom chip registers. |
-| WinUAE | On a machine with no clock (and that is not an Amiga 1000 or an Amiga 2000 with its own clock), nothing answers in `$D80000` to `$DDFFFF`. The custom chip registers answer in `$C00000` to `$D7FFFF` and `$DE0000` to `$DFFFFF`. |
-| FS-UAE | The same as WinUAE. |
+| Not from a document | On a machine with no clock (and that is not an Amiga 1000 or an Amiga 2000 with its own clock), nothing answers in `$D80000` to `$DDFFFF`. The custom chip registers answer in `$C00000` to `$D7FFFF` and `$DE0000` to `$DFFFFF`. |
 
 A web search found the Commodore specification of the Gary chip, which makes the clock read and write strobes ([A500/A2000 Gary Specification](https://haynie.amigaworld.de/systems/amiga2k/docs/gary.txt)). It shows that Gary decodes a range of its own for the clock, apart from the custom chip range, but it does not say what a read gives when no clock chip is fitted. Notes on taking Gary apart ([erikarn.github.io](https://erikarn.github.io/amiga/gary/notes.html)) did not settle it either.
 
-**This site uses:** nothing answers at `$DC0000` when no clock is fitted, as both reference programs do. A write there does nothing.
+**This site uses:** nothing answers at `$DC0000` when no clock is fitted. A write there does nothing.
 
 **Not known:** proof from a real Amiga 500 without a card. A test program that writes a colour register through `$DC0180` and watches the screen would settle it.
 
@@ -99,5 +96,4 @@ The source of the pin list says that which row strobe (`/RAS0` or `/RAS1`) the c
 - A500/A2000 Technical Reference Manual, Commodore-Amiga, 1987, read as the text of the scan at archive.org.
 - Amiga Hardware Reference Manual, 3rd edition, chapter 1, page linked above.
 - pinouts.ru page linked above (rank 4, another site).
-- WinUAE and FS-UAE source code, linked above.
 - A500/A2000 Gary Specification (Commodore), as kept at haynie.amigaworld.de.

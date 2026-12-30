@@ -30,19 +30,15 @@ The manual says about the RAM while OVL is high: on some models parts of the RAM
     - On the Amiga 1000 the start ROM is what appears at address zero while it is switched in.
     - Only the processor's view changes. The custom chips keep reading and writing chip RAM while OVL is high.
 
-    Source: [WinUAE, cia.cpp lines 1469 to 1481](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1469-L1481), [WinUAE, memory.cpp lines 2932 to 2944](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2932-L2944).
-
 The model A decoder listing differs in the size of the area: it selects the ROM for `$000000`-`$07FFFF` and `$180000`-`$1FFFFF` with OVL high (A500/A2000 Technical Reference Manual, section 7.3, preliminary listing). The value used here is the whole `$000000`-`$1FFFFF`.
 
-Sources for the box: [WinUAE memory.cpp, lines 2881-2953](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2881-L2953) (the routine that puts ROM or chip RAM at the low addresses) and [FS-UAE memory.cpp, lines 2878-2950](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L2878-L2950). Commodore's Gary specification agrees on the size: its ROM select covers `$000000`-`$1FFFFF` while the overlay input is high ([A500/A2000 Gary Specification](https://haynie.amigaworld.de/systems/amiga2k/docs/gary.txt), "Address Decoding").
+Sources for the box: Commodore's Gary specification agrees on the size: its ROM select covers `$000000`-`$1FFFFF` while the overlay input is high ([A500/A2000 Gary Specification](https://haynie.amigaworld.de/systems/amiga2k/docs/gary.txt), "Address Decoding").
 
 ### Where the ROM itself sits: `$FC0000` or `$F80000`
 
 The start address in the ROM decides where the ROM program runs after the first jump, so it matters where the ROM answers.
 
 - **The manual.** The memory map in the Hardware Reference Manual, Appendix D, gives a 256 KB ROM at `$FC0000`-`$FFFFFF` and marks `$F00000`-`$FBFFFF` reserved ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node00d3.html)).
-- **WinUAE.** The ROM answers in all of `$F80000`-`$FFFFFF`, and a 256 KB ROM is put there twice, at `$F80000` and at `$FC0000` ([memory.cpp, line 3307](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3307) and [lines 1783-1788](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1783-L1788)).
-- **FS-UAE.** The same ([memory.cpp, line 3302](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3302) and [lines 1780-1785](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L1780-L1785)).
 - **What the search found.** Commodore's Gary specification gives the ROM select for the top of memory as wider than 256 KB and calls the ROM a 2 megabit (256 KB) part, so the part shows twice ([A500/A2000 Gary Specification](https://haynie.amigaworld.de/systems/amiga2k/docs/gary.txt)); the model A decoder listing selects the ROM for `$F80000`-`$FFFFFF`. No memory dump of `$F80000` from a real Amiga 500 with a 256 KB ROM was found. The full list is in the ROM section of [Memory map](memory-map.md#fc0000-only-or-f80000-as-well).
 - **Value used here.** `$F80000`-`$FFFFFF`, a 256 KB ROM seen twice. A 256 KB Kickstart still runs at `$FC0000`, because that is the address in its own start vector; the copy at `$F80000` is only there to be read.
 
@@ -83,8 +79,6 @@ How long the buffered reset stays low, measured at the disk connector (Amiga Har
 !!! info "Not in the Commodore documents"
     Power-on differs from the other resets in these ways: the long-picture bit (LOF) starts at 0, memory contents are not defined, and the serial data registers of the 8520s are cleared (the other resets leave them).
 
-    Source: [WinUAE, custom.cpp line 7012](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7012), [WinUAE, cia.cpp lines 2396 to 2412](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2396-L2412).
-
 ### Keyboard reset
 
 Amiga 1000 and 2000: the keyboard is a separate unit with its own processor. When Ctrl and both Amiga keys are pressed the keyboard can first send a "reset warning" key code twice so the system can finish disk writes; this warning is on some 1000 and 2000 keyboards only. Then the keyboard pulls its clock line KCLK low and holds it low for at least 500 milliseconds, and for as long as the keys stay down. A circuit on the board sees KCLK low for that long and pulls the reset line low. Source: Amiga Hardware Reference Manual, Appendix G, "Reset Warning" ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node0178.html)) and "Hard Reset" ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node0179.html)).
@@ -98,8 +92,6 @@ The warning in steps:
 
 !!! info "Not in the Commodore documents"
     The reset warning key code is `$78`. It is sent by Amiga 1000 and Amiga 2000 keyboards and not by the Amiga 500 or 500 Plus.
-
-    Source: [WinUAE, include/keyboard.h line 125](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/include/keyboard.h#L125), [WinUAE, cia.cpp lines 1025 to 1029](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1025-L1029), [WinUAE, cfgfile.cpp line 9923](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9923), [WinUAE, cfgfile.cpp lines 9989 to 9998](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9989-L9998).
 
 Amiga 500: the three keys are wired to the reset circuit directly. No warning code is sent. Source: A500/A2000 Technical Reference Manual, section 1, "A500 Reset"; Appendix G, "Hard Reset" (valid for all keyboards except the Amiga 500).
 
@@ -115,8 +107,6 @@ This matters for the program that runs the instruction. If it sits in chip RAM a
 
 !!! info "Not in the Commodore documents"
     The RESET instruction does the same to the chips as a keyboard reset does: both 8520s, the custom chips, the disk drives and the expansion cards are reset, OVL goes high, and on the Amiga 1000 the start ROM is switched back in. It does not touch the 68000 registers or any memory contents.
-
-    Source: [WinUAE, newcpu.cpp lines 8291 to 8300](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/newcpu.cpp#L8291-L8300), [WinUAE, newcpu.cpp lines 5580 to 5592](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/newcpu.cpp#L5580-L5592), [WinUAE, devices.cpp lines 263 to 291](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/devices.cpp#L263-L291).
 
 ## Reset state of the chips
 
@@ -135,14 +125,10 @@ What that means on the board: OVL high (ROM at zero); the power light line high,
 !!! info "Not in the Commodore documents"
     Further 8520 reset details: the timer counters are also `$FFFF`; the interrupt mask and the interrupt flags are 0; the event counter (time of day) and its alarm are 0; the serial data register keeps its value on a keyboard reset or RESET instruction and is cleared only at power-on.
 
-    Source: [WinUAE, cia.cpp lines 2393 to 2412](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2393-L2412).
-
 Custom chips:
 
 !!! info "Not in the Commodore documents"
     After any reset these registers are 0: DMACON (all chip memory access off), INTENA (all interrupts off), INTREQ (no interrupt asked for), ADKCON, and the collision register CLXDAT. All sprites are switched off. The copper control bit is 0. The manual adds for BPLCON0 that the light pen, interlace and external sync bits are cleared at power-up ([BPLCON0](https://amigadev.grimore.org/Hardware_Manual_guide/node0022.html)). Not known: the reset value of every other register, the colour and pointer registers included; a test on a real machine that reads back what can be read after a reset would settle part of it.
-
-    Source: [WinUAE, custom.cpp lines 7015 to 7024](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7015-L7024), [WinUAE, custom.cpp line 7095](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7095).
 
 Disk drives: a drive must clear its motor latch and write-protect itself when DRESB* is low. Source: Appendix H.
 

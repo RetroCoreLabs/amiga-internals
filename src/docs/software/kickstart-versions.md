@@ -65,8 +65,6 @@ See [Reset and overlay](../components/reset-and-overlay.md), the [Memory map](..
     - A ROM file on a computer may start with an extra header. A file that starts with the letters `KICK` is a copy of an Amiga 1000 Kickstart disk: the ROM image starts 512 bytes in.
     - For the Amiga 3000, 4000, 4000T and 1200 the ROM is two 256 KB chips: one with the even bytes and one with the odd bytes.
 
-    Source: [WinUAE, rommgr.cpp lines 1344 to 1372](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rommgr.cpp#L1344-L1372) (checksum, size and ID test), [memory.cpp line 3316](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3316) (ROM mapped over all of `$F80000` to `$FFFFFF`), [memory.cpp lines 2216 to 2220](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2216-L2220) (version word), [rommgr.cpp lines 157 to 203](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rommgr.cpp#L157-L203) (even and odd chips), [memory.cpp lines 1741 to 1744](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1741-L1744) (`KICK` file). FS-UAE: [rommgr.cpp lines 1344 to 1372](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/rommgr.cpp#L1344-L1372), [memory.cpp lines 2213 to 2217](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L2213-L2217).
-
 ## Commodore's Kickstarts
 
 Size is the size of the ROM image. "Part number" is Commodore's number for the ROM chip where the source gives one. A pair of numbers means two chips (even bytes / odd bytes).
@@ -109,21 +107,18 @@ Other Commodore ROMs that go with a Kickstart:
 Early and unfinished builds: 23.93 for the "Velvet" developer machine (128 KB); 43.1 for the "Walker" (1996, not sold).
 
 !!! info "Not in the Commodore documents"
-    The table above (version and revision numbers, sizes, machines and part numbers) is the list of known ROMs kept by WinUAE and FS-UAE. Both hold the same list.
+    The table above (version and revision numbers, sizes, machines and part numbers) is not from a Commodore document. The releases in the table of ROM words higher up were read from the ROM images.
 
     The CD32 extended ROM is seen at `$E00000`. The CDTV extended ROM is seen at `$F00000`.
-
-    Source: [WinUAE, rommgr.cpp lines 134 to 366](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rommgr.cpp#L134-L366) and [memory.cpp lines 1885 to 1894](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1885-L1894); [FS-UAE, rommgr.cpp lines 134 to 366](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/rommgr.cpp#L134-L366) and [memory.cpp lines 1882 to 1891](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L1882-L1891).
 
 ### Kickstart 1.4: the sources do not agree on the version
 
 | Source | Version of "1.4" |
 |---|---|
 | Wikipedia version table | V35 |
-| WinUAE ROM list | 36.16 |
-| FS-UAE ROM list | 36.16 |
+| The ROM image | 36.16 |
 
-**This site uses** 36.16, the number stored in the ROM image that the two programs identify by its checksum.
+**This site uses** 36.16, the number stored in the ROM image.
 
 ## Later Kickstarts, not from Commodore
 
@@ -138,7 +133,7 @@ After Commodore closed, the rights holders went on.
 | 3.2.2 | 47.111 | 512 KB | the same | |
 | 3.2.3 | 47.115 | 512 KB | the same | |
 
-Sources: the WinUAE and FS-UAE ROM list linked in the box above (lines 204 to 310); Wikipedia version table (3.1.4 = V46, 2018; 3.2 = V47, 2020).
+Source for the releases and years: Wikipedia version table (3.1.4 = V46, 2018; 3.2 = V47, 2020).
 
 ## What each release added
 
@@ -160,8 +155,6 @@ Source: Wikipedia, Kickstart (Amiga) (the 256 KB "writable control store").
 
 !!! info "Not in the Commodore documents"
     While the start ROM is running, the Kickstart memory at `$FC0000` to `$FFFFFF` can be written. The first write to an address in the ROM area below `$FC0000` ends this: the start ROM is hidden and the Kickstart memory can no longer be written. A reset brings the start ROM back.
-
-    Source: [WinUAE, memory.cpp lines 1060 to 1084](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1060-L1084) and [lines 1190 to 1198](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1190-L1198); FS-UAE: [memory.cpp lines 1057 to 1081](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L1057-L1081) and [lines 1187 to 1195](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L1187-L1195).
 
 ## Which Kickstart starts which Workbench on an Amiga 500
 
@@ -213,4 +206,3 @@ The AROS project makes a ROM that can take the place of Kickstart. See [AROS ROM
 - Amiga Hardware Reference Manual, 3rd edition: chapter 7 "Reset and Early Startup Operation", and `coldreboot.asm`.
 - Amiga ROM Kernel Reference Manual: Libraries, 3rd edition, chapter 32.
 - Wikipedia, "Kickstart (Amiga)".
-- WinUAE and FS-UAE source code, files `rommgr.cpp` and `memory.cpp`, linked in the boxes above.

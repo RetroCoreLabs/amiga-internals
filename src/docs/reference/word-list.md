@@ -94,7 +94,6 @@ The terms used on this site, explained plainly. The explanations are short. Wher
 | Checksum | A number made from all bytes of a block, used to tell a good copy from a damaged one. |
 | AROS | A free operating system that works like AmigaOS. See [AROS ROM](../software/aros-rom.md). |
 | Amiga Unix (Amix) | Commodore's Unix for the Amiga. See [Amiga Unix](../software/amiga-unix.md). |
-| WinUAE, FS-UAE | Two programs that act as an Amiga on another computer. This site uses their source code as a reference for details no manual gives; see [Sourcing](../about/sourcing.md). |
 
 ## Picture and disk
 
@@ -114,5 +113,5 @@ The terms used on this site, explained plainly. The explanations are short. Wher
 |---|---|
 | HRM | Amiga Hardware Reference Manual. See [Manuals](manuals.md). |
 | RKM | Amiga ROM Kernel Reference Manual. |
-| "Not in the Commodore documents" | A box that holds a detail taken from the WinUAE and FS-UAE source code, with a link to the lines. |
+| "Not in the Commodore documents" | A box that holds a detail no Commodore document gives. See [Sourcing](../about/sourcing.md). |
 | "Not known" | A detail nobody has found a source for yet, with a note on what would settle it. |

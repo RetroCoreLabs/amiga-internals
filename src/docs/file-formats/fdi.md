@@ -52,8 +52,6 @@ The first 512 bytes have room for 180 track entries. With more tracks, the heade
     - Flag bit 2 (value 4) of byte 147 is read as "the two sides are swapped".
     - Version 1 files (byte 140 = 1) are accepted as well.
 
-    Source: [WinUAE, fdi2raw.cpp lines 2025 to 2086](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/fdi2raw.cpp#L2025-L2086).
-
 ### Track table entry, 2 bytes
 
 | Byte | Content |
@@ -98,8 +96,6 @@ The data is the sectors, 512 bytes each, in sector order 0, 1, 2, ...: 11 sector
 !!! info "Not in the Commodore documents"
     - The track is built as on the page [Floppy track](floppy-track.md). The first sector after the gap is the one named in the high 4 bits of the size byte; the others follow in rising order and wrap to 0.
     - Type $02 holds 22 sectors (11,264 bytes) and always starts with sector 0.
-
-    Source: [WinUAE, fdi2raw.cpp lines 1167 to 1179](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/fdi2raw.cpp#L1167-L1179) and [WinUAE, fdi2raw.cpp lines 1234 to 1245](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/fdi2raw.cpp#L1234-L1245).
 
 ### Type $Fn: raw MFM track
 
@@ -189,8 +185,6 @@ Track entry number = cylinder x (lhead + 1) + head.
 
 !!! info "Not in the Commodore documents"
     How often a weak pulse should appear, and how the minimum and maximum times are used to move pulses from turn to turn, is the reading program's own choice. The file gives only the limits. One working way is in the source linked here.
-
-    Source: [WinUAE, fdi2raw.cpp lines 1551 to 1791](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/fdi2raw.cpp#L1551-L1791) (the routine that turns the pulse streams into bits).
 
 ## Variants and faulty files
 

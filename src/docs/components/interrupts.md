@@ -63,12 +63,8 @@ How the level 3 sources reach Paula: Agnus has one output named INT3* ("blitter 
 !!! info "Not in the Commodore documents"
     Paula works out the vertical blank interrupt by itself from the strobe addresses Agnus puts on the register bus in the first refresh slot of each line. It raises VERTB when a line that carries a strobe other than STRHOR follows a line that carried STRHOR. With a Fat Agnus that is line 0 of the picture. With the Amiga 1000 Agnus, line 0 still carries STRHOR and the change comes on line 1, so VERTB is raised one line later.
 
-    Source: [WinUAE, custom.cpp lines 1274 to 1301](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1274-L1301), [WinUAE, custom.cpp lines 12643 to 12644](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12643-L12644).
-
 !!! info "Not in the Commodore documents"
     Timing of the request bits: a request made by a chip shows in INTREQR one colour clock after the event. A write to INTREQ or INTENA changes the IPL lines half a colour clock later, and the 68000 needs one more processor clock to see the change; so a write acts on the processor one colour clock after the write.
-
-    Source: [WinUAE, custom.cpp lines 3363 to 3373](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3363-L3373), [WinUAE, custom.cpp lines 3380 to 3433](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3380-L3433).
 
 ## From bits to the level
 
@@ -93,8 +89,6 @@ Source: chapter 7, Figure 7-4 ([page](https://amigadev.grimore.org/Hardware_Manu
     3. Otherwise the level is the highest one that has a bit set in the result: bits 13 or 14 give 6; bits 11 or 12 give 5; bits 7 to 10 give 4; bits 4 to 6 give 3; bit 3 gives 2; bits 0 to 2 give 1.
 
     Bit 14 of INTREQ can be set by a program. With the master bit on, it asks for a level 6 interrupt like bit 13 does.
-
-    Source: [WinUAE, custom.cpp lines 3263 to 3291](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3263-L3291).
 
 Not known from the documents opened so far: how the board answers the interrupt acknowledge cycle of the 68000 (which line tells it to use the built-in vector of the level). The Motorola 68000 user's manual and the Amiga 500 schematic would settle it.
 
@@ -126,8 +120,6 @@ So the full path of, for example, a key press is: keyboard sends 8 bits into CIA
 
 !!! info "Not in the Commodore documents"
     The INT2* and INT6* inputs act by level, not by edge. While a line is low Paula sets the request bit again. A program that clears PORTS or EXTER in INTREQ without first reading the 8520's register `$D` (or silencing the expansion card) finds the bit set again at once.
-
-    Source: [WinUAE, cia.cpp lines 321 to 333](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L321-L333).
 
 ## Expansion connectors
 

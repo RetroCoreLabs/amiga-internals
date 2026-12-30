@@ -42,8 +42,7 @@ Sources: the "no EHB" note for the 8362 R5 is from BBoAH Denise. The rest of the
 The catalogue says the ECS Denise works only together with an ECS Agnus (8372 or 8375 series).
 
 !!! info "Not in the Commodore documents"
-    An ECS Denise beside an OCS Agnus is a working set: the two chips are told apart separately by software, and each brings its own new registers. The catalogue's statement above disagrees; this page follows the working reference code. See [Mixed sets](../../chipsets/mixed-sets.md).
-    Source: [WinUAE, include/custom.h lines 36 to 44](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/include/custom.h#L36-L44).
+    An ECS Denise beside an OCS Agnus is a working set: the two chips are told apart separately by software, and each brings its own new registers. The catalogue's statement above disagrees, and no test on a real machine was found. See [Mixed sets](../../chipsets/mixed-sets.md).
 
 Which machines carry Lisa: the Amiga 1200, Amiga 4000 and CD32 have the AGA set (Wikipedia, "Amiga Advanced Graphics Architecture"). The chip number of Lisa in the Amiga 1200 and CD32 was not found in an opened source. Not known; a board photo or the service manual of each machine would settle it.
 
@@ -175,7 +174,6 @@ Limits on OCS and ECS: at most 4 planes in high resolution (HRM chapter 3, "Sele
     - BPU = 7 on OCS and ECS in low resolution: Agnus fetches only planes 1 to 4, and Denise works as in the six-plane modes, so half-bright applies unless HOMOD or DBLPF is set. Planes 5 and 6 then show whatever was last written to BPL5DAT and BPL6DAT.
     - More planes than the resolution allows: Denise shows no planes at all, only the background. That is 5 or more planes in high resolution and 3 or more in SuperHires on OCS and ECS. On AGA the limit depends on the bitplane width in FMODE: with 16-bit fetches the limits are the same as on ECS; with 32-bit fetches SuperHires allows 4 planes; with 64-bit fetches there is no limit below 8.
     - HOMOD and DBLPF both 1 on OCS and ECS: the hold-and-modify logic is used, fed with the colour number that the dual playfield logic produced. In SuperHires on the ECS Denise the DBLPF bit is not acted on.
-    Source: [WinUAE, drawing.cpp lines 3503 to 3511](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3503-L3511), [WinUAE, drawing.cpp lines 3304 to 3316](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3304-L3316), [WinUAE, drawing.cpp lines 3009 to 3013](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3009-L3013), [WinUAE, custom.cpp lines 1036 to 1042](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1036-L1042), [WinUAE, drawing.cpp lines 4588 to 4612](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4588-L4612).
 
 ### BPLCON1, `$DFF102`, write
 
@@ -296,7 +294,6 @@ The time from the first fetch to the first dot on the screen is fixed. The manua
     - A plane above the highest plane count used so far on the line is not drawn, whatever its holding register holds. So a word left in BPL3DAT by an earlier picture is not seen on a line with two planes.
     - On each line, bitplane dots are shown only from the first write to BPL1DAT on that line. Sprites are let through from the same write, one low resolution dot earlier than the bitplanes. On a line with no BPL1DAT write nothing but the border is shown, sprites included (AGA with BRDRSPRT set shows sprites anyway).
     - On the first Denise this "line has started" state is dropped again half a colour clock later if the write falls while the colour burst gate is active. The burst gate is normally active only inside horizontal blanking, so this is not seen in normal use.
-    Source: [WinUAE, drawing.cpp lines 3958 to 3966](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3958-L3966), [WinUAE, drawing.cpp lines 3927 to 3955](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3927-L3955), [WinUAE, drawing.cpp lines 3866 to 3880](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3866-L3880), [WinUAE, drawing.cpp lines 3278 to 3294](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3278-L3294), [WinUAE, drawing.cpp lines 6912 to 6914](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L6912-L6914) and [WinUAE, drawing.cpp lines 7017 on](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L7017) (unused planes).
 
 Not known: what happens when BPL1DAT is written by the processor while a group is still being shifted out. A test program that writes BPLxDAT by hand with bitplane DMA off would settle it.
 
@@ -359,7 +356,6 @@ Sources: HRM appendix C, "Display Window Specification"; AA spec, DIWHIGH entry 
     The horizontal window is one on/off latch. At every dot the horizontal counter is compared with the start value and then with the stop value. Equal to start switches the window on; equal to stop switches it off; when both are equal at the same dot the window ends up off. Nothing else changes the latch, so a stop value that the counter never reaches leaves the window open into the following lines, and a start value never reached leaves it closed. The first Denise and the ECS Denise compare in low resolution dots; Lisa compares in 35 ns steps.
 
     In the first Denise the start value always has H8 = 0 and the stop value H8 = 1. The same holds on ECS and AGA until DIWHIGH is written.
-    Source: [WinUAE, drawing.cpp lines 5582 to 5587](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5582-L5587), [WinUAE, drawing.cpp lines 7112 to 7117](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L7112-L7117), [WinUAE, drawing.cpp lines 5330 to 5338](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5330-L5338), [WinUAE, drawing.cpp lines 2718 to 2746](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L2718-L2746).
 
 ## Colour registers
 
@@ -386,9 +382,7 @@ COLOR00 is the background: it shows where no object is and in the border. With a
     | COLORxx | 2H - 8 |
     | BPLCON1, BPLCON2, CLXCON, DIWSTRT, DIWSTOP | 2H - 6 |
 
-    So a colour changed by a copper MOVE whose second word is read at count `$44` changes at window dot `$80`. On AGA a colour change comes one high resolution dot later than on the older chips. The dot numbers were worked out from the order of the steps in the code, with the strobe at count 3 setting the dot counter to 2; they are not measured.
-    Source: [WinUAE, drawing.cpp lines 5476 to 5489](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5476-L5489), [WinUAE, drawing.cpp lines 4027 to 4045](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4027-L4045), [WinUAE, drawing.cpp line 4172](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4172-L4172), [WinUAE, drawing.cpp lines 4282 to 4392](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4282-L4392), [FS-UAE, drawing.cpp lines 5432 to 5440](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/drawing.cpp#L5432-L5440).
-    Source: [WinUAE, drawing.cpp lines 3851 to 3861](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3851-L3861), [WinUAE, custom.cpp lines 4208 to 4211](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4208-L4211).
+    So a colour changed by a copper MOVE whose second word is read at count `$44` changes at window dot `$80`. On AGA a colour change comes one high resolution dot later than on the older chips. The dot numbers were worked out, with the strobe at count 3 setting the dot counter to 2; they are not measured.
 
 ### SuperHires colours on the ECS Denise
 
@@ -430,7 +424,6 @@ Source: AA spec, "Color Lookup Table" and COLORxx entry.
     - While RDRAM is 1, writes to the colour addresses are ignored.
     - A read with RDRAM = 1 gives the colour picked by BANK in the same layout as a write: with LOCT = 0 the upper halves in bits 11-0 and the T bit in bit 15; with LOCT = 1 the lower halves in bits 11-0. The other bits read 0.
     - A read with RDRAM = 0 gives `$FFFF`.
-    Source: [WinUAE, drawing.cpp lines 3812 to 3837](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3812-L3837), [WinUAE, custom.cpp lines 4208 to 4227](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4208-L4227).
 
 ## Which colour a dot gets
 
@@ -450,10 +443,9 @@ Six planes, HOMOD = 0, DBLPF = 0. Planes 1-5 pick one of COLOR00-COLOR31. When t
     - Half brightness is each part of the colour shifted right by one place: on OCS and ECS red, green and blue each go from 4 bits to 3 (15 becomes 7, 1 becomes 0); on AGA each 8-bit part is shifted right by one (255 becomes 127).
     - The first Denise without half-bright (8362 R5) leaves plane 6 out of the colour number in this mode, so the picture uses COLOR00-COLOR31 at full brightness.
     - With KILLEHB set, plane 6 is left out in the same way.
-    - On AGA, half-bright is on whenever there are 6 planes, HOMOD = 0, DBLPF = 0 and KILLEHB = 0, in every resolution. The AA specification gives two answers (its section 2 asks for low resolution, its section 5 lists half-bright in high resolution and SuperHires); this page follows the working reference code, which agrees with section 5.
+    - On AGA, half-bright is on whenever there are 6 planes, HOMOD = 0, DBLPF = 0 and KILLEHB = 0, in every resolution. The AA specification gives two answers (its section 2 asks for low resolution, its section 5 lists half-bright in high resolution and SuperHires); this page follows section 5.
     - On AGA, BPLAM is applied to the plane number first; bit 5 of the result is the half-bright bit and bits 4-0 pick the colour.
     - On AGA, switching half-bright on or off takes effect one high resolution dot later than other mode changes.
-    Source: [WinUAE, drawing.cpp lines 4686 to 4693](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4686-L4693), [WinUAE, drawing.cpp lines 4654 to 4662](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4654-L4662), [WinUAE, drawing.cpp lines 3383 to 3383](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3383-L3383), [WinUAE, drawing.cpp lines 4668 to 4672](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4668-L4672), [WinUAE, drawing.cpp lines 3009 to 3013](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3009-L3013), [WinUAE, drawing.cpp lines 3049 to 3058](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3049-L3058).
 
 ### Hold-and-modify with 6 planes
 
@@ -478,7 +470,6 @@ On AGA the same 6-plane mode works in all resolutions, and the 4-bit value repla
     - When HOMOD is switched from 0 to 1 in the middle of a line, the held colour starts as the colour register picked by the last bitplane dot shown.
     - On AGA with 6 planes, the 4-bit value is put into both halves of the 8-bit part (value 9 gives `$99`), so the old 16 steps cover the full range.
     - On AGA, BPLAM is applied to the two control bits and to the number that picks a base colour, but not to the value that replaces a colour part.
-    Source: [WinUAE, drawing.cpp lines 5330 to 5338](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5330-L5338), [WinUAE, drawing.cpp lines 3450 to 3457](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3450-L3457), [WinUAE, drawing.cpp lines 3513 to 3515](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3513-L3515), [WinUAE, drawing.cpp lines 7143 to 7149](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L7143-L7149), [WinUAE, drawing.cpp lines 4561 to 4585](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4561-L4585).
 
 ### Hold-and-modify with 8 planes (AGA)
 
@@ -491,11 +482,10 @@ HOMOD = 1 and BPU = 8. Planes 2 and 1 say what to do; planes 8-3 give a 6-bit va
 | 1 | 0 | Hold green and blue, replace the upper 6 bits of red |
 | 1 | 1 | Hold red and blue, replace the upper 6 bits of green |
 
-The lower 2 bits of the replaced part stay as they were. Source: AA spec section 2. The retyped specification prints "0 1" for the first row as well; it is taken as "0 0" by comparison with the 6-plane table above it, and the working reference code agrees.
+The lower 2 bits of the replaced part stay as they were. Source: AA spec section 2. The retyped specification prints "0 1" for the first row as well; it is taken as "0 0" by comparison with the 6-plane table above it.
 
 !!! info "Not in the Commodore documents"
     Lisa uses the 8-plane form of hold-and-modify when HOMOD = 1 and the plane count is 7 or 8, and the 6-plane form for every lower count. BPLAM is applied to planes 2 and 1 (the control bits) and to the base colour number, not to the 6-bit value that replaces a colour part.
-    Source: [WinUAE, drawing.cpp lines 4561 to 4585](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4561-L4585).
 
 ### Dual playfield
 
@@ -529,7 +519,6 @@ Source: AA spec, BPLCONx entry, PF2OF table. The specification's heading for the
 
 !!! info "Not in the Commodore documents"
     The offset is added at every dot where playfield 2 is the playfield shown, whatever PF2PRI says. BPLAM is applied after the offset has been added.
-    Source: [WinUAE, drawing.cpp lines 4644 to 4652](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4644-L4652).
 
 ## Priority
 
@@ -561,7 +550,6 @@ In single playfield mode the manual says PF2P (bits 5-3) is the field that place
     | None | none: every sprite shows |
 
     In high resolution each of the two bitplane dots under one sprite dot is judged on its own.
-    Source: [WinUAE, drawing.cpp lines 4731 to 4741](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4731-L4741), [WinUAE, drawing.cpp lines 3361 to 3368](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3361-L3368), [WinUAE, drawing.cpp lines 7427 to 7446](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L7427-L7446).
 
 The dot shown is the frontmost object that is not transparent at that dot; if all are transparent, COLOR00.
 
@@ -574,7 +562,6 @@ Sources: HRM chapter 7, "Fixed Sprite Priorities", "How Sprites are Grouped", "U
     - On OCS and ECS, single playfield with 5 or more planes and PF2P at 5 or more: at every dot where the plane 5 bit is 1, the other planes are left out and the colour number is 16. Dots with the plane 5 bit at 0 are shown as usual.
     - On OCS and ECS, dual playfield: a playfield whose own value is 5 or more shows COLOR00 wherever it has a dot. It still covers the other playfield there as usual.
     - On AGA neither of the last two happens.
-    Source: [WinUAE, drawing.cpp lines 3364 to 3367](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3364-L3367), [WinUAE, drawing.cpp lines 3066 to 3078](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3066-L3078), [WinUAE, drawing.cpp lines 4614 to 4636](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4614-L4636).
 
 ## Collisions
 
@@ -604,9 +591,8 @@ Denise watches every dot for objects that overlap and keeps one bit per kind of 
 "Odd planes" and "even planes" are the same planes in single and dual playfield mode. But the odd-plane bits 4-1 are worked out differently in the two modes: see the box under CLXCON.
 
 !!! info "Not in the Commodore documents"
-    - Bit 15 always reads 1. In the photos of [vAmigaTS, Denise/Sprites/collision](https://github.com/dirkwhoffmann/vAmigaTS/tree/119af0adc097a93ce5b6d3bfd30f72efd44f0fa8/Denise/Sprites/collision) on an A500 with original chips and on one with ECS chips it is 1, and the notes there say the same for the A500 Plus and the A1200.
+    - Bit 15 always reads 1. In photos of a test program on an A500 with original chips and on one with ECS chips it is 1, and the notes with the photos say the same for the A500 Plus and the A1200.
     - A write to `$00E` also clears the bits.
-    Source: [WinUAE, custom.cpp lines 4183 to 4185](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4183-L4185), [WinUAE, custom.cpp line 7523](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7523-L7523), [FS-UAE, custom.cpp lines 4191 to 4193](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/custom.cpp#L4191-L4193).
 
 ### CLXCON, `$DFF098`, write
 
@@ -633,13 +619,12 @@ Sources: HRM chapter 7, "How Collisions are Determined", "How To Interpret the C
     - A sprite "has a dot" where its two data bits are not both 0.
     - Bit 0 of CLXDAT is set at a dot where every plane with ENBP = 1, odd and even taken together, equals its match value.
     - Sprite against planes, with DBLPF = 1: the even-plane bits (8-5) need the even planes to match, the odd-plane bits (4-1) need the odd planes to match, each on its own.
-    - Sprite against planes, with DBLPF = 0: the even-plane bits (8-5) need the even planes to match. The odd-plane bits (4-1) are set only when the even planes and the odd planes both match. Seen on real machines: the test programs [vAmigaTS, Denise/Sprites/collision/sprcoll8](https://github.com/dirkwhoffmann/vAmigaTS/tree/119af0adc097a93ce5b6d3bfd30f72efd44f0fa8/Denise/Sprites/collision/sprcoll8) and [vAmigaTS, Denise/Sprites/collision/sprcoll8d](https://github.com/dirkwhoffmann/vAmigaTS/tree/119af0adc097a93ce5b6d3bfd30f72efd44f0fa8/Denise/Sprites/collision/sprcoll8d) differ only in DBLPF, with CLXCON `$F0C0` (planes 1 and 2 must both be 0). The photos show bits 15, 10 and 0 with one playfield and bits 15, 10, 3, 1 and 0 with two, both on an A500 with the original chips.
+    - Sprite against planes, with DBLPF = 0: the even-plane bits (8-5) need the even planes to match. The odd-plane bits (4-1) are set only when the even planes and the odd planes both match. Seen on a real machine: two test programs differ only in DBLPF, with CLXCON `$F0C0` (planes 1 and 2 must both be 0). The photos show bits 15, 10 and 0 with one playfield and bits 15, 10, 3, 1 and 0 with two, both on an A500 with the original chips.
     - In high resolution one sprite dot covers two bitplane dots; on OCS and ECS only the first of the two is compared with the sprite. Bit 0, planes against planes, looks at every bitplane dot.
     - Attached or not makes no difference: each sprite of the pair counts by its own two bits and by its ENSP bit.
     - Only dots inside the display window count, and on a line only those after the first BPL1DAT write. Priority does not matter: a sprite hidden behind a playfield still collides.
     - On OCS and ECS, at the dot where the horizontal display window opens, a sprite dot that lies just left of the window is tested once against planes whose bits all count as 0.
     - Where Denise blanks the picture, horizontally or vertically, no collision is recorded.
-    Source: [WinUAE, drawing.cpp lines 7357 to 7446](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L7357-L7446), [FS-UAE, drawing.cpp lines 5279 to 5289](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/drawing.cpp#L5279-L5289), [WinUAE, drawing.cpp lines 4793 to 4806](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4793-L4806), [WinUAE, drawing.cpp lines 4702 to 4727](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4702-L4727), [WinUAE, drawing.cpp lines 3605 to 3626](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3605-L3626), [WinUAE, drawing.cpp lines 5364 to 5375](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5364-L5375).
 
 ### CLXCON2, `$DFF10E`, write, AGA only
 
@@ -657,16 +642,14 @@ A write to CLXCON clears CLXCON2, so a program written for the old chips leaves 
 A write to CLXCON clears CLXCON2:
 
 - **The Commodore documents.** The AA specification says so twice: in its compatibility notes ("CLXCON2 is reset by a write to CLXCON, so that old game programs will be able to correctly detect collisions") and in the CLXCON entry. The Lisa chip specification (Commodore part 391227-01, 15 August 1991) lists CLXCON2 at `$10E` among the registers cleared by the reset pin and says nothing about CLXCON clearing it ([scan](https://oldcrap.org/wp-content/uploads/2023/04/amiga-all-spec-lisa-391227.pdf)).
-- **WinUAE.** The part that works out collisions sets its copy of CLXCON2 to 0 each time CLXCON is written, and takes a new CLXCON2 value only from a write to `$10E` ([drawing.cpp, lines 3628-3638](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3628-L3638)). A second copy of the register, kept only for saving the machine state, is not cleared ([custom.cpp, lines 4164-4172](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4164-L4172)); it takes no part in collisions.
-- **FS-UAE.** The same ([drawing.cpp, lines 3536-3546](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/drawing.cpp#L3536-L3546); [custom.cpp, lines 4172-4180](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/custom.cpp#L4172-L4180)).
 - **What the search found.** Only copies of the AA specification text; no test on a real machine.
-- **Value used here.** A write to CLXCON clears CLXCON2. The AA specification and both programs agree; there is no disagreement. A program that uses planes 7 and 8 in collisions must write CLXCON first and CLXCON2 after it.
+- **Value used here.** A write to CLXCON clears CLXCON2. The AA specification says so and nothing found says otherwise. A program that uses planes 7 and 8 in collisions must write CLXCON first and CLXCON2 after it.
 
 Not known, and what would settle it:
 
 - Whether the planes above the BPU count are seen as 0 by the detector. A test on a real machine that writes `$FFFF` to BPL6DAT by hand with BPU = 1, and asks for plane 6 = 1 in CLXCON.
-- Whether a real machine records collisions during the vertical blank; the code above does not. A test that arms two overlapping sprites by hand on line 0, reads CLXDAT on line 20 and shows the value.
-- Whether the test of the sprite dot just left of the window is there on a real machine. [vAmigaTS, Denise/Sprites/collision/sprcollbrd1](https://github.com/dirkwhoffmann/vAmigaTS/tree/119af0adc097a93ce5b6d3bfd30f72efd44f0fa8/Denise/Sprites/collision/sprcollbrd1) and `sprcollbrd2` have a sprite across the window edge and one 16 dots away from it, not one that ends exactly at the edge. The same program with the sprite's last dot just before the window start would settle it.
+- Whether a real machine records collisions during the vertical blank. The rules above say it does not. A test that arms two overlapping sprites by hand on line 0, reads CLXDAT on line 20 and shows the value.
+- Whether the test of the sprite dot just left of the window is there on a real machine. The test programs whose photos were seen have a sprite across the window edge and one 16 dots away from it, not one that ends exactly at the edge. The same kind of program with the sprite's last dot just before the window start would settle it.
 
 ## Genlock output (ZD pin)
 
@@ -683,7 +666,6 @@ On the ECS Denise the manual says "any color register" can control the overlay (
 
 !!! info "Not in the Commodore documents"
     On the ECS Denise the transparency bit of a colour is bit 15 of the value written to COLORxx. The first Denise does not store that bit. On Lisa, ZDCLKEN acts only while ECSENA (bit 0 of BPLCON0) is 1.
-    Source: [WinUAE, drawing.cpp lines 3851 to 3856](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3851-L3856), [WinUAE, drawing.cpp lines 3081 to 3099](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3081-L3099).
 
 ## Mouse and joystick counters
 
@@ -763,7 +745,6 @@ Sources: HRM appendix C, "Determining Chip Revisions"; AA spec, LISAID entry.
 
 !!! info "Not in the Commodore documents"
     The whole 16-bit word reads `$FFFC` on an ECS Denise, `$FCF8` on Lisa in an Amiga 4000 and `$00F8` on Lisa in the other AGA machines. The upper byte of Lisa's value is the 8 extra bits of the serial mouse stream, which differ between the boards. On the first Denise the read is a read of an address with no register.
-    Source: [WinUAE, custom.cpp lines 2339 to 2360](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2339-L2360).
 
 How software uses this register, and why an OCS Denise must be detected by reading several times, is on [Identifying the chip set](../../chipsets/identifying.md).
 
@@ -792,8 +773,6 @@ Source: AA spec section 5. That section marks the three speeds with the signs "!
 
 ## Sources
 
-- **vAmigaTS**: test programs for the Amiga with photos of real machines, by Dirk Hoffmann: [vAmigaTS, Denise/Sprites/collision](https://github.com/dirkwhoffmann/vAmigaTS/tree/119af0adc097a93ce5b6d3bfd30f72efd44f0fa8/Denise/Sprites/collision).
-
 - **HRM**: Amiga Hardware Reference Manual, third edition, as web pages.
     - Chapter 1, "The MC68000 and the Amiga Custom Chips": <https://amigadev.grimore.org/Hardware_Manual_guide/node0004.html>
     - Chapter 3, Playfield Hardware, start: <https://amigadev.grimore.org/Hardware_Manual_guide/node0061.html>. Pages used: "How Amiga's Video Display is Produced" (node0063), "The Color Table" (node0067), "Selecting the Number of Bitplanes" (node0068), "Selecting Horizontal and Vertical Resolution" (node0069), "Defining the Size of the Display Window" (node006f to node0071), "Telling the System How to Fetch and Display Data" (node0072), "Enabling the Color Display" (node0076), "Basic Playfield Summary" (node0077), dual playfield (node0078 to node007d), "Maximum Display Window Size" (node0085), "Horizontal Scrolling" (node0088, node008b), "Hold-And-Modify Mode" (node008f), "Using an External Video Source" (node0091), "Summary of Playfield Registers" (node0092), colour selection tables (node0093 to node0098).
@@ -810,4 +789,4 @@ Source: AA spec section 5. That section marks the three speeds with the signs "!
 - **BBoAH Lisa**: Big Book of Amiga Hardware, "Lisa". <https://bigbookofamigahardware.com/bboah/product.aspx?id=1493>
 - Wikipedia, "Amiga Advanced Graphics Architecture", for the list of machines with the AGA set. <https://en.wikipedia.org/wiki/Amiga_Advanced_Graphics_Architecture>
 - The Amiga 500 and 2000 Technical Reference Manual text on archive.org was opened and searched for Denise part numbers; it gave none that could be read from the scan, so nothing on this page rests on it.
-- The boxes headed "Not in the Commodore documents" hold details taken from working technical reference code, as described on [How facts are sourced](../../about/sourcing.md).
+- The boxes headed "Not in the Commodore documents" hold details that no Commodore document gives, as described on [How facts are sourced](../../about/sourcing.md).

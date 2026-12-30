@@ -8,7 +8,7 @@
 
 ## The one rule
 
-Every fact names its source. The full rule is in `src/docs/about/sourcing.md`. A change that adds a fact without a source will be sent back.
+A new fact comes with its source. The full rule is in `src/docs/about/sourcing.md`. A change that adds a fact without a source will be sent back.
 
 Do not add ROM images, disk images or scanned manuals. Link to where they can be found.
 

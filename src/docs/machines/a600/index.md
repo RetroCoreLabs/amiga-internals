@@ -78,15 +78,13 @@ There is no "slow" RAM at $C00000 on this model; the trapdoor card adds chip RAM
 | $F80000-$FFFFFF | Kickstart ROM | A600 System Schematics (512K ROM) |
 
 !!! info "Not in the Commodore documents"
-    Differences from the Amiga 500 as WinUAE has them for this model:
+    Differences from the Amiga 500:
 
     - Addresses from the end of chip RAM up to $BEFFFF where nothing sits read as empty; the 8520 chips answer only in $BF0000-$BFFFFF. On the Amiga 500 the 8520 area is all of $A00000-$BFFFFF.
     - $C00000-$D7FFFF is empty. The custom chip registers are seen only in $DF0000-$DFFFFF. $DD0000-$DEFFFF holds only the Gayle identity register.
     - Gayle owns $D80000-$DDFFFF but answers only in $DA0000-$DBFFFF.
     - $DC0000 is decoded for a clock even though no clock chip is on the board. A clock appears there only when an expansion carries one.
     - The 512 KB ROM is seen at $A80000-$AFFFFF and at $B00000-$B7FFFF as well as at $F80000, and at $E00000.
-
-    Source: [WinUAE, memory.cpp lines 3222 to 3285](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3285) (the map); [WinUAE, gayle.cpp lines 487 to 491](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L487-L491) (where Gayle answers); [WinUAE, memory.cpp lines 3366 to 3384](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3366-L3384) (the ROM repeats); [WinUAE, cfgfile.cpp lines 10001 to 10012](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10001-L10012) (the settings of this model).
 
 ## Clocks
 
@@ -103,16 +101,12 @@ The divider column is worked out from the frequencies; they are the same clocks 
 !!! info "Not in the Commodore documents"
     The time-of-day counter of CIA-A counts pictures (the vertical sync of the display), not the mains frequency. The 8520 chips of this model are of the kind whose time-of-day alarm has a known fault.
 
-    Source: [WinUAE, cfgfile.cpp line 9919](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9919) and [WinUAE, cfgfile.cpp lines 10001 to 10012](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10001-L10012); [WinUAE, cia.cpp lines 933 to 943](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L933-L943).
-
 ## Overlay
 
 After reset the ROM is seen at $000000 so that the 68000 finds its reset vectors.
 
 !!! info "Not in the Commodore documents"
     On this model the overlay is not switched by port A bit 0 of CIA-A. Gayle ends the overlay at the first write to any CIA-A register after a reset.
-
-    Source: [WinUAE, cia.cpp lines 2128 to 2131](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2128-L2131); [WinUAE, cfgfile.cpp lines 10001 to 10012](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10001-L10012).
 
 ## Battery clock
 

@@ -62,26 +62,23 @@ When the 68030 reads or writes an address where nothing answers, something has t
 
 No timer runs during an access to the chip bus, because the display chip may keep the 68030 waiting for a long time there.
 
-The Commodore text and working reference code do not agree on these two bits. All that was found:
+The Commodore text does not settle these two bits. All that was found:
 
 | Where | Bit 7 of $DE0000 (TIMEOUT) | Bit 7 of $DE0001 (TOENB*) |
 |---|---|---|
 | Commodore, A3000+ System Specification, section 2.1.1 | 1 = end the access with a bus error after 250 ms; 0 = end it normally after 9 microseconds | 1 = no timeout at all |
-| One reference implementation, WinUAE: [WinUAE, memory.cpp lines 314 to 328](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L314-L328), [WinUAE, memory.cpp lines 417 to 423](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L417-L423), [WinUAE, memory.cpp lines 1464 to 1468](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1464-L1468), [WinUAE, gayle.cpp lines 908 to 913](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L908-L913) | 1 = the access is slow (a wait); no bus error from this bit alone | 1 = a read of an empty address gives a bus error; a write does too when the processor has a memory management unit; an instruction fetch from an empty address gives a bus error instead of stopping the processor |
-| A second reference implementation, FS-UAE: [FS-UAE, memory.cpp lines 311 to 325](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L311-L325), [FS-UAE, memory.cpp lines 414 to 420](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L414-L420), [FS-UAE, gayle.cpp lines 908 to 913](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/gayle.cpp#L908-L913) | the same as the first | the same as the first |
+| Used here, not from a document | 1 = the access is slow (a wait); no bus error from this bit alone | 1 = a read of an empty address gives a bus error; a write does too when the processor has a memory management unit; an instruction fetch from an empty address gives a bus error instead of stopping the processor |
 | Search: a test program for real Amiga 3000 boards ([amiga_sdmac_test](https://github.com/cdhooper/amiga_sdmac_test), file sdmac.c) | its note on $DE0000 says bit 7 = 1 gives a bus error on timeout, otherwise a normal end; it saves the byte, changes it while it probes, and puts it back | not used |
 | Search: NetBSD mailing list, 1994, ["Mystery areas in 3000's memory map"](https://mail-index.netbsd.org/amiga-dev/1994/06/06/0005.html) | says no full list of $DE0000-$DEFFFF was public then; nothing on these two bits | nothing |
 
 The test program agrees with the Commodore text about $DE0000. Nothing was found on real machines that shows what $DE0001 does.
 
-**What this page uses:** the behaviour of the two reference implementations, because the house rule is to take them where they and a document differ, and because they start the real ROMs. So: both bits clear, an access to an empty address ends at once and a read gives 0; bit 7 of $DE0001 set, it ends in a bus error; bit 7 of $DE0000 set, it is slow. What would settle it: on a real Amiga 3000, in supervisor mode, set each of the two bits in turn and read an empty address such as $00D00000 with a bus error handler in place.
+**What this page uses:** the row "Used here", which differs from the Commodore text. No test on a real machine backs it. So: both bits clear, an access to an empty address ends at once and a read gives 0; bit 7 of $DE0001 set, it ends in a bus error; bit 7 of $DE0000 set, it is slow. What would settle it: on a real Amiga 3000, in supervisor mode, set each of the two bits in turn and read an empty address such as $00D00000 with a bus error handler in place.
 
 !!! info "Not in the Commodore documents"
     The addresses that count as "nothing sits here" for this rule are, with Fat Gary fitted: $D00000-$DBFFFF and $DD0000-$DDFFFF where no part is fitted, and every other empty address from $B80000 up, except $DF8000-$DFFFFF, $E80000-$F7FFFF and any address that an Autoconfig card has taken. Addresses below $B80000 never give a bus error.
 
     The registers repeat through $DE0000-$DE7FFF. Only the two lowest address bits pick the register: 0 = TIMEOUT, 1 = TOENB*, 2 = COLDSTART. A read gives the bit in bit 7 and ones in bits 6 to 0. $DE8000-$DEFFFF holds nothing.
-
-    Source: [WinUAE, memory.cpp lines 294 to 312](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L294-L312) (which addresses count as empty); [WinUAE, gayle.cpp lines 898 to 915](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L898-L915) and [WinUAE, gayle.cpp lines 917 to 958](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L917-L958) (the register decode); [FS-UAE, memory.cpp lines 291 to 309](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L291-L309) (the same in FS-UAE).
 
 ### COLDSTART
 
@@ -90,9 +87,7 @@ Bit 7 of $DE0002 is 1 after power-on and only then. A program writes it to 0; it
 !!! info "Not in the Commodore documents"
     On an Amiga 3000 with the early ROM that loads Kickstart from disk, an operating system that takes over the machine sets bit 7 of $DE0002 back to 1 before it resets, so that the ROM starts from the beginning again. Without this the machine has to be switched off and on to start again. Source: the Amiga start-up code of Linux (arch/m68k/amiga/config.c) and of NetBSD (sys/arch/amiga/amiga/amiga_init.c), both read.
 
-    At power-on WinUAE sets COLDSTART to 1 and TIMEOUT and TOENB* to 0. A reset from the keyboard or from the RESET instruction does not change the three bits.
-
-    Source: [WinUAE, gayle.cpp lines 2290 to 2300](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L2290-L2300).
+    At power-on COLDSTART is 1 and TIMEOUT and TOENB* are 0. A reset from the keyboard or from the RESET instruction does not change the three bits.
 
 ### Identity register
 

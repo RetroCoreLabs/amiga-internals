@@ -468,8 +468,8 @@ def check_readme_structure(root, path, report, config):
     # --- badge row -------------------------------------------------------------
     # Two or more badge images anywhere in the first 40 lines - NOT two on the same line.
     # The first version required them on one line and then failed this repository's own
-    # README, because README-TEMPLATE.md prescribes one badge per line and so do 86Box,
-    # dosbox-staging and Avalonia. A check that fails the format the standard prescribes is
+    # README, because README-TEMPLATE.md prescribes one badge per line and so do
+    # other projects. A check that fails the format the standard prescribes is
     # a bug in the check.
     #
     # Looking for the images rather than for the word "badge" is what makes this survive a

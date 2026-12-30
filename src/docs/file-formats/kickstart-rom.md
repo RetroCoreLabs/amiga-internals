@@ -28,8 +28,6 @@ Sources: Cloanto ROM help pages "ROM length" and "FAQ" (sizes, the first two byt
 !!! info "Not in the Commodore documents"
     A file is taken as a good ROM when three things hold: the long at (size - 20) is equal to the size; the first two bytes are $11 $14 for 524,288 bytes or $11 $11 for 262,144 bytes; and the checksum below is right.
 
-    Source: [WinUAE, rommgr.cpp lines 1358 to 1375](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rommgr.cpp#L1358-L1375).
-
 ## Layout
 
 All numbers are big-endian.
@@ -105,8 +103,6 @@ Sources: Cloanto ROM help "Checksum" (which versions check, where it is stored);
 !!! info "Not in the Commodore documents"
     The sum, the carry rule and the place of the checksum ($7FFE8 for 524,288 bytes, $3FFE8 for 262,144 bytes) as above.
 
-    Source: [WinUAE, rommgr.cpp lines 1344 to 1356](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rommgr.cpp#L1344-L1356) (check) and [WinUAE, rommgr.cpp lines 2464 to 2485](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rommgr.cpp#L2464-L2485) (make).
-
 ## Where each part sits in memory
 
 | Machine | ROM | Address range |
@@ -125,8 +121,6 @@ Source: Amiga Hardware Reference Manual, appendix D, "A1000, A500 and A2000 Memo
     - Files of 1 MB hold two ROMs of 512 KB one after the other: the extended ROM first, the Kickstart second. The Kickstart half goes to $F80000. The extended half goes to $E00000 on a CD32 and to $F00000 on a CDTV. Some CD32 files have the two halves the other way round.
     - Files of 2 MB hold four parts of 512 KB; the Kickstart is the last one (file offset $180000).
     - A file of 524,296 bytes is a 512 KB ROM with 8 extra bytes in front, made for a board that maps its ROM at $F00000. The ROM starts at file offset 8.
-
-    Source: [WinUAE, memory.cpp lines 1787 to 1788](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1787-L1788) (seen twice), [WinUAE, memory.cpp lines 2149 to 2171](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2149-L2171) (large files), [WinUAE, memory.cpp lines 1884 to 1899](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1884-L1899) (extended ROM addresses).
 
 ## The A1000: boot ROM and Kickstart disk
 
@@ -153,8 +147,6 @@ Source: Amiga Mail, "Notes on 1.2 Amiga Trackdisk Format", section 3: "Block 0 o
     - A reset switches the boot ROM in again. The RAM keeps its content, so the boot ROM can find a Kickstart that is already loaded.
     - A disk file that starts with `KICK` is read from byte 512, and at most 262,144 bytes are taken.
 
-    Source: [WinUAE, memory.cpp lines 1057 to 1084](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1057-L1084) (the switch), [WinUAE, memory.cpp lines 1180 to 1198](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1180-L1198) (writes), [WinUAE, memory.cpp lines 1798 to 1816](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1798-L1816) (boot ROM repeats), [WinUAE, memory.cpp lines 1743 to 1746](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1743-L1746) and [lines 1772 to 1773](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1772-L1773) (`KICK` file).
-
 The A3000 could also load its Kickstart from disk ("SuperKickstart"). Cloanto's pages give the sizes of those images with their extra part as 279,552 or 526,572 bytes. Their layout: Not known from the sources opened. A SuperKickstart disk image and the A3000 boot ROM code would settle it.
 
 ## Variants
@@ -175,8 +167,6 @@ Source: amiga-rom-rs research notes "byte-order-facts".
 !!! info "Not in the Commodore documents"
     The two repairs in use: swap byte 0 with 1, 2 with 3, and so on; or swap bytes 0,1 with 2,3 in every group of four.
 
-    Source: [WinUAE, rommgr.cpp lines 2004 to 2034](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rommgr.cpp#L2004-L2034).
-
 ### Encrypted files (`AMIROMTYPE1`)
 
 Encrypted ROM files distributed by Cloanto are wrapped:
@@ -192,8 +182,6 @@ Sources: amiga-rom-rs research notes "cloanto-hilo-facts"; Cloanto ROM help "Typ
 
 !!! info "Not in the Commodore documents"
     The XOR rule as above, with the key used from its first byte again each time it runs out. After decoding, the result is accepted when bytes 2 and 3 are $4E $F9 or bytes 0 and 1 are $11 $11 or $11 $14.
-
-    Source: [WinUAE, rommgr.cpp lines 1665 to 1680](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rommgr.cpp#L1665-L1680) and [WinUAE, rommgr.cpp lines 2078 to 2081](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rommgr.cpp#L2078-L2081).
 
 ### Loader images
 
@@ -245,4 +233,3 @@ No carry happened here. With a carry, for example $FFFFFFF0 + $00000020 = $1 000
 - Amiga Hardware Reference Manual, appendix F: [port signal assignments](https://amigadev.grimore.org/Hardware_Manual_guide/node014a.html) (OVL).
 - [Amiga Mail, "Notes on 1.2 Amiga Trackdisk Format"](https://discmaster.textfiles.com/file/18/Amiga%20Developer%20CD%20v2.1.iso/Reference/Amiga_Mail_Vol1/Trackdisk/Notes1.2Track), Amiga, Inc.: the `KICK` disk.
 - Amiga Hardware Reference Manual, appendix D: [A1000, A500 and A2000 memory map](https://amigadev.grimore.org/Hardware_Manual_guide/node00d3.html), [A3000 memory map](https://amigadev.grimore.org/Hardware_Manual_guide/node00d4.html).
-- The reference code linked in each box.

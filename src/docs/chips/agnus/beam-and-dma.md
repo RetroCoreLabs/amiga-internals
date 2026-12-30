@@ -43,8 +43,6 @@ The counter has 9 bits, H8 to H0, where H0 is half a colour clock (one low resol
     - LOF flips at that same moment, and only while LACE is set. The copper restart happens at that moment too. With LACE clear it keeps its last value, so a program can leave the machine in "always long" or "always short" pictures by writing VPOSW.
     - On original chips VPOSR bit 0 is the only line bit that reads back; bits 1 and 2 read 0.
 
-    Source: [WinUAE, custom.cpp lines 2496 to 2512](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2496-L2512), [WinUAE, include/custom.h lines 117 to 121](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/include/custom.h#L117-L121), [WinUAE, custom.cpp lines 11444 to 11448](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L11444-L11448), [WinUAE, custom.cpp lines 2558 to 2562](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2558-L2562).
-
 ### Vertical blank
 
 The vertical blank starts at line 0. The manual gives two end lines:
@@ -56,13 +54,11 @@ The vertical blank starts at line 0. The manual gives two end lines:
 
 !!! info "Not in the Commodore documents"
     The value used here is the first one: inside the chip the vertical blank ends on line 20 (NTSC) or line 25 (PAL). Bitplane and sprite fetching can run from line 21 (NTSC) or 26 (PAL). Fat Agnus and later chips get ready for the blank on the last line of the picture before, so line 0 is already a blank line. The A1000's Agnus gets ready on line 0, so its first blank line is line 1.
-    Source: [WinUAE, custom.cpp lines 10535 to 10538](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10535-L10538), [WinUAE, custom.cpp lines 10559 to 10562](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10559-L10562), [WinUAE, custom.cpp lines 10462 to 10468](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10462-L10468), [WinUAE, include/custom.h lines 123 to 127](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/include/custom.h#L123-L127).
 
 The vertical blank interrupt (INTREQ bit 5, VERTB) is asked for at line 0 (HRM chapter 7, same page). The interrupt registers are in [Paula](../paula/index.md).
 
 !!! info "Not in the Commodore documents"
     Paula sets VERTB when the strobe it sees in the first refresh slot of a line changes from STRHOR to one of the other two (see [Strobes](#strobes)). On Fat Agnus that is the first refresh slot of line 0, horizontal count 3.
-    Source: [WinUAE, custom.cpp lines 12219 to 12222](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12219-L12222).
 
 ## Beam position registers
 
@@ -119,8 +115,6 @@ Exactly one of the first three is sent in the first refresh slot of each line. A
     - The third and fourth refresh slots always carry $1FE.
     - STRVBL is sent on the vertical blank lines (up to line 20 NTSC, line 25 PAL) that are not equalising lines. STREQU is sent on the equalising lines, which are the first lines of the vertical blank. The chip leaves the equalising state on line 8, or on line 7 in a long picture with the PAL counts.
     - The very first line differs by chip: the A1000's Agnus sends STRHOR on line 0 and STREQU on line 1; Fat Agnus (8370, 8371) sends STRVBL on line 0 and STREQU on line 1; the enhanced Agnus sends STREQU on both.
-
-    Source: [WinUAE, custom.cpp lines 1272 to 1302](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1272-L1302), [WinUAE, custom.cpp lines 10099 to 10120](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10099-L10120), [WinUAE, custom.cpp lines 10307 to 10317](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10307-L10317).
 
 Not known: whether the line on which the chip leaves the equalising state (7 or 8) still gets STREQU or already STRVBL. A logic analyser on the register address bus of a real machine settles it.
 
@@ -225,8 +219,6 @@ Example: writing $8380 sets DMAEN, BPLEN and COPEN. Writing $0020 clears SPREN.
     - DMACON is 0 after reset.
     - Only bits 10 to 0 are stored. Bits 12 and 11 cannot be set.
 
-    Source: [WinUAE, custom.cpp line 7020](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7020-L7020), [WinUAE, custom.cpp lines 3152 to 3153](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3152-L3153).
-
 Which slots each channel uses is on [Memory access slots](../../components/memory-access-slots.md).
 
 ## Address pointers
@@ -308,7 +300,6 @@ The horizontal part of the display window does not matter to the fetch. It only 
 
 !!! info "Not in the Commodore documents"
     Condition 2 decides only whether words are fetched. With 0 planes the fetch sequence still starts at DDFSTRT and runs to its end without fetching. It then still keeps the sprites out of their slots, see [Sprites lost to the bitplanes](../../components/memory-access-slots.md#sprites-lost-to-the-bitplanes).
-    Source: [WinUAE, custom.cpp lines 9839 to 9849](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9839-L9849) (no look at the plane count at the start), [WinUAE, custom.cpp lines 9665 to 9667](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9665-L9667) (the count is looked at for each word), [WinUAE, custom.cpp line 9946](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9946-L9946) (sprites wait for the sequence).
 
 !!! info "Not in the Commodore documents"
     The vertical window is a switch, not a range:
@@ -317,7 +308,7 @@ The horizontal part of the display window does not matter to the fetch. It only 
     - The last line of the picture (311 in a short PAL picture, 312 in a long one) also turns it off.
     - A start line inside the vertical blank counts. The switch goes on there, and the fetches start on the first line after the blank. Kickstart 1.3 needs this: its "insert disk" screen has DIWSTRT = $0581 (start line 5) and DIWSTOP = $40C1 (stop line 320, which no picture reaches).
 
-    Source: [WinUAE, custom.cpp lines 9881 to 9904](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9881-L9904), [WinUAE, custom.cpp lines 10462 to 10463](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10462-L10463). The DIWSTRT and DIWSTOP values were read from the copper list that Kickstart 1.3 (34.5) builds.
+    The DIWSTRT and DIWSTOP values were read from the copper list that Kickstart 1.3 (34.5) builds.
 
 ### The registers Agnus shares with Denise
 
@@ -393,8 +384,6 @@ With the latest stop $D8 in high resolution only one word is fetched at the limi
     - A new value written to DDFSTRT or DDFSTOP is used for compares from 2 colour clocks after the write.
     - On original chips a change of BPLEN in DMACON reaches the fetch logic one colour clock later than on enhanced chips.
 
-    Source: [WinUAE, custom.cpp line 962](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L962-L962), [WinUAE, custom.cpp lines 12581 to 12635](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12581-L12635), [WinUAE, custom.cpp lines 9686 to 9745](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9686-L9745), [WinUAE, custom.cpp lines 9675 to 9681](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9675-L9681), [WinUAE, custom.cpp lines 3501 to 3507](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3501-L3507), [WinUAE, custom.cpp lines 3824 to 3842](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3824-L3842), [WinUAE, custom.cpp lines 9792 to 9794](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9792-L9794).
-
 ### Order of the planes inside a unit
 
 From the slot chart in the manual ([HRM figure 6-9](https://amigadev.grimore.org/Hardware_Manual_guide/node02d4.html)) and [HRM chapter 6](https://amigadev.grimore.org/Hardware_Manual_guide/node012b.html), figures 6-11 and 6-12. Slot 0 is the slot where the unit starts.
@@ -424,8 +413,6 @@ A plane that is not switched on leaves its slot free for the copper, the blitter
     | 3 | super high | 8 | 8 | 8, 4, 6, 2, 7, 3, 5, 1 |
 
     This is why Alice can show 8 planes in high resolution only with FMODE 1 or higher, and in super high resolution only with FMODE 3.
-
-    Source: [WinUAE, custom.cpp lines 962 to 970](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L962-L970).
 
 The dots of a word reach the screen some time after the fetch. The chart note says five clocks must pass: with DDFSTRT = $38 the data is ready for display at count $45. Chapter 3 gives the distance between the window start and the fetch start as 4.5 colour clocks, with the sums $81 / 2 - 8.5 = $38 for low resolution and $81 / 2 - 4.5 = $3C for high resolution. How Denise lines the dots up is on the [Denise](../denise/index.md) page.
 
@@ -488,12 +475,12 @@ What Agnus does for sprite n on each line, with counts as VHPOSR shows them:
 | $19 + 4n | Fetch the first word: SPRxPOS or SPRxDATA |
 | $1B + 4n | Fetch the second word: SPRxCTL or SPRxDATB |
 
-- The lines are compared also with sprite fetching off and also when a bitplane fetch takes the slot. DMACON and the bitplane fetch are asked for each of the two words on its own, two counts before its slot. These two counts were worked out from the code, not measured.
+- The lines are compared also with sprite fetching off and also when a bitplane fetch takes the slot. DMACON and the bitplane fetch are asked for each of the two words on its own, two counts before its slot. These two counts are not measured.
 - A word that is not fetched does not move the pointer.
 - One channel can show several sprites below each other, because the VSTOP line reads the next pair of control words. That line can show nothing of this channel, so at least one empty line lies between two sprites of one channel.
 - A running bitplane fetch keeps the sprites out. The original Agnus also loses the sprite slot one clock before the fetch starts.
 
-The full rules, with their sources, are on [Sprites](../denise/sprites.md#how-the-data-is-fetched) and [Memory access slots](../../components/memory-access-slots.md#sprites-lost-to-the-bitplanes). The order of the checks: [WinUAE, custom.cpp lines 9905 to 9976](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9905-L9976).
+The full rules are on [Sprites](../denise/sprites.md#how-the-data-is-fetched) and [Memory access slots](../../components/memory-access-slots.md#sprites-lost-to-the-bitplanes).
 
 ## Sources
 

@@ -99,7 +99,6 @@ The fast RAM access time can be set by a program to 60 or 80 ns. EDO memory does
     | $DE0003, $DE0043 | RAMSEY, version code $0D | RAMSEY, version code $0F |
 
     The rest is the same: chip RAM at 0, Zorro II space, 8520 chips in $BF0000-$BFFFFF, custom chip registers repeated through $C00000-$CFFFFF and at $DF0000, $D00000-$DBFFFF empty, clock at $DC0000, Fat Gary and RAMSEY registers at $DE0000, ROM at $F80000 and not repeated at $E00000, board fast RAM ending at $07FFFFFF, processor slot memory from $08000000, Zorro III from $10000000. A read of an empty address gives 0 or a bus error as set in Fat Gary.
-    Source: [WinUAE, cfgfile.cpp lines 10064 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10064-L10087); [WinUAE, memory.cpp lines 3222 to 3284](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3284); [WinUAE, gayle.cpp lines 45 to 63](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L45-L63).
 
 The IDE address is also in the Linux driver (base $DD2020, interrupt register $DD3020), and the SCSI address of the tower in the Linux and NetBSD drivers ($DD0040).
 
@@ -114,13 +113,11 @@ The IDE address is also in the Linux driver (base $DD2020, interrupt register $D
 
 !!! info "Not in the Commodore documents"
     The time-of-day counter of CIA-A counts pictures (vertical sync) on the Amiga 4000 and its tower, not the mains frequency as on the Amiga 3000.
-    Source: [WinUAE, cfgfile.cpp line 9919](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9919); [WinUAE, cfgfile.cpp lines 10064 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10064-L10087); [WinUAE, cia.cpp lines 933 to 943](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L933-L943).
 
 ## Overlay
 
 !!! info "Not in the Commodore documents"
     As on the Amiga 3000: ROM at $000000 after reset, switched off by port A bit 0 of CIA-A.
-    Source: [WinUAE, cfgfile.cpp line 9918](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9918); [WinUAE, cia.cpp lines 1474 to 1481](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1474-L1481).
 
 ## Battery clock
 
@@ -128,7 +125,6 @@ At $DC0000, one 4-bit register in each longword, as on the Amiga 3000. Source: L
 
 !!! info "Not in the Commodore documents"
     The clock chip is of the RP5C01A kind.
-    Source: [WinUAE, cfgfile.cpp lines 10064 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10064-L10087); [WinUAE, cia.cpp lines 2981 to 2984](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2981-L2984).
 
 ## Disk controllers
 
@@ -180,11 +176,8 @@ Source: Amiga Hardware Database, A4000T. Production stopped in April 1994 and st
 
 !!! info "Not in the Commodore documents"
     - The SCSI chip answers in the low part of the $DD0000 block, below the IDE port at $DD2020. The low eight address bits are used: offsets $40 and up reach the chip, with the low six bits as the register number in big-endian order; offsets below $40 give 0.
-      Source: [WinUAE, gayle.cpp lines 647 to 661](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L647-L661); [WinUAE, gayle.cpp lines 699 to 716](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L699-L716); [WinUAE, ncr_scsi.cpp lines 432 to 436](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ncr_scsi.cpp#L432-L436).
     - A read of $DD3000 gives all ones on this model. The place belongs to a bank of option switches for the SCSI chip.
-      Source: [WinUAE, gayle.cpp lines 669 to 670](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L669-L670); [WinUAE, gayle.cpp lines 705 to 706](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L705-L706); [WinUAE, gayle.cpp lines 733 to 734](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L733-L734).
     - The other board settings are those of the desktop.
-      Source: [WinUAE, cfgfile.cpp lines 10076 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10076-L10087).
 
 ## Known fault
 

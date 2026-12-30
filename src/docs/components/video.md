@@ -106,8 +106,6 @@ The manual gives only the names and one-line meanings of these bits ("use BITPLA
 !!! info "Not in the Commodore documents"
     With ZDCTEN = 1, the see-through bit of a colour is bit 15 of the value written to its colour register. With ZDBPEN = 1, a dot is see-through where the chosen bitplane holds a 1. With both bits 0, a dot is see-through where the colour number is 0.
 
-    Source: [WinUAE, drawing.cpp lines 1263 to 1295](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L1263-L1295), [WinUAE, drawing.cpp lines 3083 to 3095](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3083-L3095), [WinUAE, custom.cpp line 8078](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L8078).
-
 Source: HRM chapter 3, [Using an External Video Source][c3-genlock]; HRM appendix J, [Denise pin assignment][j-denise]; HRM appendix C, [New Genlock Capabilities][ecs-newgen], [Genlock Extensions][ecs-genlock]; HRM appendix E, [Video connector][e-video].
 
 Not known: the exact timing of ZD against the RGB pins, and the form of the sound signal sent with GAUD. A genlock's service manual or a measurement settles it.
@@ -137,8 +135,6 @@ Source: HRM chapter 3, [How Amiga's Video Display is Produced][c3-how], [Selecti
 !!! info "Not in the Commodore documents"
     - The LOF bit flips at the end of every picture while LACE = 1. With LACE = 0 it keeps its last value, so a machine can stay in "long" pictures (263 or 313 lines) for good.
     - On NTSC the lines are by turns 227 and 228 colour clocks long. On PAL every line is 227.
-
-    Source: [WinUAE, custom.cpp lines 11437 to 11449](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L11437-L11449), [WinUAE, custom.cpp line 2176](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2176).
 
 ## PAL or NTSC
 

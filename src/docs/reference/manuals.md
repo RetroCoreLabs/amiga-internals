@@ -66,7 +66,6 @@ Where no Commodore document for a card was read, the register facts on these pag
 |---|---|---|
 | Linux kernel | `drivers/net/ethernet/amd/a2065.c` and `.h`; `drivers/scsi/a2091.c` and `.h`; `drivers/char/ser_a2232.c` and `.h`; `drivers/net/ethernet/8390/apne.c` and `8390.h`; `arch/m68k/include/asm/amigayle.h`, `amipcmcia.h`; `arch/m68k/amiga/pcmcia.c`; `include/linux/zorro_ids.h` | A2065, A2091, A2232, NE2000-type cards, Gayle card slot, card identity numbers |
 | NetBSD | `sys/arch/amiga/dev/`: `atzsc.c`, `atzscreg.h`, `grf_ul.c`, `grf_ulreg.h`, `if_le.c`, `msc.c`, `mscreg.h`, `gayle.c`; `sys/dev/pcmcia/if_ne_pcmcia.c` | A2091, A2410, A2065, A2232, card slot |
-| WinUAE and FS-UAE | Linked line by line in the "Not in the Commodore documents" boxes | Details no manual gives |
 
 ## Other texts used
 

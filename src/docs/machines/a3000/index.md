@@ -105,25 +105,21 @@ The manual's table prints three of the ranges with overlapping ends ($DC0000-$DD
 
 Commodore's older table, in the A3000 System Schematics of April 1990, is coarser and differs in three places. All that was found:
 
-| Range | A3000 System Schematics, 1990 | Hardware Reference Manual, 1991 | One reference implementation (WinUAE) | A second reference implementation (FS-UAE) |
-|---|---|---|---|---|
-| $C00000-$D7FFFF | Place of the Amiga 500's extra RAM; not used | $C00000-$C7FFFF expansion memory, the rest reserved | Custom chip registers repeat through $C00000-$CFFFFF; $D00000-$D7FFFF empty. [WinUAE, memory.cpp lines 3222 to 3238](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3238) | The same. [FS-UAE, memory.cpp lines 3217 to 3233](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3217-L3233) |
-| $D80000-$DDFFFF | $D80000-$D9FFFF custom register repeat or clock; $DA0000-$DBFFFF not used; $DC0000-$DDFFFF clock | $D80000-$DBFFFF reserved; $DC0000 clock; $DD0000 SCSI | $D80000-$DBFFFF empty; $DC0000 clock; $DD0000 SCSI DMA chip. [WinUAE, memory.cpp lines 3223 to 3225](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3223-L3225) [WinUAE, a2091.cpp lines 4048 to 4056](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L4048-L4056) | The same. [FS-UAE, a2091.cpp lines 4052 to 4060](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/a2091.cpp#L4052-L4060) |
-| $DE0000-$DFFFFF | Custom chip registers | $DE0000 board registers, $DF0000 custom chip registers | $DE0000 board registers, $DF0000 custom chip registers. [WinUAE, memory.cpp lines 3283 to 3284](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3283-L3284) | The same |
+| Range | A3000 System Schematics, 1990 | Hardware Reference Manual, 1991 | Used here |
+|---|---|---|---|
+| $C00000-$D7FFFF | Place of the Amiga 500's extra RAM; not used | $C00000-$C7FFFF expansion memory, the rest reserved | Custom chip registers repeat through $C00000-$CFFFFF; $D00000-$D7FFFF empty |
+| $D80000-$DDFFFF | $D80000-$D9FFFF custom register repeat or clock; $DA0000-$DBFFFF not used; $DC0000-$DDFFFF clock | $D80000-$DBFFFF reserved; $DC0000 clock; $DD0000 SCSI | $D80000-$DBFFFF empty; $DC0000 clock; $DD0000 SCSI DMA chip |
+| $DE0000-$DFFFFF | Custom chip registers | $DE0000 board registers, $DF0000 custom chip registers | $DE0000 board registers, $DF0000 custom chip registers |
 
 A web search for tests on real machines found nothing on whether the custom registers repeat at $C00000 on an Amiga 3000 (searched: hardware forums, the NetBSD and Linux Amiga lists, the Big Book of Amiga Hardware). The NetBSD list post ["Mystery areas in 3000's memory map"](https://mail-index.netbsd.org/amiga-dev/1994/06/06/0005.html) of 1994 only says that no full list of the $DE0000 block was public.
 
-**What this page uses:** the 1991 manual for every range, which the drivers of Linux and NetBSD and both reference implementations agree with; and, for $C00000-$CFFFFF, the repeat of the custom registers as both reference implementations have it. What would settle the last point: read $C0F01C (the place where INTENAR would repeat) on a real Amiga 3000 and compare with $DFF01C.
+**What this page uses:** the 1991 manual for every range, which the drivers of Linux and NetBSD agree with; and, for $C00000-$CFFFFF, a repeat of the custom registers, which no document gives. What would settle the last point: read $C0F01C (the place where INTENAR would repeat) on a real Amiga 3000 and compare with $DFF01C.
 
 !!! info "Not in the Commodore documents"
     - A read of an address where nothing answers gives 0, or a bus error, as set in [Fat Gary](../../chips/fat-gary/index.md). On the older models such a read gives what was last on the data bus.
-      Source: [WinUAE, memory.cpp lines 329 to 353](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L329-L353); [WinUAE, memory.cpp lines 417 to 423](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L417-L423); [WinUAE, cfgfile.cpp lines 10044 to 10053](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10044-L10053).
     - The Kickstart ROM is not seen again at $E00000 on this model.
-      Source: [WinUAE, cfgfile.cpp lines 10044 to 10053](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10044-L10053); [WinUAE, memory.cpp lines 3366 to 3368](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3366-L3368).
     - Fast RAM on the board ends at $07FFFFFF and starts lower the more there is; memory on a processor slot card starts at $08000000 and grows up.
-      Source: [WinUAE, memory.cpp lines 2707 to 2730](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2707-L2730).
     - Empty Zorro II space reaches up to $BEFFFF; the 8520 chips answer only in $BF0000-$BFFFFF.
-      Source: [WinUAE, memory.cpp lines 3226 to 3232](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3226-L3232).
 
 ## Clocks
 
@@ -140,7 +136,6 @@ The processor clock and the video clock are not tied to each other. Fat Gary and
 
 !!! info "Not in the Commodore documents"
     The time-of-day counter of CIA-A counts the mains frequency on this model and on the tower: 50 a second on PAL machines, 60 a second on NTSC machines. On the Amiga 600, 1200 and 4000 it counts pictures.
-    Source: [WinUAE, cfgfile.cpp lines 10044 to 10063](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10044-L10063); [WinUAE, cia.cpp lines 933 to 943](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L933-L943).
 
 ## Overlay
 
@@ -148,7 +143,6 @@ After reset the ROM is seen at $000000. Port A bit 0 of CIA-A (the OVL line) swi
 
 !!! info "Not in the Commodore documents"
     This model uses the CIA port bit for the overlay; only the Amiga 600 and 1200 switch it off at the first write to CIA-A.
-    Source: [WinUAE, cfgfile.cpp line 9918](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9918); [WinUAE, cfgfile.cpp lines 10044 to 10053](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10044-L10053); [WinUAE, cia.cpp lines 1474 to 1481](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1474-L1481).
 
 ## Battery clock
 
@@ -156,7 +150,6 @@ A Ricoh RP5C01 at $DC0000, with a battery. Each of its 4-bit registers takes one
 
 !!! info "Not in the Commodore documents"
     The clock is of the RP5C01A kind on the Amiga 3000 and 4000 families and of the MSM6242B kind on the Amiga 500 and 2000 type clock cards.
-    Source: [WinUAE, cfgfile.cpp lines 10044 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10044-L10087); [WinUAE, cia.cpp lines 2981 to 2984](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2981-L2984).
 
 ## Disk controllers
 
@@ -209,7 +202,6 @@ The registers and the memory map are those of the desktop.
 
 !!! info "Not in the Commodore documents"
     The tower is given the same board settings as the desktop: Fat Gary, RAMSEY version code $0D, the SCSI DMA chip at $DD0000, the clock at $DC0000, the mains-frequency time-of-day counter.
-    Source: [WinUAE, cfgfile.cpp lines 10044 to 10063](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10044-L10063).
 
 ### Amiga 3000UX (Unix models)
 

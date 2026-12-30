@@ -88,8 +88,6 @@ The second ROM line is printed as starting at $FB0000. Gary cannot decode that a
 !!! info "Not in the Commodore documents"
     The battery clock answers at $DC0000 on the Amiga 500 with a clock card, the Amiga 500 Plus and the later models, and the custom chip registers repeat through $C00000-$DFFFFF wherever no RAM and no clock sits. A clock of the Amiga 2000 kind answers at $D80000-$DBFFFF. The ROM is seen in the whole of $F80000-$FFFFFF.
 
-    Source: [WinUAE, memory.cpp lines 3222 to 3225](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3225) (custom registers through $C00000-$DFFFFF, nothing at $D80000-$DDFFFF unless a clock is there); [WinUAE, memory.cpp lines 3271 to 3278](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3271-L3278) (clock at $D80000 for the Amiga 2000 kind, at $DC0000 for the others); [WinUAE, memory.cpp line 3307](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3307) (ROM at $F80000).
-
 Rules the specification gives for the outputs:
 
 - NROME goes low when the address is in a ROM block, the access is a read, NAS is low and NOVR is high. A write to the ROM area does not select the ROM.

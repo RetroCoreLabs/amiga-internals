@@ -154,7 +154,6 @@ So bit 12 (value $10) is set for NTSC and clear for PAL, and bit 13 (value $20) 
 
 !!! info "Not in the Commodore documents"
     Software can count on three values in each video standard: $00 (PAL) and $10 (NTSC) for the original chips, $20 and $30 for the enhanced chips, $23 and $33 for Alice. The "revision 5" 8372 with $22 and $31 that the AA spec lists apparently does not exist.
-    Source: [WinUAE, custom.cpp lines 2542 to 2556](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2542-L2556).
 
 Not known: the value given by the 8375. The AA spec list stops at the 8372 and the 8374. Reading VPOSR on an A600 or A500 Plus settles it.
 
@@ -279,7 +278,6 @@ What the manuals say about the state after reset:
 
 !!! info "Not in the Commodore documents"
     A reset clears DMACON to 0, so all fetching by the chips is off. It also clears COPCON and BPLCON0 to 0. In the advanced set BPLCON3 is $0C00 and BPLCON4 is $0011 after reset, which makes the set behave as the enhanced set.
-    Source: [WinUAE, custom.cpp lines 7020 to 7029](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7020-L7029).
 
 Not known: the values of the beam counters, the pointers and the blitter registers after reset. The manuals do not give them. Reading them on a real machine right after power-on settles it.
 

@@ -4,7 +4,7 @@ State on 27 December 2026: 107 pages. Every section's own page lists its pages: 
 
 ## How far the pages are checked
 
-The pages were written from the sources each page names. The part a PAL Amiga 500 with the first chip set needs has since been tested by building that machine in the RetroCore emulator and running the real Kickstart and Workbench on it. A test in an emulator shows that the description is whole and that Commodore's own software is content with it. It does not prove that every clock is right: that takes a real machine.
+How the pages use their sources is on [How facts are sourced](sourcing.md). The part a PAL Amiga 500 with the first chip set needs has since been tested by building that machine in the RetroCore emulator and running the real Kickstart and Workbench on it. A test in an emulator shows that the description is whole and that Commodore's own software is content with it. It does not prove that every clock is right: that takes a real machine.
 
 ### Tested with the real Kickstart in an emulator
 
@@ -22,7 +22,7 @@ The pages were written from the sources each page names. The part a PAL Amiga 50
 
 ### Compared with photos of real machines
 
-The test programs of [vAmigaTS](https://github.com/dirkwhoffmann/vAmigaTS) come with photos of real Amigas. They were used for the left edge of a sprite, sprites lost to the bitplanes, and collisions: see [Sprites](../chips/denise/sprites.md), [Denise](../chips/denise/index.md) and [Memory access slots](../components/memory-access-slots.md).
+Photos of test programs running on real Amigas were used for the left edge of a sprite, sprites lost to the bitplanes, and collisions: see [Sprites](../chips/denise/sprites.md), [Denise](../chips/denise/index.md) and [Memory access slots](../components/memory-access-slots.md).
 
 ### Tested on files alone
 
@@ -36,7 +36,7 @@ Everything else: NTSC, the enhanced and AGA chip sets, every model but the Amiga
 ## Open points
 
 - About 180 places are marked "Not known", each with what would settle it.
-- About 280 details are in boxes marked "Not in the Commodore documents", each linked to the reference code lines it comes from.
+- About 280 details are in boxes marked "Not in the Commodore documents".
 - Not settled between sources: what answers at `$DC0000` on an Amiga 500 without the clock card; whether the Amiga 2000's built-in drive answers with an identity; whether an ECS Denise works beside an OCS Agnus; on which side the Amiga 2000 and 3000 bring out sound channels 0 and 3 (see [Sound](../components/sound.md)).
 
 ## Not written yet

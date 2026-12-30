@@ -62,12 +62,8 @@ The 8361 and 8367 are 48-pin chips. Compared with the Fat Agnus of the 500 (Amig
     - The strobe on the register bus in line 0 is STRHOR and in line 1 STREQU, where Fat Agnus gives STRVBL in line 0. Because Paula raises the vertical blank interrupt at the change away from STRHOR, the interrupt comes on line 1 and not on line 0.
     - The blitter busy bit (DMACONR bit 14) reads 1 only from the moment the blitter has had its first memory slot, not from the write that starts it. A program that starts the blitter and tests the bit at once can read "not busy".
 
-    Source: [WinUAE, custom.cpp line 10462](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10462), [WinUAE, custom.cpp lines 1274 to 1301](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1274-L1301), [WinUAE, custom.cpp lines 2379 to 2385](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2379-L2385).
-
 !!! info "Not in the Commodore documents"
     The first Denise (8362 R5, in early NTSC machines) has no half-bright mode: with six bitplanes and neither hold-and-modify nor dual playfield set, bitplane 6 does not halve the brightness. Denise 8362 R6 has the mode.
-
-    Source: [WinUAE, drawing.cpp line 3383](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3383), [WinUAE, custom.cpp line 1243](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1243).
 
 ## The start ROM and Kickstart
 
@@ -86,8 +82,6 @@ On NTSC boards the Kickstart memory is on a small extra board; on PAL boards it 
     - The change from the first state to the second is made by the first write to any address in `$F80000`-`$FBFFFF`. The value written does not matter.
     - The change back is made by any reset: power-on, keyboard reset, or the 68000 RESET instruction. The contents of the Kickstart memory are kept.
     - So the start ROM runs after every reset.
-
-    Source: [WinUAE, memory.cpp lines 1060 to 1084](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1060-L1084), [WinUAE, memory.cpp lines 1105 to 1117](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1105-L1117), [WinUAE, memory.cpp lines 1186 to 1198](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1186-L1198).
 
 Not known: how the start ROM checks that a Kickstart is already loaded, and the layout of the Kickstart disk it reads. Reading the start ROM itself would settle the first; for the second see [Kickstart ROM file](../../file-formats/kickstart-rom.md).
 
@@ -114,8 +108,6 @@ Full map: [Memory map](../../components/memory-map.md).
 
 !!! info "Not in the Commodore documents"
     On the Amiga 1000 the custom chip registers answer through all of `$C00000`-`$DFFFFF`, repeating every `$200` bytes. There is no clock chip at `$DC0000` and no copy of the Kickstart at `$E00000`. A read from an address where nothing answers gives the instruction word the 68000 fetched last.
-
-    Source: [WinUAE, memory.cpp lines 3222 to 3226](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3226), [WinUAE, cfgfile.cpp lines 10013 to 10016](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10013-L10016), [WinUAE, memory.cpp lines 338 to 372](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L338-L372).
 
 ## Clocks
 
@@ -149,7 +141,7 @@ Pin lists: [Power and connectors](../../components/power-and-connectors.md).
 
 Inside: one 3.5 inch double density drive (drive 0) on the 34-pin header.
 
-Drive identity of the built-in drive. The manual describes the identity only for outside drives. WinUAE and FS-UAE, set up as an Amiga 1000, let the built-in drive answer like an outside 3.5 inch double density drive: the line stays low for all 32 reads, which is `$FFFFFFFF` written with a low line as 1 and `$00000000` as read ([WinUAE cfgfile.cpp, line 9922](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9922) and [disk.cpp, lines 3754-3768](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3754-L3768); [FS-UAE cfgfile.cpp, line 10048](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/cfgfile.cpp#L10048) and [disk.cpp, lines 3828-3842](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L3828-L3842)). The search found no test of this on a real Amiga 1000. That value is used here. The values for the other kinds of drive, and the two ways of writing them, are on [Power and connectors](../../components/power-and-connectors.md#external-disk).
+Drive identity of the built-in drive. The manual describes the identity only for outside drives. This page takes it that the built-in drive answers like an outside 3.5 inch double density drive: the line stays low for all 32 reads, which is `$FFFFFFFF` written with a low line as 1 and `$00000000` as read. The search found no test of this on a real Amiga 1000. The values for the other kinds of drive, and the two ways of writing them, are on [Power and connectors](../../components/power-and-connectors.md#external-disk).
 
 The 8520 pins are wired as on the Amiga 500 (table on the [Amiga 500 page](../a500/index.md)), with these differences: the event counter of CIA-A is ticked by the mains; the power light line (CIA-A PA1) is not said to switch a sound filter; the serial ring line is not present. Sources: Amiga Hardware Reference Manual, Appendix F ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node014a.html)) and Appendix E ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node0106.html)), where the ring input and the filter are given for the 500 and 2000 only.
 

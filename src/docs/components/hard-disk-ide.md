@@ -42,9 +42,7 @@ The board swaps the two bytes of the word: the drive's data lines 7 to 0 are the
 Source: the IDE driver in Kickstart 3.1.4 for the Amiga 500 and 600 (46.143), read as machine code. It turns the numbers of IDENTIFY with an 8-bit rotate of each word, takes the text with the odd byte first, and moves the words of a sector to memory unchanged. Tested with that Kickstart in an emulator: with this order it finds the rigid disk block and starts Workbench from the disk.
 
 !!! info "Not in the Commodore documents"
-    The reference code has the same order: the byte at the lower place in the sector goes to bits 15 to 8 of the word.
-
-    Source: [WinUAE, ide.cpp lines 1314 to 1318](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ide.cpp#L1314-L1318).
+    The byte at the lower place in the sector goes to bits 15 to 8 of the word.
 
 Which pin of the connector goes to which data line of the board was not read from a schematic; the order above is what a program sees.
 
@@ -58,7 +56,7 @@ A read of the status register (register 7) also makes the drive let go of its in
 Two drives can be on the cable (notes on the A4000 by Dave Haynie: two units, picked by the board). Register 6 picks which one answers.
 
 !!! info "Not in the Commodore documents"
-    How the address is decoded, as WinUAE has it.
+    How the address is decoded:
 
     - Take the address inside the 64 KB block ($DAxxxx or $DDxxxx), clear bits 13 and 5 (the value $2020), and divide by 4. The result is the register number. So all four byte addresses of a group reach the same register: $DA0004-$DA0007 are all register 1, and so on. Because bits 13 and 5 are left out, the same registers are reached with or without the $2020 in the address.
     - Register number $406 is the control register (alternate status on read, device control on write): $DA1018-$DA101B on the Amiga 600 and 1200, $DD3038-$DD303B on the Amiga 4000. Register number $407, at $DA101C or $DD303C, is the drive address register.
@@ -67,8 +65,6 @@ Two drives can be on the cable (notes on the A4000 by Dave Haynie: two units, pi
     - Register numbers $400 to $405 read $FF.
     - While the drive is busy (BSY = 1), a read of any drive register gives the status.
     - The status bits it uses: bit 7 BSY, bit 6 DRDY, bit 4 DSC, bit 3 DRQ, bit 1 IDX, bit 0 ERR.
-
-    Source: [WinUAE, gayle.cpp lines 382 to 406](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L382-L406) (the decode); [WinUAE, include/ide.h lines 8 to 19](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/include/ide.h#L8-L19) (the register numbers); [WinUAE, gayle.cpp lines 663 to 697](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L663-L697) (the longword read); [WinUAE, ide.cpp lines 1412 to 1512](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ide.cpp#L1412-L1512) (what each register reads); [WinUAE, ide.cpp lines 31 to 36](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ide.cpp#L31-L36) (the status bits).
 
 ## Interrupt: Amiga 600 and 1200
 
@@ -100,8 +96,6 @@ The interrupt handler of the Amiga 4000 ROM reads the word at $DD3020, tests bit
     - The address plan of the block: $DD0000-$DD1FFF is kept for the SCSI DMA chip (used on the tower for the [NCR 53C710](../chips/ncr53c710/index.md)), $DD2000-$DDFFFF is the IDE port.
 
     The addresses agree with the Linux driver, which names $DD3020 as the interrupt register of the Amiga 4000 and tests bit 7 of the byte.
-
-    Source: [WinUAE, gayle.cpp lines 87 to 93](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L87-L93) (the addresses); [WinUAE, gayle.cpp lines 421 to 425](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L421-L425) (read and clear); [WinUAE, gayle.cpp lines 232 to 241](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L232-L241) (the interrupt); [WinUAE, gayle.cpp lines 206 to 225](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L206-L225) (the drive's interrupt-off bit); [WinUAE, gayle.cpp lines 45 to 63](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L45-L63) (the address plan).
 
 ## How Kickstart finds and uses the port
 
@@ -232,13 +226,11 @@ On the Amiga 600, Kickstart 2.05 version 37.299 has no hard disk support (the dr
 
 | What | What was seen or assumed | What would settle it |
 |---|---|---|
-| What the registers read with no drive on the cable | The driver takes $FF, and some open-bus values, as "nothing there". One reference implementation gives $7F for the status and $FF for the rest. | Reading $DA0004 to $DA001C on an Amiga 600 and an Amiga 1200 with nothing plugged in |
+| What the registers read with no drive on the cable | The driver takes $FF, and some open-bus values, as "nothing there". $7F for the status and $FF for the rest are used here; not measured. | Reading $DA0004 to $DA001C on an Amiga 600 and an Amiga 1200 with nothing plugged in |
 | What a byte read or write of the data register does | The Kickstart driver uses words only | A byte read at $DA0000 and at $DA0001 on a real machine while DRQ is 1 |
 | How many clocks an access takes | See "Timing" | A logic analyser on -IOR and -IOW |
-| Whether the interrupt flag of the Amiga 4000 is cleared by a byte read of $DD3021 as well | The reference code clears it on both addresses; the driver reads the whole word | A test on an Amiga 4000 |
+| Whether the interrupt flag of the Amiga 4000 is cleared by a byte read of $DD3021 as well | Taken as cleared on both addresses; the driver reads the whole word | A test on an Amiga 4000 |
 | Which chip makes the port on the Amiga 4000 | See the top of this page | The A4000 schematic |
-
-Source for the $7F: [WinUAE, gayle.cpp lines 436 to 442](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L436-L442).
 
 ## Sources
 

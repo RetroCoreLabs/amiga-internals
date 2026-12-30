@@ -171,8 +171,6 @@ Sources: Amiga Hardware Database, [A2620](https://amiga.resource.cx/exp/a2620) a
 !!! info "Not in the Commodore documents"
     The first six identity bytes of the A2630 are `$E7 $51 $40 $00 $02 $02`: type `$E7` (Zorro II, memory to be added to the free list, next card belongs to the same board not set, size code 4 MB), product `$51`, flags `$40` (cannot be shut up), maker `$0202`. See [Autoconfig](autoconfig.md) for the meaning of each byte.
 
-    Source: [WinUAE, expansion.cpp line 1772](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L1772-L1772); the same line in [FS-UAE](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/expansion.cpp#L1772-L1772).
-
 ## Sources
 
 - A500/A2000 Technical Reference Manual, Commodore-Amiga, 1987. Read as the text of the scan at archive.org; the text has reading errors, which is why some table rows are marked.

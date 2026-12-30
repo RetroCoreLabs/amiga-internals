@@ -73,8 +73,6 @@ Source: HRM appendix F, [Clock input][f-clk]; HRM example [8520_timing.asm][f-ti
 !!! info "Not in the Commodore documents"
     Every access to a CIA register is lined up with the E clock. The 68000 waits until a fixed point of the 10-clock E period, and the access then ends with the last 6 CPU clocks of that E period. So a CIA access takes a varying number of CPU clocks, depending on where in the E period it starts. The exact bus rule is the 6800-type peripheral cycle (VPA and E) in the Motorola 68000 manual.
 
-    Source: [WinUAE, cia.cpp lines 2503 to 2617](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2503-L2617).
-
 ## Address decoding in the Amiga
 
 - The CIAs are selected when the top three address bits (A23-A21) are 101.
@@ -90,8 +88,6 @@ The same HRM page prints two binary address patterns whose last bit is the other
 
 !!! info "Not in the Commodore documents"
     On machines with the Gary chip (A500, A2000, A1000-type decoding) an address in the CIA area with both A12 and A13 low selects both chips at once: a word access then reaches CIA-B on the high byte and CIA-A on the low byte. On machines with Gayle (A600, A1200) or Fat Gary (A3000, A4000) no CIA is selected when both lines are low. On Gayle machines the CIAs answer only in the two 4096-byte blocks `$BFD000`-`$BFDFFF` and `$BFE000`-`$BFEFFF`.
-
-    Source: [WinUAE, cia.cpp lines 2622 to 2664](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2622-L2664), [WinUAE, cia.cpp lines 2740 to 2819](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2740-L2819).
 
 ### Register addresses
 
@@ -145,8 +141,6 @@ A read always gives the counter. A write goes to the counter when CRB bit 7 is 0
 !!! info "Not in the Commodore documents"
     Register `$B` reads `$FF`. A write to it does nothing.
 
-    Source: [WinUAE, cia.cpp lines 1619 to 1636](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1619-L1636), [WinUAE, cia.cpp lines 1845 to 1855](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1845-L1855).
-
 ### C: SDR (serial data), read and write
 
 Eight bits, moved in or out highest bit first. See "Serial register".
@@ -197,8 +191,6 @@ Source: HRM appendix F, [Control Register A][f-cra], [bitmap][f-cra-map].
 !!! info "Not in the Commodore documents"
     The TRM lists CRA bit 7 as TODIN (1 = 50 Hz, 0 = 60 Hz on the TOD pin). That is the 6526. On the 8520, bit 7 of CRA is not stored and always reads 0.
 
-    Source: [WinUAE, cia.cpp lines 1714 to 1721](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1714-L1721).
-
 ### F: CRB (control register B), read and write
 
 | Bit | Name | Meaning |
@@ -233,8 +225,6 @@ On an underflow:
 !!! info "Not in the Commodore documents"
     The underflow happens when the counter reaches 0. Copying the latch back into the counter takes one chip clock, so a timer in continuous mode with latch value N underflows once every N + 1 chip clocks. The TA or TB bit shows in the ICR one chip clock after the counter reached 0. A load or start write takes effect a few chip clocks after the write, not at once.
 
-    Source: [WinUAE, cia.cpp lines 498 to 686](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L498-L686).
-
 Timer output on port B:
 
 - PBON = 1 puts the timer output on PB6 (timer A) or PB7 (timer B). This wins over the DDRB bit: the pin becomes an output.
@@ -252,11 +242,10 @@ The timer period, checked four ways:
 | Where | Time between underflows for latch value N |
 |---|---|
 | HRM appendix F and Commodore's 1988 developer conference note on 8520 timing ([copy][devcon-8520]) | Both only say "divide the wanted time by the tick length", which treats it as N chip clocks. Neither speaks of an extra clock |
-| [WinUAE, cia.cpp lines 498 to 686](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L498-L686) | N + 1 chip clocks in continuous mode: the reload takes one clock |
-| [FS-UAE, cia.cpp lines 506 to 679](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/cia.cpp#L506-L679) | The same: N + 1 |
+| In use here, not from a document | N + 1 chip clocks in continuous mode: the reload takes one clock |
 | A written model of the 6526, checked against test programs for that chip ([A Software Model of the CIA6526][model-6526]) | When the counter is loaded from the latch, by underflow or by force load, the next clock is dropped. That is the same extra clock |
 
-This page uses N + 1. The manuals give a rule of thumb for long waits, where one clock in some thousands does not matter; WinUAE, FS-UAE and the 6526 model describe the counter itself and agree with each other.
+This page uses N + 1. The manuals give a rule of thumb for long waits, where one clock in some thousands does not matter; the 6526 model describes the counter itself.
 
 Not known: what a read of the counter gives in the same chip clock as an underflow, and the exact number of chip clocks between each kind of load or start write and the first count. A test program that starts a timer with a known latch value and reads the counter back after a fixed number of E clocks would settle it.
 
@@ -287,12 +276,8 @@ Source: HRM appendix F, [Time of Day Clock][f-tod], [bit names][f-tod-bits].
     - The alarm is compared each time the counter steps, and at a write of `$8`.
     - The counter wraps from `$FFFFFF` to 0.
 
-    Source: [WinUAE, cia.cpp lines 1585 to 1618](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1585-L1618), [WinUAE, cia.cpp lines 1815 to 1844](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1815-L1844), [WinUAE, cia.cpp lines 1127 to 1146](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1127-L1146).
-
 !!! info "Not in the Commodore documents"
     Older 8520 parts have a fault in the counter. When the low 12 bits roll over from `$FFF` to `$000`, the upper 12 bits change a moment later. For that moment the counter holds the old upper 12 bits with the low 12 bits at 0, and the alarm is compared with that value too. Example: stepping from `$002FFF` to `$003000` also sets ALRM when the alarm is `$002000`. The fault is present in the A1000, A500, A500+, A600, A2000 and CDTV-CR. It is not present in the A1200, A3000 and A4000.
-
-    Source: [WinUAE, cia.cpp lines 832 to 849](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L832-L849), [WinUAE, cfgfile.cpp lines 9937 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9937-L10087).
 
 ### What clocks each event counter
 
@@ -315,8 +300,6 @@ Per model:
 
 !!! info "Not in the Commodore documents"
     The A1000, A3000 and A3000T count the 50 or 60 Hz mains tick on CIA-A. The A500+, A600, A1200, A4000 and A4000T count vertical sync, like the A500.
-
-    Source: [WinUAE, cia.cpp lines 933 to 953](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L933-L953), [WinUAE, cfgfile.cpp lines 9937 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9937-L10087).
 
 ## Serial register
 
@@ -347,8 +330,6 @@ Source: HRM appendix F, [Serial Shift Register][f-sdr], [input mode][f-sdr-in], 
 !!! info "Not in the Commodore documents"
     A change of CRA bit 6 clears the count of bits shifted so far. In output mode a write to register C starts sending only when timer A is started and CRA bit 6 is 1; one byte takes 16 timer A underflows.
 
-    Source: [WinUAE, cia.cpp lines 1777 to 1782](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1777-L1782), [WinUAE, cia.cpp lines 1856 to 1866](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1856-L1866), [WinUAE, cia.cpp lines 573 to 589](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L573-L589).
-
 ## Handshake pins
 
 - PC goes low on the third chip clock after any access (read or write) to port B (register 1), for one chip clock. It can mean "data ready" after a write or "data taken" after a read. For 16-bit transfers over both ports, port A is accessed first, then port B.
@@ -369,8 +350,6 @@ Source: HRM appendix F, [RES][f-res].
 
 !!! info "Not in the Commodore documents"
     The timer counters are also `$FFFF` after reset. The interrupt mask and the interrupt data register are 0. The 68000 RESET instruction resets both CIAs the same way as the reset line. The serial data register keeps its value over a reset that is not a power-on.
-
-    Source: [WinUAE, cia.cpp lines 2372 to 2434](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2372-L2434).
 
 ## The two chips in the Amiga
 
@@ -440,8 +419,6 @@ Source: HRM appendix F, [first page][f-top] and [Port Signal Assignments][f-port
     On the A600 and A1200 the overlay does not follow PA0 of CIA-A. There the ROM stays at address 0 after reset until the first write to any CIA-A register.
 
     On all other models the overlay follows the PA0 pin. After reset the pin is an input and reads high, so the overlay is on.
-
-    Source: [WinUAE, cia.cpp lines 2127 to 2130](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2127-L2130), [WinUAE, cia.cpp lines 1469 to 1480](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1469-L1480), [WinUAE, cfgfile.cpp lines 9937 to 10087](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9937-L10087).
 
 ## Machines
 

@@ -54,8 +54,6 @@ Does not work (Denise side):
     - The same holds for BPLCON0 bit 6 (SHRES): the ECS Agnus sees it and fetches bitplanes for SuperHires, the OCS Denise does not see it and shows the data at the rate its own bits say.
     - A read of `$DFF07C` gives no identity. See [Identifying the chip set](identifying.md).
 
-    Source: [WinUAE, custom.cpp lines 1166 to 1184](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1166-L1184), [WinUAE, custom.cpp lines 3674 to 3682](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3674-L3682), [WinUAE, drawing.cpp lines 3503 to 3510](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3503-L3510), [WinUAE, custom.cpp lines 2286 to 2296](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2286-L2296), [WinUAE, drawing.cpp lines 2725 to 2731](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L2725-L2731), [WinUAE, custom.cpp lines 2339 to 2359](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2339-L2359).
-
 The graphics library treats the two chips apart in the same way: it keeps one flag for the ECS Agnus and one for the ECS Denise (Hardware Reference Manual, appendix C, "Determining Chip Revisions").
 
 ## OCS Agnus with ECS Denise
@@ -63,17 +61,15 @@ The graphics library treats the two chips apart in the same way: it keeps one fl
 Not sold. Whether it works, source by source:
 
 - **The manual.** The Hardware Reference Manual does not rule it out. Appendix C describes each ECS chip as a plug-in replacement for its own older chip in the Amiga 500 and 2000, and the graphics library has one flag for an ECS Agnus and a separate one for an ECS Denise ([appendix C](https://amigadev.grimore.org/Hardware_Manual_guide/node0099.html), ["Determining Chip Revisions"](https://amigadev.grimore.org/Hardware_Manual_guide/node00a2.html)). It never says that one chip needs the other.
-- **WinUAE.** It has this mix as one of its chip set choices, next to "ECS Agnus only" and "both": the Denise side is switched to ECS and the Agnus side stays OCS, each from its own setting ([cfgfile.cpp, lines 3548-3557](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L3548-L3557); [custom.cpp, lines 1235-1237](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1235-L1237)).
-- **FS-UAE.** The same ([cfgfile.cpp, lines 3589-3598](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/cfgfile.cpp#L3589-L3598); [custom.cpp, lines 1240-1242](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/custom.cpp#L1240-L1242)).
 - **What the search found.** The sources disagree and none shows a test.
     - The Big Book of Amiga Hardware, "Denise", says the Super Denise "may only be paired with the 8372/8375-series" Agnus and "will not work" with the 8370, 8371 or the DIP Agnus ([page](https://bigbookofamigahardware.com/bboah/product.aspx?id=1487)). It gives no reason and no test.
     - Wikipedia says of the Amiga 500 and 2000 that "it is possible to upgrade one or both of them to obtain partial or full ECS functionality" ([Amiga Enhanced Chip Set](https://en.wikipedia.org/wiki/Amiga_Enhanced_Chip_Set)). "One" covers a new Denise beside the old Agnus, but the page does not name that case.
     - A write-up of a Super Denise put into an Amiga 2000 of board revision 4.5 was found, but it does not say which Agnus was in the machine nor show the result ([page](https://www.nightfallcrew.com/27/01/2011/amiga-2000-rev4-5-super-denise-8373r4-upgrade/)).
     - On the wiring side the manual's own pin list shows one difference between the two Denise chips: pin 34 is not connected on the old Denise and is the CDAC clock input on the ECS Denise. Every other pin is the same: data bus, register address bus, the 7 MHz clock, the colour clock, sync, the mouse inputs and the video outputs (Hardware Reference Manual, appendix J, "Denise Pin Assignment", [page](https://amigadev.grimore.org/Hardware_Manual_guide/node023c.html)). None of these pins is something only an ECS Agnus drives. Whether the socket of a given older board has the CDAC clock on pin 34 was not checked.
-- **Value used here.** The mix works, as in the two programs. The one source that says it does not work gives no test, and no Commodore document says that the 8373 needs an ECS Agnus. This is not settled by a report from a real machine; the test is at the end of the box below.
+- **Value used here.** The mix works. The one source that says it does not work gives no test, and no Commodore document says that the 8373 needs an ECS Agnus. This is not settled by a report from a real machine; the test is at the end of the box below.
 
 !!! info "Not in the Commodore documents"
-    In this mix (sources: the WinUAE and FS-UAE links above):
+    In this mix:
 
     - Denise is fully ECS: DENISEID reads `$FFFC`, BPLCON3 and the new BPLCON2 bits work, half-bright can be switched off, the horizontal half of DIWHIGH works, colour register bit 15 is kept.
     - Agnus is fully OCS: 512 KB of chip memory, identity `$00` or `$10`, no BEAMCON0, no big blits, a 9-bit line counter, the OCS rule for the window's start and stop lines, the OCS copper range.
@@ -87,7 +83,6 @@ Not known to have been built. The AA specification, section 1, says Alice's cloc
 
 !!! info "Not in the Commodore documents"
     Software can still make an AGA machine behave like an older set, without changing chips. After reset every AGA-only bit is 0 (BPLCON4 is `$0011`, BPLCON3 is `$0C00`, FMODE is 0), and in that state Alice and Lisa show an OCS or ECS picture as the old chips do. That is why old programs run. The identity registers still read the AGA values.
-    Source: [WinUAE, custom.cpp lines 7028 to 7041](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7028-L7041), [WinUAE, custom.cpp lines 2339 to 2359](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2339-L2359), [WinUAE, custom.cpp lines 2530 to 2566](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2530-L2566).
 
 ## What the system software does with a mix
 

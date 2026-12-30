@@ -110,8 +110,6 @@ Source: HRM chapter 8, [Reading Mouse/Trackball Controllers][c8-mouse] (figure 8
 !!! info "Not in the Commodore documents"
     The upper six bits follow the lowest two like a normal binary counter: when the two-bit value steps from 3 to 0 the upper six bits go up by one, when it steps from 0 to 3 they go down by one. A jump of two steps at once (for example 0 to 2) does not change the upper bits.
 
-    Source: [WinUAE, inputdevice.cpp lines 3636 to 3661](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L3636-L3661).
-
 ### Mouse
 
 A mouse gives two pulse trains per direction, a quarter of a period apart. Which one leads tells the direction.
@@ -197,8 +195,6 @@ HRM appendix E, [Fire Buttons][e-fire], prints it the other way round (bit 7 = l
 !!! info "Not in the Commodore documents"
     When a fire pin is set as an output and its PRA bit is 0, the bit reads 0 whatever the button does.
 
-    Source: [WinUAE, inputdevice.cpp lines 3980 to 4014](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L3980-L4014).
-
 ## Second and third button: POTGO and POTGOR
 
 Pins 5 and 9 of each port go to four Paula pins. POTGO (write) and POTGOR (read) have the same layout:
@@ -227,8 +223,6 @@ Source: HRM chapter 8, [Digital I/O on the Controller Port][c8-dio] (table 8-4);
 
 !!! info "Not in the Commodore documents"
     A write to POTGO takes a DAT bit only when the OUT bit beside it is 1 in the same write. With OUT written as 0, the DAT bit keeps the last level, and POTGOR then shows what the pin really carries: 1 once the capacitor has charged, 0 while a button holds the pin at ground.
-
-    Source: [WinUAE, inputdevice.cpp lines 4496 to 4524](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L4496-L4524), [WinUAE, inputdevice.cpp lines 4052 to 4115](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L4052-L4115).
 
 ## Analogue inputs: POT0DAT and POT1DAT
 
@@ -259,11 +253,9 @@ Source: HRM chapter 8, [Interpreting Proportional Controller Position][c8-pot], 
 !!! info "Not in the Commodore documents"
     A counter counts only while its pin is an input (OUT bit 0). The hold-empty time is counted from the write to POTGO, not from the top of the picture. With a mouse or digital joystick plugged in, the pin is charged through a pull-up and the counter stops after a few lines unless a button holds the pin low.
 
-    Source: [WinUAE, inputdevice.cpp lines 3862 to 3977](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L3862-L3977).
+The hold-empty time, checked: the manual says 7 screen lines on NTSC and 8 on PAL. A web search found no test on a real machine, only copies of the manual's text. This page uses the manual's 7 and 8.
 
-The hold-empty time, checked: the manual says 7 screen lines on NTSC and 8 on PAL. WinUAE holds for 8 lines on both ([WinUAE, inputdevice.cpp line 487](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L487), [WinUAE, inputdevice.cpp lines 3862 to 3977](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L3862-L3977)); FS-UAE does the same ([FS-UAE, inputdevice.cpp line 491](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/inputdevice.cpp#L491), [FS-UAE, inputdevice.cpp line 3933](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/inputdevice.cpp#L3933)). A web search found no test on a real machine, only copies of the manual's text. This page uses the manual's 7 and 8.
-
-The fire button bits, checked: WinUAE ([WinUAE, inputdevice.cpp lines 3980 to 4014](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/inputdevice.cpp#L3980-L4014)) and FS-UAE ([FS-UAE, inputdevice.cpp line 4015](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/inputdevice.cpp#L4015)) read the left port's button on bit 6 and the right port's on bit 7, as chapter 8 and appendix F say.
+The left port's button is on bit 6 and the right port's on bit 7, as chapter 8 and appendix F say.
 
 Not known: the threshold voltage and the exact charge curve, so the count for a given resistance cannot be worked out from the manual. The Paula data sheet or a measurement would settle it.
 

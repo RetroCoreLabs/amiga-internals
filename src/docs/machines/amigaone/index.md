@@ -69,13 +69,11 @@ The network chip's PCI number is from the first firmware: [U-Boot 2010.06, enet.
 
     Source: [Linux, amigaone.dts lines 40 to 51](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/boot/dts/amigaone.dts#L40-L51); [U-Boot 2010.06, AmigaOneG3SE.h lines 126 to 138](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/include/configs/AmigaOneG3SE.h#L126-L138), [U-Boot 2010.06, AmigaOneG3SE.h lines 243 to 248](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/include/configs/AmigaOneG3SE.h#L243-L248).
 
-QEMU gives the settings memory 4 KB, enough for the firmware it runs: [QEMU, amigaone.c lines 64 to 65](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/amigaone.c#L64-L65).
-
 ## Clocks
 
 The board makes all clocks from 14.318 MHz. Jumpers JP11 to JP13 choose a processor bus of 100 or 133 MHz. AGP runs at 66.67 MHz, PCI at 33.33 MHz, USB at 48 MHz. Source: XE manual, section 4.3.1.
 
-The processor's time base and decrementer count at a quarter of the bus clock, as on all processors of this kind: 25 or 33.3 MHz. [Linux, amigaone.dts lines 22 to 32](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/boot/dts/amigaone.dts#L22-L32); [QEMU, amigaone.c line 289](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/amigaone.c#L289).
+The processor's time base and decrementer count at a quarter of the bus clock, as on all processors of this kind: 25 or 33.3 MHz. Source: [Linux, amigaone.dts lines 22 to 32](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/boot/dts/amigaone.dts#L22-L32).
 
 !!! info "Not in the Commodore documents"
     The firmware finds out the bus clock by itself. It lets timer 2 of the south bridge run down from 28,636 (24 ms at 1.193 MHz, worked out) and looks how far the time base got. 700,000 counts or more mean 133 MHz, fewer mean 100 MHz.
@@ -96,7 +94,7 @@ The processor's time base and decrementer count at a quarter of the bus clock, a
 
     Source: [U-Boot 2010.06, articiaS_pci.c lines 146 to 171](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS_pci.c#L146-L171).
 
-The four lines go to the south bridge, which turns each into one of 16 PC interrupts. The firmware reads the numbers from its settings `pci_irqa` to `pci_irqd`. QEMU's settings use 9, 10, 11 and 7, all by level: [QEMU, amigaone.c lines 67 to 87](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/amigaone.c#L67-L87).
+The four lines go to the south bridge, which turns each into one of 16 PC interrupts. The firmware reads the numbers from its settings `pci_irqa` to `pci_irqd`. Settings of 9, 10, 11 and 7, all by level, work.
 
 | Number | Used by |
 |---|---|
@@ -123,7 +121,7 @@ The processor has one interrupt input. When it is taken, a read of $FEF00000 giv
 5. It copies itself to memory, gives each PCI card its addresses and interrupt number, and runs the graphics card's own ROM. For that it has a small PC processor emulator.
 6. It starts the operating system.
 
-Source: [U-Boot 2010.06, AmigaOneG3SE.h lines 150 to 163](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/include/configs/AmigaOneG3SE.h#L150-L163), [U-Boot 2010.06, board_asm_init.S lines 40 to 145](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/board_asm_init.S#L40-L145), [U-Boot 2010.06, articiaS.c lines 396 to 645](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.c#L396-L645). The PC emulator: [QEMU documentation](https://www.qemu.org/docs/master/system/ppc/amigang.html).
+Source: [U-Boot 2010.06, AmigaOneG3SE.h lines 150 to 163](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/include/configs/AmigaOneG3SE.h#L150-L163), [U-Boot 2010.06, board_asm_init.S lines 40 to 145](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/board_asm_init.S#L40-L145), [U-Boot 2010.06, articiaS.c lines 396 to 645](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.c#L396-L645).
 
 A restart works by jumping back to $FFF00100 with the exception vectors set to the top of memory (MSR[IP] = 1): [Linux, setup.c lines 126 to 142](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/arch/powerpc/platforms/amigaone/setup.c#L126-L142).
 
@@ -132,11 +130,10 @@ A restart works by jumping back to $FFF00100 with the exception vectors set to t
 U-Boot, called PPCBoot on the first boards. Eyetech's version can start AmigaOS from its settings menu.
 
 - The source of an early version is in the U-Boot project up to 2010: [U-Boot 2010.06, AmigaOneG3SE.c](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/AmigaOneG3SE.c).
-- The source of the version sold later is lost, says the [QEMU documentation](https://www.qemu.org/docs/master/system/ppc/amigang.html). The program itself is a free download from [Hyperion](https://www.hyperion-entertainment.com/index.php/downloads?view=files&parent=28), dated 5 March 2005. The ROM contents are the last 512 KB of the file `updater.image` in it.
+- The source of the version sold later is said to be lost. The program itself is a free download from [Hyperion](https://www.hyperion-entertainment.com/index.php/downloads?view=files&parent=28), dated 5 March 2005. The ROM contents are the last 512 KB of the file `updater.image` in it.
 
 !!! info "Not in the Commodore documents"
     AmigaOS 4 calls one routine inside the boot ROM, at $FFF7FF80. It gets a number in r3, shifts it right by 8 bits, inverts all bits and gives it back in r3. A machine that starts AmigaOS without the firmware must supply it.
-    Source: [QEMU, amigaone.c lines 57 to 62](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/amigaone.c#L57-L62), [QEMU, amigaone.c lines 319 to 321](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/hw/ppc/amigaone.c#L319-L321).
 
 How AmigaOS 4 is loaded and what it expects to find is on the page [Software for PowerPC Amigas](../powerpc/software.md#starting-amigaos-4).
 
@@ -160,10 +157,6 @@ The Micro-A1 does not start without its battery (handbook).
 | Linux | Sold with the first boards. Support is still in the Linux kernel |
 | MorphOS | Not for this machine: it is not in the [list of the makers](https://morphos-team.net/hardware) |
 
-## In emulators
-
-QEMU has a machine `amigaone`, an AmigaOne XE. Its manual names the parts it has: a 7457 processor (others can be chosen), Articia S, VT82C686B, settings memory and a PCI graphics card. It has no 3Com network chip and no AGP bus of its own. Linux and AmigaOS 4 start on it. Source: [QEMU, amigang.rst lines 9 to 65](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/docs/system/ppc/amigang.rst#L9-L65).
-
 ## Not known
 
 | What | What would settle it |
@@ -179,5 +172,5 @@ QEMU has a machine `amigaone`, an AmigaOne XE. Its manual names the parts it has
 - Mai Logic and Eyetech, *AmigaOne-XE Motherboard User Manual*, revision 1.1, April 2003: <https://intuitionbase.com/sites/default/files/2024-08/AmigaOne-XE_Motherboard_UserManual.pdf>. Read.
 - Jonathan Haddock, *The Unofficial uA1-C Handbook*, version 1.13: <https://intuitionbase.com/sites/default/files/2024-08/en_uA1-C_Handbook.pdf>. Read.
 - Eyetech, papers on the UDMA and USB faults, 1 February 2005. Read.
-- U-Boot, Linux, QEMU and BBoot source at the lines linked above. Read.
+- U-Boot, Linux and BBoot source at the lines linked above. Read.
 - Wikipedia, *AmigaOne*: used where nothing better was found.

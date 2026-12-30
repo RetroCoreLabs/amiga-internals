@@ -93,8 +93,6 @@ Source: HRM chapter 8, [Contents of the Receive Data Register][c8-recv] (table 8
     - Reading SERDATR does not clear RBF or OVRUN. Both go to 0 only when interrupt request bit 11 is cleared through INTREQ.
     - TSRE reads 1 only when TBE is also 1: nothing in the buffer and nothing in the shift register.
 
-    Source: [WinUAE, serial.cpp lines 873 to 887](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/serial.cpp#L873-L887), [WinUAE, serial.cpp lines 930 to 937](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/serial.cpp#L930-L937).
-
 Not known: at which point inside a bit the receiver samples the pin, and how it lines up on the start bit. The manual says only "N + 1 colour clocks between samples". A test that feeds bits with a known shift and looks for the first wrong byte would settle it.
 
 ## Interrupts

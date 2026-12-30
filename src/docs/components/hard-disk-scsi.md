@@ -46,8 +46,6 @@ Two versions of the DMA chip exist; they must match the version of RAMSEY. See t
     - The interrupt is level 2, the PORTS interrupt (INTREQ bit 3), shared with CIA-A and the Zorro cards. It is up while the INTEN bit of CNTR is set and the WD33C93 holds its interrupt line.
     - A board whose RAMSEY version register reads less than $0F is treated as having the older DMA chip.
 
-    Source: [WinUAE, a2091.cpp lines 3608 to 3616](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L3608-L3616) (the repeat); [WinUAE, a2091.cpp lines 382 to 425](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L382-L425) (the interrupt); [WinUAE, a2091.cpp line 4054](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L4054) (old or new chip).
-
 ### Connectors
 
 External: 25-pin D socket. Source: Amiga Hardware Reference Manual, appendix E, "External SCSI Disk". A star means true when low, as that page prints it.
@@ -104,8 +102,6 @@ Sources: Linux a4000t.c; NetBSD afsc.c; Amiga Hardware Database, A4000T. No Comm
 !!! info "Not in the Commodore documents"
     In the part of the block below the IDE port, offsets $40 to $FF of every $100 bytes reach the chip, with the low six address bits as the register number. The IDE port of the same board starts at $DD2020.
 
-    Source: [WinUAE, gayle.cpp lines 647 to 661](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L647-L661); [WinUAE, gayle.cpp lines 699 to 716](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L699-L716); [WinUAE, ncr_scsi.cpp lines 432 to 436](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ncr_scsi.cpp#L432-L436).
-
 ## A590 and A2091
 
 Both are Autoconfig devices with manufacturer number 514. The Amiga Hardware Database gives the product numbers 2, 3 and 10 for both. They ask for a 64 KB block in the Zorro II I/O space ($E90000-$EFFFFF); the registers below are offsets from the start of that block.
@@ -142,7 +138,7 @@ What the boot ROM does at start-up, step by step, and how ROM 6.0 differs from 6
     - Offsets $A1, $A3, $A5 and $A7 are the registers of the XT disk port.
     - Linux limits DMA on these cards to addresses with the top eight bits clear and bit 0 clear (mask $FF000001).
 
-    Source: [WinUAE, a2091.cpp lines 4183 to 4191](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L4183-L4191) (Autoconfig bytes: 64 KB, product 2 for the older DMAC and 3 for the newer, boot ROM vector $2000); [WinUAE, a2091.cpp lines 2277 to 2279](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L2277-L2279) (offset $C0); [WinUAE, a2091.cpp lines 2379 to 2383](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L2379-L2383) and [WinUAE, a2091.cpp lines 2581 to 2585](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L2581-L2585) (the XT port); Linux a2091.c (the DMA mask).
+    Source: Linux a2091.c (the DMA mask).
 
 ## Sources
 

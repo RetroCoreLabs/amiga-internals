@@ -59,24 +59,24 @@ The processors are not the same. The differences matter most for the kernel of a
 | e5500 | X5000, Mirari | Book E type, 64-bit | Normal | No |
 | e500v2 | A1222 | Book E type | **None.** SPE instructions in its place | No |
 
-Source for the memory unit: [QEMU, cpu_init.c lines 3320 to 3352](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/target/ppc/cpu_init.c#L3320-L3352) (603e), [QEMU, cpu_init.c lines 3366 to 3399](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/target/ppc/cpu_init.c#L3366-L3399) (e300), [QEMU, cpu_init.c lines 3468 to 3500](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/target/ppc/cpu_init.c#L3468-L3500) (604e), [QEMU, cpu_init.c lines 3846 to 3878](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/target/ppc/cpu_init.c#L3846-L3878) (750CX), [QEMU, cpu_init.c lines 4469 to 4506](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/target/ppc/cpu_init.c#L4469-L4506) (7450, the family of the 7447 and 7457), [QEMU, cpu_init.c lines 2366 to 2437](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/target/ppc/cpu_init.c#L2366-L2437) (440EP, 460EX), [QEMU, cpu_init.c lines 3077 to 3107](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/target/ppc/cpu_init.c#L3077-L3107) (e500v2), [QEMU, cpu_init.c lines 3168 to 3203](https://github.com/qemu/qemu/blob/a8576ec53c3204c6335270e7b71270da272bf56a/target/ppc/cpu_init.c#L3168-L3203) (e5500). For floating point and AltiVec also Wikipedia: [e500](https://en.wikipedia.org/wiki/PowerPC_e500), [e5500](https://en.wikipedia.org/wiki/PowerPC_e5500), [PWRficient](https://en.wikipedia.org/wiki/PWRficient).
+For floating point and AltiVec see also Wikipedia: [e500](https://en.wikipedia.org/wiki/PowerPC_e500), [e5500](https://en.wikipedia.org/wiki/PowerPC_e5500), [PWRficient](https://en.wikipedia.org/wiki/PWRficient).
 
 ## How well each is documented
 
 | Machine | Good sources | What is missing |
 |---|---|---|
-| Classic cards | Three independent programs that use the hardware: WinUAE, NetBSD and Linux | Any document by phase5 on its logic |
-| AmigaOne SE, XE, Micro | User manuals, source of an early firmware, Linux and QEMU, data sheet of the south bridge | The Articia S data book |
-| Pegasos II | Full schematics, manual, data sheet of the VT8231, Linux and QEMU | A public copy of the full MV64361 manual, source of the firmware |
+| Classic cards | Two independent programs that use the hardware: NetBSD and Linux | Any document by phase5 on its logic |
+| AmigaOne SE, XE, Micro | User manuals, source of an early firmware, Linux, data sheet of the south bridge | The Articia S data book |
+| Pegasos II | Full schematics, manual, data sheet of the VT8231, Linux | A public copy of the full MV64361 manual, source of the firmware |
 | Sam440ep | Full schematics, data sheet of the 440EP | The programmable chip |
-| Sam460ex | Source of the firmware, QEMU | Schematics, the programmable chip |
+| Sam460ex | Source of the firmware | Schematics, the programmable chip |
 | X1000 | Linux | Manual of the PA6T, the board's own manual |
 | X5000 | U-Boot, manuals by NXP | The board's own manual (needs an account) |
 | A1222 | The board's own manual is public; notes on the firmware | Real clock settings |
 
 ## For somebody who wants to build an emulator
 
-- **Fewest unusual chips:** the AmigaOne. Its parts are a PC south bridge and one odd north bridge of which few registers are needed. QEMU runs AmigaOS 4 and Linux on it.
+- **Fewest unusual chips:** the AmigaOne. Its parts are a PC south bridge and one odd north bridge of which few registers are needed.
 - **Best paper:** the Pegasos II. It also runs both AmigaOS 4 and MorphOS.
 - **Free firmware:** the Sam460ex, with the price of a processor of another family and many parts inside its chip.
 - **Free software:** the classic cards. PowerUP and WarpOS cost nothing. But a complete Amiga 1200 or 4000 must work first, and two processors must share it.

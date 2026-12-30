@@ -120,17 +120,17 @@ What AmigaOS takes over from the firmware and does not set up itself:
 - On the Pegasos II, the calls of the Open Firmware, see [Pegasos](../pegasos/index.md#firmware).
 - On the Sam460ex, the timer tick, the interrupt polarity and the table of address translations, see [Sam460ex](../sam460ex/index.md#start-up).
 
-The start program [BBoot](https://zero.eik.bme.hu/~balaton/qemu/amiga/aos_bboot.html) does all this without any firmware, for emulated AmigaOne and Pegasos II machines. Its source is a good list of what the kernel wants.
+The start program [BBoot](https://github.com/derfsss/bboot) does all this without any firmware, for emulated AmigaOne and Pegasos II machines. Its source is a good list of what the kernel wants.
 
 ### On a classic Amiga
 
 1. The machine starts from its normal Kickstart, version 3.0 or later, on the 68k.
-2. AmigaOS 4 starts from disk on the 68k, resets the machine and changes to the PowerPC: [WinUAE, winuaechangelog.txt line 1263](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L1263).
+2. AmigaOS 4 starts from disk on the 68k, resets the machine and changes to the PowerPC.
 3. The 68k is turned off early in the start. From then on all runs on the PowerPC, with the custom chips. Zorro and other old cards can still use their 68k drivers.
 
 Source for steps 1 and 3: [*AmigaOS 4 on classic hardware*, IntuitionBase, October 2004](https://intuitionbase.com/articles/amigaos4-classic-hardware), written about a test version. The register writes that do step 3 are on [PowerUP card logic](../../expansion/cards/powerup-logic.md#reset-and-start-up-order), as seen in NetBSD and Linux.
 
-It needs an Amiga 1200, 3000 or 4000 with a CyberStorm PPC or BlizzardPPC and about 700 MB of disk. A graphics card is advised, but AGA works. It needs 128 MB of memory. It can be bought as a download. The maker says that WinUAE and FS-UAE are not supported: [Hyperion](https://www.hyperion-entertainment.com/).
+It needs an Amiga 1200, 3000 or 4000 with a CyberStorm PPC or BlizzardPPC and about 700 MB of disk. A graphics card is advised, but AGA works. It needs 128 MB of memory. It can be bought as a download. Source: [Hyperion](https://www.hyperion-entertainment.com/).
 
 ## MorphOS
 
@@ -155,32 +155,16 @@ It scans and sets up the PCI cards itself, and so needs less from the firmware t
 
 Linux is the best first system for testing a new machine: it is free, its source is open, and it prints what it finds on the serial port.
 
-## State of the emulators
-
-| Emulator | Machine | What runs |
-|---|---|---|
-| WinUAE, FS-UAE | Classic Amiga with CyberStorm PPC or BlizzardPPC | AmigaOS 4.1: [WinUAE, winuaechangelog.txt line 341](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L341). WarpOS seemed to work from the first version on: [WinUAE, winuaechangelog.txt line 7949](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7949). A later version made PowerUP work as well: [WinUAE, winuaechangelog.txt line 7900](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7900). MorphOS was not checked |
-| QEMU `amigaone`, from version 8.2 | AmigaOne XE | AmigaOS 4, Linux |
-| QEMU `pegasos2`, from version 6.1 for MorphOS, 8.0 for AmigaOS | Pegasos II | AmigaOS 4, MorphOS, Linux |
-| QEMU `pegasos1`, from version 10.2 | Pegasos I | MorphOS, Linux |
-| QEMU `sam460ex`, from version 3.0 for AmigaOS | Sam460ex | AmigaOS 4. MorphOS starts only with older versions: the page used here recommends one before 8.1, because the fault is also in late versions of 8.1 |
-| QEMU `mac99` | Apple PowerMac G4 | MorphOS, with faults in USB and network |
-| Emu68, for the PiStorm card | Classic Amiga | PowerPC work started in February 2026, not usable yet ([Generation Amiga](https://www.generationamiga.com/2026/02/11/emu68-alpha-update-marks-major-step-forward-in-emulator-performance/)) |
-
-Source: [QEMU for Amiga systems](https://qmiga.codeberg.page/); [MorphOS in QEMU](https://zero.eik.bme.hu/~balaton/qemu/amiga/); QEMU's own [documentation](https://www.qemu.org/docs/master/system/ppc/amigang.html). The WinUAE cards use the PowerPC part of QEMU for the processor: [WinUAE, ppc.cpp lines 507 to 526](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ppc/ppc.cpp#L507-L526).
-
-AmigaOS 4 for the AmigaOne and the Pegasos II has no driver on its CD for the graphics card that QEMU gives by default. A driver and a newer kernel have to be added: [BBoot page](https://zero.eik.bme.hu/~balaton/qemu/amiga/aos_bboot.html).
-
 ## Not known
 
 | What | What would settle it |
 |---|---|
 | The exact start of AmigaOS 4 on a classic card, file by file | Reading the start program on the CD |
 | Where the full WarpOS package can be had today | A search in old CD archives |
-| How WarpOS and PowerUP use each register | A trace of an emulated machine |
+| How WarpOS and PowerUP use each register | A trace of the register accesses |
 
 ## Sources
 
-- U-Boot for the X5000, QEMU and BBoot at the lines linked above. Read.
+- U-Boot for the X5000 and BBoot at the lines linked above. Read.
 - Wikipedia articles linked above. Used for dates and prices.
-- IntuitionBase, Hyperion, MorphOS and QEMU pages linked above. Read.
+- IntuitionBase, Hyperion and MorphOS pages linked above. Read.

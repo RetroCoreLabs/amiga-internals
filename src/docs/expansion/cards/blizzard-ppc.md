@@ -15,7 +15,7 @@ The control registers, interrupts, start-up order and PCI bridge are the same as
 | 68k | 68LC040 or 68040 at 25 MHz, or 68060 at 50 MHz | Database |
 | Memory | Two 72-pin SIMM sockets, 256 MB at most, 32 bits wide | Database |
 | SCSI (603e+ only) | Symbios 53C710, Fast SCSI-2, 10 MB/s, bus master | DCE manual |
-| Flash ROM | 512 KB | WinUAE, see [PowerUP card logic](powerup-logic.md) |
+| Flash ROM | 512 KB | See [PowerUP card logic](powerup-logic.md) |
 | Expansion | Slot for the [BlizzardVision PPC](cybervision-ppc.md) | Database |
 | Autoconfig | Maker 8512, product 110 | Database; NetBSD |
 
@@ -45,7 +45,7 @@ The two sources disagree about the fastest version (240 or 250 MHz) and about a 
     | $FFF00000-$FFF7FFFF | The top of card RAM once more, for the PowerPC's vectors |
     | $FFFA0000, $FFFC0000, $FFFE0000 | PCI I/O, PCI configuration, PCI bridge |
 
-    Source: [WinUAE, cpuboard.cpp lines 2167 to 2181](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L2167-L2181), [WinUAE, cpuboard.cpp lines 1443 to 1460](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L1443-L1460), [WinUAE, cpuboard.cpp lines 1116 to 1159](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cpuboard.cpp#L1116-L1159); [NetBSD, bppcsc.c lines 84 to 85](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/dev/bppcsc.c#L84-L85). The first and last addresses are worked out from the rule in the first line.
+    Source: [NetBSD, bppcsc.c lines 84 to 85](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amiga/dev/bppcsc.c#L84-L85). The first and last addresses are worked out from the rule in the first line.
 
 ## Memory modules
 
@@ -71,12 +71,9 @@ AmigaOS 4 had no driver for this SCSI port in 2015, so a SCSI disk works only un
 ## Processor details
 
 !!! info "Not in the Commodore documents"
-    - WinUAE runs the card as a "603ev" with $C0000000 in HID1, and its remark says that this means 4 times the bus clock. In the table of NetBSD the same value means 1.5 times, and $A0000000 means 4 times: [NetBSD, machdep.c lines 254 to 257](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amigappc/amigappc/machdep.c#L254-L257). The two disagree; the user manual of the 603e would settle it.
-      Source: [WinUAE, ppc.cpp lines 507 to 526](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ppc/ppc.cpp#L507-L526).
+    - The PowerPC is a "603ev" with $C0000000 in HID1. That is said to mean 4 times the bus clock. In the table of NetBSD the same value means 1.5 times, and $A0000000 means 4 times: [NetBSD, machdep.c lines 254 to 257](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amigappc/amigappc/machdep.c#L254-L257). The two disagree; the user manual of the 603e would settle it.
     - A RESET instruction on the 68k apparently also resets the processor itself from outside (the source is not sure).
-      Source: [WinUAE, winuaechangelog.txt line 2649](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L2649).
     - Zorro III cards cannot be used with this card on an Amiga 1200.
-      Source: [WinUAE, winuaechangelog.txt lines 7852 to 7853](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L7852-L7853).
 
 The processor's version register has 6 (603e) or 7 (603ev) in its upper half: [NetBSD, machdep.c lines 279 to 296](https://github.com/NetBSD/src/blob/75e7fd7ec56e8c81b41ef0b692a99817513b1c63/sys/arch/amigappc/amigappc/machdep.c#L279-L296).
 
@@ -98,5 +95,5 @@ In May 1997 phase5 announced the plain "Blizzard 603e" with a 175 MHz PowerPC, a
 
 - DCE computer service, *Blizzard 603e / 603e+ Power Board* user manual, German, June 2000: <https://amiga.resource.cx/manual/BlizzardPPC-de.pdf>. Read.
 - Amiga Hardware Database, *Blizzard PPC / 603e & 603e Plus*: <https://amiga.resource.cx/exp/blizzardppc>. Read.
-- NetBSD and WinUAE source at the lines linked above. Read.
+- NetBSD source at the lines linked above. Read.
 - Not found: a phase5 or DCE schematic or programmer's document.

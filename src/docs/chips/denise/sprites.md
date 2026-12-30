@@ -66,9 +66,8 @@ On the ECS Denise the 70 ns position bit is meant for SuperHires only; the manua
 !!! info "Not in the Commodore documents"
     - On the ECS Denise only sprites 0 to 3 have the 70 ns bit (bit 4). In sprites 4 to 7 the bit does nothing.
     - On the ECS Denise, with bit 4 set while the bitplanes are not SuperHires, the sprite starts at the same low resolution dot as without the bit, but its leftmost dot is not drawn and does not count for collisions.
-    - The line bits SV9 (bit 6) and EV9 (bit 5) are used by the ECS Agnus as well as by Alice. The AA specification lists them as new; the working reference code gives them to every Agnus from ECS on, and this page follows the code. The first Agnus has 9-bit line values.
+    - The line bits SV9 (bit 6) and EV9 (bit 5) are used by the ECS Agnus as well as by Alice. The AA specification lists them as new; this page gives them to every Agnus from ECS on. The first Agnus has 9-bit line values.
     - The horizontal comparison in Denise uses all 9 bits of HSTART on OCS and ECS. A write to SPRxPOS or SPRxCTL takes effect at once, also in the middle of a line.
-    Source: [WinUAE, drawing.cpp lines 2972 to 2997](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L2972-L2997), [WinUAE, drawing.cpp lines 5698 to 5722](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5698-L5722), [WinUAE, custom.cpp lines 4111 to 4129](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4111-L4129), [WinUAE, drawing.cpp lines 3558 to 3564](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3558-L3564).
 
 ## Position on the screen
 
@@ -89,22 +88,20 @@ The manual says that sprites and the display window count from the same corner, 
 | Source | What it says or shows |
 |--------|-----------------------|
 | HRM chapter 4, "Screen Position" | One counting for both, no difference named |
-| WinUAE | Every sprite start has a delay of one low resolution dot: [WinUAE, drawing.cpp lines 2848 to 2849](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L2848-L2849). The window opens at the dot of its own number: [WinUAE, drawing.cpp lines 5582 to 5584](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5582-L5584) |
-| FS-UAE | The same: [FS-UAE, drawing.cpp lines 2756 to 2757](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/drawing.cpp#L2756-L2757) |
-| Real machine | [vAmigaTS, Denise/Sprites/align/spralign](https://github.com/dirkwhoffmann/vAmigaTS/tree/119af0adc097a93ce5b6d3bfd30f72efd44f0fa8/Denise/Sprites/align/spralign): one bitplane and eight sprites draw the same stripes, with DDFSTRT `$38`. With the first sprite at HSTART `$80` the stripes lie exactly on each other in the photo of an A500 Plus (top block, low resolution). vAmigaTS is a set of test programs for the Amiga with photos of the screen of real machines beside them. |
+| Not from a document | Every sprite start has a delay of one low resolution dot. The window opens at the dot of its own number |
+| Real machine | Photo of a test program: one bitplane and eight sprites draw the same stripes, with DDFSTRT `$38`. With the first sprite at HSTART `$80` the stripes lie exactly on each other in the photo of an A500 Plus (top block, low resolution) |
 | Search | Nothing found that says otherwise |
 
 **Used here:** the first dot of a sprite with HSTART n is window dot n + 1. The standard fetch start `$38` puts the first bitplane dot at `$81` (HRM chapter 3), so a sprite at `$80` starts on that same dot.
 
 **The pointer of Workbench 1.3.** Tested with Kickstart 1.3 and Workbench 1.3 in an emulator that follows this rule. The pointer shape stored on the Workbench disk has two bytes after its 36 words, -2 and -1. Read as the offsets across and down, they are followed by the three pointer colours `$D22`, `$000`, `$ABC`. With the pointer in the top left corner, the first column and the first line of the shape are cut off, and all 51 coloured dots that are left agree with the shape on the disk.
 
-What this does not prove: the HSTART that Kickstart wrote was not read, and the picture was made with the rule itself. It shows only that the cut is one dot both ways, as one would expect from a rule that treats both directions alike. A photo of a real A500 with this pointer in the top left corner, together with the SPR0POS value read at that moment, would make it evidence. The real evidence is the vAmigaTS photo in the table.
+What this does not prove: the HSTART that Kickstart wrote was not read, and the picture was made with the rule itself. It shows only that the cut is one dot both ways, as one would expect from a rule that treats both directions alike. A photo of a real A500 with this pointer in the top left corner, together with the SPR0POS value read at that moment, would make it evidence. The real evidence is the photo in the table.
 
 !!! info "Not in the Commodore documents"
     Denise's dot counter is set to 2 by the line strobe, not to 0. A PAL line of 227 colour clocks counts 2 to 455, so a sprite with HSTART 0 or 1 is not met on an ordinary line, nor is one above 455. On the first Denise only STRHOR and STRVBL set the counter; on STREQU lines it runs on freely through all 9 bits.
-    Source: [WinUAE, drawing.cpp line 4172](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4172-L4172), [WinUAE, drawing.cpp lines 4200 to 4204](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4200-L4204), [FS-UAE, drawing.cpp lines 4110 to 4114](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/drawing.cpp#L4110-L4114).
 
-Not known: whether the first Denise (8362) has the same one dot. The code makes no difference between the versions, but the photo is of an A500 Plus, which has the ECS Denise. The same test program on an A500 with an 8362 would settle it.
+Not known: whether the first Denise (8362) has the same one dot. The photo is of an A500 Plus, which has the ECS Denise. The same test program on an A500 with an 8362 would settle it.
 
 ## The data in memory
 
@@ -183,8 +180,7 @@ The manual leaves out exactly when each step happens. The rule below fills that 
     - A fetch in a slot where bitplane fetching is running is dropped. The pointer then does not move, so the word is not skipped: it is fetched at the next chance. One exception: when the very last bitplane slot of the line is also a sprite slot, both are fetched in the same slot and spoil each other, see [Memory access slots](../../components/memory-access-slots.md#sprites-lost-to-the-bitplanes).
     - When a sprite loses its slots on the line VSTOP, its control words are not read there. The flag is off, so it fetches nothing more in this picture, and because SPRxCTL was not written it stays armed: its last line goes on down the screen.
     - When the processor or the copper writes SPRxPOS or SPRxCTL outside vertical blanking, the same two checks are made at once, before and after the new value is taken, for a fetched word as well as for a written one: the flag is set if the current line equals VSTART and cleared if it equals VSTOP.
-    - The two checks, and the look at DMACON, come two counts before the slot itself: at count `$17` + 4n for the first word of sprite n (as VHPOSR counts; worked out from the code, not measured). A value of SPRxPOS or SPRxCTL written later on the line still counts for this line only through the checks made at the write.
-    Source: [WinUAE, custom.cpp lines 9905 to 9985](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9905-L9985), [WinUAE, custom.cpp lines 4097 to 4109](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4097-L4109), [WinUAE, custom.cpp lines 4132 to 4150](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4132-L4150), [WinUAE, custom.cpp lines 10034 to 10056](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L10034-L10056).
+    - The two checks, and the look at DMACON, come two counts before the slot itself: at count `$17` + 4n for the first word of sprite n (as VHPOSR counts; not measured). A value of SPRxPOS or SPRxCTL written later on the line still counts for this line only through the checks made at the write.
 
 ## How Denise shows a sprite
 
@@ -210,7 +206,7 @@ Clearing SPREN in DMACON stops the fetching, not the showing. What a program see
 | SPREN set again between VSTART and VSTOP | Fetching goes on with the next line of data; the pointer did not move in the meantime. The rest of the sprite so comes lower on the screen than it was drawn, and what does not fit before VSTOP is lost: the words read at VSTOP as control words are then picture data. |
 | To end the bar | Write SPRxCTL. |
 
-Sources: HRM chapter 4, "Displaying a Sprite", for the repeated line. The rest follows from the checks above, where the DMACON bit is asked for only after the lines have been compared: [WinUAE, custom.cpp lines 9905 to 9976](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9905-L9976). Tested in an emulator only.
+Sources: HRM chapter 4, "Displaying a Sprite", for the repeated line. The rest follows from the checks above, where the DMACON bit is asked for only after the lines have been compared. Tested in an emulator only.
 
 ### Using a sprite by hand
 
@@ -227,7 +223,6 @@ A write to SPRxPOS moves the sprite sideways at any time, also while the fetch i
     - Every time the dot counter equals HSTART while the sprite is armed, the shift registers are loaded again from the data registers, also when they are still sending the dots of an earlier load. Moving HSTART to the right during a line with a write to SPRxPOS therefore shows the sprite a second time on that line.
     - If SPRxDATA or SPRxDATB is written at the very dot where an armed sprite's HSTART matches, the old value is the one loaded and shown.
     - On each line a sprite is shown only after the first write to BPL1DAT on that line, and only inside the horizontal display window. A line on which no bitplane word arrives shows no sprite. On AGA with BRDRSPRT set neither condition applies.
-    Source: [WinUAE, drawing.cpp lines 5698 to 5722](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5698-L5722), [WinUAE, drawing.cpp lines 2945 to 2954](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L2945-L2954), [WinUAE, drawing.cpp lines 3927 to 3936](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3927-L3936), [WinUAE, drawing.cpp lines 3278 to 3294](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3278-L3294).
 
 !!! info "Not in the Commodore documents"
     - A sprite is neither drawn nor tested for collisions where Denise blanks the picture, in the horizontal and in the vertical blank. A sprite armed by hand before the first visible line simply appears on that line.
@@ -239,7 +234,7 @@ A write to SPRxPOS moves the sprite sideways at any time, also while the fetch i
         | SPRxDATA, SPRxDATB, the 16 dots | A sprite that starts at dot 2H - 8 still shows the old word, from 2H - 7 on the new one. |
         | SPRxDATA, the arming | A sprite that was not armed can start from dot 2H - 6 on, but one with HSTART = 2H - 5 is missed on this line. |
 
-    Source: [WinUAE, drawing.cpp lines 7427 to 7446](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L7427-L7446), [WinUAE, drawing.cpp lines 5574 to 5578](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5574-L5578), [WinUAE, drawing.cpp lines 4047 to 4085](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4047-L4085), [WinUAE, drawing.cpp lines 4326 to 4340](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4326-L4340), [WinUAE, drawing.cpp lines 2923 to 2954](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L2923-L2954), [WinUAE, drawing.cpp lines 5479 to 5489](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L5479-L5489). The dot numbers were worked out from the order of the steps in that code; they are not measured.
+    The dot numbers are not measured.
 
 Not known: whether a real machine shows a sprite armed by hand inside the vertical blank. A test on a machine whose output is recorded from line 0 on would settle it.
 
@@ -286,7 +281,6 @@ On the older chips the manual says the ATT bit is valid only in odd sprites. On 
     - The bit is looked at when it is written, so a program can make or end an attached pair in the middle of the screen by writing the odd sprite's SPRxCTL. That write also disarms the odd sprite until its SPRxDATA is written again.
     - When a pair is not attached and both sprites have a dot at the same place, the even sprite's colour is shown. When the even sprite's dot is transparent, the odd sprite's colour is shown.
     - On AGA an unattached even sprite takes its upper colour bits from ESPRM and an unattached odd sprite from OSPRM; an attached pair uses OSPRM.
-    Source: [WinUAE, drawing.cpp lines 2995 to 2995](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L2995-L2995), [WinUAE, drawing.cpp lines 4729 to 4790](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L4729-L4790).
 
 ## Priority
 
@@ -343,7 +337,6 @@ Source: AA spec, FMODE entry.
     With 32-bit or 64-bit sprite fetches every fetch moves the pointer by 4 or 8 bytes, control words included. Of a control fetch only the first 16 bits (the word at the lowest address) are used: the first fetch gives SPRxPOS, the second SPRxCTL, and the rest of each fetch is thrown away. So in memory the list is: SPRxPOS at offset 0, SPRxCTL at offset 4 (32-bit) or 8 (64-bit), then for each line word A and word B, each 4 or 8 bytes long, highest byte first.
 
     With 16-bit fetches on AGA the 16 dots of a sprite line are shown as on the older chips.
-    Source: [WinUAE, custom.cpp lines 12245 to 12305](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L12245-L12305).
 
 ### Finer position and taller range
 
@@ -378,5 +371,4 @@ BRDRSPRT, bit 1 of BPLCON3, shows sprites outside the display window. It acts on
     - Appendix B, register summary in address order: <https://amigadev.grimore.org/Hardware_Manual_guide/node0060.html>
     - Appendix C, "SuperHires 70ns Sprite Positioning": <https://amigadev.grimore.org/Hardware_Manual_guide/node00a5.html>, and "SuperHires Mode and the Denise Color Registers" (node00a4).
 - **AA spec**: "Specification for the Advanced Amiga Chip Set (AA)", a Commodore document as retyped and passed around in 1993; it has typing errors and one missing page. <https://ftp.icm.edu.pl/packages/demos/resources/docs/industry_news/c18_aam.doc>
-- **vAmigaTS**: test programs for the Amiga with photos of real machines, by Dirk Hoffmann. Read at the commit of the links: [vAmigaTS, Denise/Sprites/align/spralign](https://github.com/dirkwhoffmann/vAmigaTS/tree/119af0adc097a93ce5b6d3bfd30f72efd44f0fa8/Denise/Sprites/align/spralign).
-- The boxes headed "Not in the Commodore documents" hold details taken from working technical reference code, as described on [How facts are sourced](../../about/sourcing.md).
+- The boxes headed "Not in the Commodore documents" hold details that no Commodore document gives, as described on [How facts are sourced](../../about/sourcing.md).

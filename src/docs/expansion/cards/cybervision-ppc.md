@@ -95,8 +95,6 @@ The chip answers PCI configuration with maker $104C (Texas Instruments) and devi
     - AmigaOS 4 does not look for other PCI cards in the slot meant for the graphics card.
     - Flash ROM versions before 44.71 know the graphics cards but not the G-REX.
 
-    Source: [WinUAE, winuaechangelog.txt line 1285](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L1285), [WinUAE, winuaechangelog.txt line 1320](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L1320), [WinUAE, winuaechangelog.txt lines 1373 to 1412](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/od-win32/winuaechangelog.txt#L1373-L1412).
-
 On the last point the [NetBSD wiki](https://wiki.netbsd.org/users/rkujawa/g-rex) says that version 44.69 also knows the G-REX.
 
 ## G-REX
@@ -112,8 +110,7 @@ All run PCI at 33 MHz and give the cards 1.76 GB of address space. All need new 
 The writer of the NetBSD driver passes on a rumour that most G-REX 4000T boards were called back because of a hardware fault. No proof was found. Source: [NetBSD wiki](https://wiki.netbsd.org/users/rkujawa/g-rex).
 
 !!! info "Not in the Commodore documents"
-    WinUAE maps the G-REX like this: PCI memory from $80000000, PCI I/O at $FFFA0000, configuration at $FFFC0000, bridge registers at $FFFE0000. The graphics card answers at the start of the configuration area, slot 1 at $1000, slot 2 at $2000, slot 3 at $4000, each next one at twice the offset.
-    Source: [WinUAE, pci.cpp lines 2144 to 2204](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/pci.cpp#L2144-L2204).
+    The map of the G-REX: PCI memory from $80000000, PCI I/O at $FFFA0000, configuration at $FFFC0000, bridge registers at $FFFE0000. The graphics card answers at the start of the configuration area, slot 1 at $1000, slot 2 at $2000, slot 3 at $4000, each next one at twice the offset.
 
 ## Not known
 
@@ -130,4 +127,4 @@ The writer of the NetBSD driver passes on a rumour that most G-REX 4000T boards 
 - Texas Instruments, *TVP4020 Programmer's Reference Manual*: <https://ftp.icm.edu.pl/packages/NetBSD/misc/cegger/hw_manuals/3dlabs/p2_prm.pdf>. Chapter 3 read, the rest not.
 - Radoslaw Kujawa, *Programming the G-REX PCI bridge*, version 0.4: <https://wiki.netbsd.org/users/rkujawa/g-rex>. Read.
 - Amiga Hardware Database pages linked above. Read.
-- WinUAE, NetBSD and Linux source at the lines linked above. Read.
+- NetBSD and Linux source at the lines linked above. Read.

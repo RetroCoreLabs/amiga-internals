@@ -96,7 +96,6 @@ The AA specification gives two identity pairs for the 8372: `$20` PAL and `$30` 
 
 !!! info "Not in the Commodore documents"
     Every ECS Agnus reads `$20` (PAL) or `$30` (NTSC). A "rev 5" that reads `$22` or `$31` is not known to exist. Bit 12 (the `$10`) tells whether the machine is NTSC as built or as set by the PAL/NTSC pin; it does not follow the PAL bit of BEAMCON0.
-    Source: [WinUAE, custom.cpp lines 2530 to 2566](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2530-L2566).
 
 ### BEAMCON0, `$DFF1DC`, write
 
@@ -123,7 +122,6 @@ Source: bit names from the Hardware Reference Manual, appendix C, "New BEAMCON0 
 
 !!! info "Not in the Commodore documents"
     After reset BEAMCON0 holds `$0020` (PAL bit set) on a PAL machine and `$0000` on an NTSC machine. An OCS Agnus has no such register and ignores the write.
-    Source: [WinUAE, custom.cpp line 7044](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7044), [WinUAE, custom.cpp lines 3555 to 3575](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3555-L3575).
 
 ### The programmable beam registers
 
@@ -175,8 +173,6 @@ Source: Hardware Reference Manual, appendix C, "SuperHires Mode" and "Genlock Ex
     - OCS Denise: ignores bits 7 to 4 and bit 0.
     - ECS Denise: keeps bit 6 and bit 0, ignores bits 7, 5 and 4.
 
-    Source: [WinUAE, custom.cpp lines 3674 to 3682](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3674-L3682), [WinUAE, drawing.cpp lines 3503 to 3510](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3503-L3510).
-
 ### BPLCON2, `$DFF104`, write
 
 Bits 6 to 0 are as in OCS. New, all in Denise:
@@ -192,7 +188,6 @@ Source: Hardware Reference Manual, appendix C, "Genlock Extensions"; the AA spec
 
 !!! info "Not in the Commodore documents"
     An OCS Denise keeps only bits 6 to 0 of BPLCON2. An ECS Denise keeps bit 15 of each colour register (the key bit for ZDCTEN); an OCS Denise keeps only bits 11 to 0.
-    Source: [WinUAE, custom.cpp lines 1166 to 1184](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1166-L1184), [WinUAE, custom.cpp lines 4262 to 4264](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4262-L4264).
 
 ### BPLCON3, `$DFF106`, write
 
@@ -206,7 +201,6 @@ Both act only while BPLCON0 bit 0 is 1. Source: Hardware Reference Manual, appen
 
 !!! info "Not in the Commodore documents"
     The ECS Denise also has bit 0 of BPLCON3 (EXTBLKEN in the AA specification): with it and BPLCON0 bit 0 both 1, Denise's blanking is the programmable one, not the one from its own fixed positions.
-    Source: [WinUAE, drawing.cpp lines 3270 to 3274](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L3270-L3274), [WinUAE, custom.cpp lines 1166 to 1184](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1166-L1184).
 
 ### DIWHIGH, `$DFF1E4`, write
 
@@ -227,7 +221,6 @@ Rule of use, from the same section and from the AA specification, section 2, "Co
 
 !!! info "Not in the Commodore documents"
     The ECS Agnus has one more line bit than the table shows: bits 3 and 11 of DIWHIGH are a fourth top bit (V11) of the start and stop line. Alice does not have them. Each chip takes its own half of DIWHIGH: the line bits need an ECS Agnus, the horizontal bits need an ECS Denise.
-    Source: [WinUAE, custom.cpp lines 2286 to 2296](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2286-L2296), [WinUAE, drawing.cpp lines 2725 to 2731](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L2725-L2731).
 
 ### SPRxCTL, `$DFF142` and every 8 up to `$DFF17A`, write
 
@@ -243,8 +236,6 @@ Source: Hardware Reference Manual, appendix C, "SuperHires 70ns Sprite Positioni
 !!! info "Not in the Commodore documents"
     - In the ECS Denise only sprites 0 to 3 have bit 4. Sprites 4 to 7 ignore it.
     - The ECS Agnus also has bits 6 and 5 of SPRxCTL: bit 6 is bit 9 of the sprite's start line, bit 5 is bit 9 of its stop line. The AA specification lists the two bits (SV9, EV9) for AGA; the Hardware Reference Manual does not list them for ECS.
-
-    Source: [WinUAE, drawing.cpp lines 2988 to 2993](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/drawing.cpp#L2988-L2993), [WinUAE, custom.cpp lines 4112 to 4122](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4112-L4122).
 
 ### Blitter: BLTCON1 bit 7, BLTCON0L, BLTSIZV, BLTSIZH
 
@@ -269,7 +260,6 @@ The low 8 bits read `$FC`. The high 8 bits are reserved. Source: Hardware Refere
 
 !!! info "Not in the Commodore documents"
     The whole word reads `$FFFC` on an ECS Denise.
-    Source: [WinUAE, custom.cpp lines 2339 to 2359](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2339-L2359).
 
 ### STRLONG, `$DFF03E`
 

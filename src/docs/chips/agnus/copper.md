@@ -49,7 +49,6 @@ About the moment of the restart in the vertical blank, the manual words it two w
 
 !!! info "Not in the Commodore documents"
     The restart happens when the line counter goes back to line 0, which is the start of the vertical blank. It works like a hit on COPJMP1 made by the chip itself. The exact slots are under [Timing](#timing).
-    Source: [WinUAE, custom.cpp line 11444](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L11444-L11444), [WinUAE, custom.cpp lines 3110 to 3126](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L3110-L3126).
 
 After power-on the location registers and the program counter hold no known value. A program must load COP1LC or COP2LC and hit its strobe before it sets COPEN (HRM appendix A, COPINS).
 
@@ -116,7 +115,6 @@ Sources and where they disagree:
 
 !!! info "Not in the Commodore documents"
     The table above is the rule that holds: the limit is $80 with CDANG clear; with CDANG set it is $40 on original chips and there is no limit on enhanced chips and Alice. A MOVE to a register that is not allowed is not carried out, and the copper then stops fetching. It stays stopped until the next jump strobe or the next vertical blank restart.
-    Source: [WinUAE, custom.cpp lines 2953 to 2965](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2953-L2965), [WinUAE, custom.cpp lines 9434 to 9451](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9434-L9451).
 
 ### WAIT
 
@@ -135,8 +133,6 @@ The compare, as the manual describes it ([HRM chapter 2, Copper Loops and Branch
 
     Only the low 8 bits of the line counter are used. Lines 256 and up look like lines 0 and up again.
 
-    Source: [WinUAE, custom.cpp lines 4435 to 4463](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L4435-L4463), [WinUAE, custom.cpp lines 9306 to 9310](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9306-L9310).
-
 Things that follow from this (HRM chapter 2, The WAIT Instruction and [Vertical Beam Position](https://amigadev.grimore.org/Hardware_Manual_guide/node004d.html)):
 
 - A WAIT for a position that has already passed ends at once.
@@ -154,8 +150,6 @@ Example from the manual: `$6401,$FF01` skips the next instruction if the line is
 !!! info "Not in the Commodore documents"
     - The compare for a SKIP is made at the moment the first word of the next instruction is fetched.
     - The skipped instruction is still fetched, both words, and takes its normal time. What is dropped is the register write of a MOVE. If the instruction after a SKIP is a WAIT or another SKIP, it is carried out as usual.
-
-    Source: [WinUAE, custom.cpp lines 9453 to 9463](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9453-L9463), [WinUAE, custom.cpp lines 9312 to 9316](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9312-L9316).
 
 SKIP and the two jump strobes together make loops: the copper writes COPJMP1 or COPJMP2 with a MOVE to jump back, and a SKIP in front of that MOVE ends the loop. The manual's example makes an interrupt every 16 lines this way and needs two loops, one for lines below 128 and one for lines from 128, because line bit 7 cannot be masked ([HRM chapter 2, A Copper Loop Example](https://amigadev.grimore.org/Hardware_Manual_guide/node005b.html)).
 
@@ -194,13 +188,12 @@ The manual says the copper asks for the bus "only during odd-numbered memory cyc
 
 ### How long WAIT and SKIP take
 
-The manual and the reference code differ.
+The manual's numbers are not the ones used here.
 
 - **The manual.** Chapter 2 says MOVE and SKIP need two memory cycles each, and because the copper asks only for every second cycle that is four cycle times; WAIT needs three memory cycles and six cycle times, one of them "to wake up" ([What is a Copper Instruction?](https://amigadev.grimore.org/Hardware_Manual_guide/node0049.html)). The note under figure 6-9 says the same for MOVE (4 slots) and WAIT (6 slots). So: MOVE 4, SKIP 4, WAIT 6 colour clocks.
-- **WinUAE.** MOVE: first word, second word, and the first word of the next instruction in the turn after, 4 colour clocks. WAIT and SKIP: first word, second word, one turn in which nothing is fetched, one turn in which the position is tested (WAIT) or the copper is simply started again (SKIP), and then the first word of the next instruction. That is 8 colour clocks from first word to first word for a SKIP and for a WAIT whose position has already passed. The SKIP makes its compare in that last turn, as the next first word is fetched ([custom.cpp, lines 9382-9475](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9382-L9475)).
-- **FS-UAE.** The same routine, the same timing ([custom.cpp, lines 9516-9609](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/custom.cpp#L9516-L9609)).
-- **What the search found.** The copper of the Minimig, a rebuild of the chips in programmable logic whose author timed it against a real Amiga, has the same four steps: fetch 1, fetch 2, then two more copper turns for WAIT and for SKIP, the first of them unused. Its notes say that SKIP and a WAIT that is already true have the same timing and take 4 copper turns, which is 8 colour clocks, and that the timing was changed in 2008 to "real Amiga timing behaviour" ([agnus_copper.v, notes at the top and at the WAITSKIP1 state](https://github.com/rkrajnc/minimig-mist/blob/master/rtl/minimig/agnus_copper.v)). No page with a logic analyser trace of a real Agnus was found.
-- **Value used here.** MOVE 4 colour clocks, SKIP 8, WAIT at least 8. Both programs and the hardware rebuild agree, and all three were set against real machines. The manual's "6" for WAIT counts the three turns up to the test and leaves out the turn after it; its "4" for SKIP fits no source found.
+- **Turn by turn.** MOVE: first word, second word, and the first word of the next instruction in the turn after, 4 colour clocks. WAIT and SKIP: first word, second word, one turn in which nothing is fetched, one turn in which the position is tested (WAIT) or the copper is simply started again (SKIP), and then the first word of the next instruction. That is 8 colour clocks from first word to first word for a SKIP and for a WAIT whose position has already passed. The SKIP makes its compare in that last turn, as the next first word is fetched. This is not in the Commodore documents.
+- **What the search found.** No page with a logic analyser trace of a real Agnus.
+- **Value used here.** MOVE 4 colour clocks, SKIP 8, WAIT at least 8. The manual's "6" for WAIT counts the three turns up to the test and leaves out the turn after it; its "4" for SKIP fits no source found.
 
 ## Interlace
 
@@ -233,4 +226,3 @@ Not known:
     - [Appendix B](https://amigadev.grimore.org/Hardware_Manual_guide/node0060.html): the marks for registers the copper cannot write
     - [Appendix C, Interpretational Differences](https://amigadev.grimore.org/Hardware_Manual_guide/node00ac.html): CDANG on enhanced chips
 - [Specification for the Advanced Amiga (AA) chip set, retyped text](https://ftp.icm.edu.pl/packages/demos/resources/docs/industry_news/c18_aam.doc): COPCON, COPINS and COP1LCH entries.
-- Copper timing: reference code [WinUAE custom.cpp, lines 9382-9475](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L9382-L9475) and [FS-UAE custom.cpp, lines 9516-9609](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/custom.cpp#L9516-L9609); [Minimig, agnus_copper.v](https://github.com/rkrajnc/minimig-mist/blob/master/rtl/minimig/agnus_copper.v), a rebuild of the copper in programmable logic.

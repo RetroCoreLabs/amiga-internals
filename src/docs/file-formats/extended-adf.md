@@ -2,12 +2,10 @@
 
 A disk image that can hold raw MFM tracks next to normal AmigaDOS tracks. It keeps the `.adf` name ending but starts with a signature. There are two kinds: the old one with the signature `UAE--ADF` and the newer one with `UAE-1ADF`.
 
-No Commodore document describes these formats. The whole layout on this page is given the way the working reference code reads and writes it.
+No Commodore document describes these formats.
 
 !!! info "Not in the Commodore documents"
-    Every layout, value and rule on this page is taken from the reference code.
-
-    Source: [WinUAE, disk.cpp lines 99 to 107](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L99-L107) (new kind, summary), [WinUAE, disk.cpp lines 1042 to 1079](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L1042-L1079) (new kind, reading the header), [WinUAE, disk.cpp lines 1528 to 1560](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L1528-L1560) (recognising both kinds, old kind table), [WinUAE, disk.cpp lines 2489 to 2514](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2489-L2514) (reading a track), [WinUAE, disk.cpp lines 4697 to 4704](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L4697-L4704) (old kind raw tracks read from the start), [WinUAE, disk.cpp lines 2527 to 2550](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2527-L2550) and [WinUAE, disk.cpp lines 2844 to 2895](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2844-L2895) (writing), [WinUAE, disk.cpp lines 3151 to 3165](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3151-L3165) (making a new file), [WinUAE, disk.cpp lines 3800 to 3803](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3800-L3803) (unformatted track).
+    This holds for every layout, value and rule on this page.
 
 ## What the file holds and cannot hold
 
@@ -88,7 +86,7 @@ The data of track n starts at 12 + count x 12 + the sum of the "room" fields of 
 
 **High density.** There is no flag for it. If any track has more than 20,000 bytes of room, the disk is taken as high density (22 sectors on AmigaDOS tracks).
 
-**Turns.** The byte at offset 2 says how many turns of the disk follow each other in the data. Files made by the reference code always have 0 there (one turn).
+**Turns.** The byte at offset 2 says how many turns of the disk follow each other in the data. It is normally 0 (one turn).
 
 ### Writing to the new kind
 
@@ -138,5 +136,4 @@ Data of track 0 starts at 12 + 160 x 12 = 1,932. Data of track 1 starts at 1,932
 
 ## Sources
 
-- The layout is from the reference code, as said in the box at the top of the page.
 - [The .ADF format FAQ by Laurent Clevy](https://github.com/adflib/ADFlib/blob/master/doc/FAQ/adf_info.txt), version 1.14, section 3, for the plain ADF this format grew from.

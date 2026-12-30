@@ -73,8 +73,6 @@ To write back, the track written by the Amiga program is searched for sync words
     - A write that does not hold every sector of the track with good checksums cannot be stored in an ADF. It is a track in another format.
     - A file shorter than 901,120 bytes is taken as a disk with fewer tracks: tracks = size / 5,632 (whole number division). Tracks past the end read as unformatted.
 
-    Source: [WinUAE, disk.cpp lines 2844 to 2866](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L2844-L2866) (writing sectors back), [WinUAE, disk.cpp lines 1766 to 1770](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L1766-L1770) (short files).
-
 Measured in an emulator: a track of 11 sectors, coded in memory with new data and written with DMA from a random place on the turn, gives the same 5,632 bytes back in the file. When the same write left one old bit on the disk after every few words (see [Floppy drive](../components/floppy-drive.md#how-many-words-go-by-in-one-line)), no sector could be decoded and nothing was stored.
 
 What this means for a program that keeps an ADF open while the Amiga writes:
@@ -100,8 +98,6 @@ What this means for a program that keeps an ADF open while the Amiga writes:
     The largest disk handled this way has 83 cylinders (166 tracks).
 
     The same code also takes files of c x 2 x 12 x 512 and c x 2 x 24 x 512 bytes as disks of another, non-Commodore sector format with 12 or 24 sectors on a track. That format is not covered on this page.
-
-    Source: [WinUAE, disk.cpp lines 1720 to 1785](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L1720-L1785) (sizes), [WinUAE, disk.cpp lines 159 to 159](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L159-L159) (track limit).
 
 Workbench disks as ADF: what was found in a set of them.
 

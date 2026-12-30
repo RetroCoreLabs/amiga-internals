@@ -56,8 +56,6 @@ Sources as in the table at the top; Amiga Hardware Reference Manual, chapter 1 (
 !!! info "Not in the Commodore documents"
     The Agnus of the model A behaves like the one in the Amiga 1000 (see the [Amiga 1000 page](../a1000/index.md)): the vertical blank interrupt comes on line 1, and the blitter busy bit goes to 1 only when the blitter has had its first memory slot.
 
-    Source: [WinUAE, custom.cpp lines 1274 to 1301](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L1274-L1301), [WinUAE, custom.cpp lines 2379 to 2385](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L2379-L2385).
-
 ## Memory
 
 Full map: [Memory map](../../components/memory-map.md).
@@ -83,8 +81,6 @@ The model A decoder listing in section 7.3 of the Technical Reference Manual giv
 
 !!! info "Not in the Commodore documents"
     Both models: the ROM is also seen at `$E00000`-`$E7FFFF`. A read from an address where nothing answers gives 0 on the Amiga 2000 (on the 500 and 1000 it gives the last instruction word fetched). The custom chip registers answer at `$DFF000` and its repeats up to `$DFFFFF` only, not through `$C00000`-`$DBFFFF` as on the Amiga 1000.
-
-    Source: [WinUAE, memory.cpp lines 3366 to 3368](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3366-L3368), [WinUAE, memory.cpp lines 338 to 354](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L338-L354), [WinUAE, cfgfile.cpp lines 10038 to 10043](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10038-L10043), [WinUAE, memory.cpp lines 3222 to 3226](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3226).
 
 The slow RAM of the model B is the same as the trapdoor memory of the Amiga 500: only the processor can use it, and it shares the chip memory timing. A jumper turns it on or off. With the 8372A, jumper J101 picks whether the top address line of Agnus is fed from A23 or A19, which makes that second 512 KB slow RAM at `$C00000` or chip RAM at `$080000`. Source: Technical Reference Manual, section 7.4; the scan text is hard to read there, and only J101 (Agnus top address) and J200 (light pen port) could be read with their numbers.
 
@@ -123,8 +119,6 @@ All values are plain decimal digits. Bits marked unused in a register read as 0.
     - Registers E and F keep what was written.
     - The year is two digits.
     - Day of week: 0 = Sunday.
-
-    Source: [WinUAE, cia.cpp lines 3105 to 3112](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L3105-L3112), [WinUAE, cia.cpp lines 3163 to 3166](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L3163-L3166), [WinUAE, rtc.cpp lines 14 to 87](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/rtc.cpp#L14-L87).
 
 ## Clocks
 
@@ -254,7 +248,7 @@ Disk drives inside: one 3.5 inch drive (drive 0) as sold, and room and a cable p
 The 8520 pins are wired as on the Amiga 500 (table on the [Amiga 500 page](../a500/index.md)), with these differences: CIA-A's event counter is ticked by the mains tick; CIA-B PB3 selects drive 0 and PB4 drive 1, both inside; PB5 and PB6 select the two outside drives.
 
 !!! info "Not in the Commodore documents"
-    The drive built into an Amiga 2000 answers the drive identity question like an outside 3.5 inch double density drive: the line stays low for all 32 reads, which is `$FFFFFFFF` written with a low line as 1 and `$00000000` as read (an Amiga 500's built-in drive does not answer). This is what WinUAE and FS-UAE do when set up as an Amiga 2000 ([WinUAE cfgfile.cpp, line 9922](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L9922) and [disk.cpp, lines 3754-3768](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/disk.cpp#L3754-L3768); [FS-UAE cfgfile.cpp, line 10048](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/cfgfile.cpp#L10048) and [disk.cpp, lines 3828-3842](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/disk.cpp#L3828-L3842)). It is not settled: a note in both programs and a remark in the Linux floppy driver say the built-in drive of the 2000 does not identify itself. The manual says nothing about the built-in drive. All four sources, the full list of identity values and the test that would settle it are on [Power and connectors](../../components/power-and-connectors.md#external-disk). The keyboard sends the reset warning code `$78` before it resets the machine.
+    The drive built into an Amiga 2000 answers the drive identity question like an outside 3.5 inch double density drive: the line stays low for all 32 reads, which is `$FFFFFFFF` written with a low line as 1 and `$00000000` as read (an Amiga 500's built-in drive does not answer). It is not settled: a remark in the Linux floppy driver says the built-in drive of the 2000 does not identify itself. The manual says nothing about the built-in drive. The sources, the full list of identity values and the test that would settle it are on [Power and connectors](../../components/power-and-connectors.md#external-disk). The keyboard sends the reset warning code `$78` before it resets the machine.
 
 ## Reset
 

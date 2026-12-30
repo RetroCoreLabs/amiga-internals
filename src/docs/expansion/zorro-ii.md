@@ -68,7 +68,7 @@ Source: Amiga Hardware Reference Manual, appendix K, [Power Connections](https:/
 
 The Hardware Reference Manual says the E clock is high for four 7 MHz periods and low for six. The A500/A2000 Technical Reference Manual says six high and four low.
 
-The Motorola manual settles it: one E period is ten processor clock periods, six low and four high (M68000 User's Manual, section 3.7 "M6800 Peripheral Control", "Enable (E)", and appendix B, [copy of the manual](https://cdn.hackaday.io/files/1805367724052224/M68000UM_AD_M68000_Microprocessor_Users_Manual_Rev8_1993.pdf)). So the Hardware Reference Manual is right. WinUAE and FS-UAE keep only the length of the period (ten processor clocks) and do not model the high and low parts. This site uses six low, four high.
+The Motorola manual settles it: one E period is ten processor clock periods, six low and four high (M68000 User's Manual, section 3.7 "M6800 Peripheral Control", "Enable (E)", and appendix B, [copy of the manual](https://cdn.hackaday.io/files/1805367724052224/M68000UM_AD_M68000_Microprocessor_Users_Manual_Rev8_1993.pdf)). So the Hardware Reference Manual is right. This site uses six low, four high.
 
 Sources: Amiga Hardware Reference Manual, appendix K, [Clock Signals](https://amigadev.grimore.org/Hardware_Manual_guide/node029e.html); A500/A2000 Technical Reference Manual (Commodore, 1987), expansion connector signal list, [scan at archive.org](https://archive.org/details/CommodoreAmigaA500A2000TechnicalReferenceManual).
 

@@ -87,17 +87,10 @@ Source for the table: the SIMH document, "Magtape Operations". The sentence on c
 
 ## Variants and faulty files
 
-- **Gap that ends inside an old record.** The SIMH document says such a record is shortened by the writer. How the bytes of a gap shorter than 4 bytes are written: Not known from the document; the tape library source of SIMH (sim_tape.c) would settle it.
+- **Gap that ends inside an old record.** The SIMH document says such a record is shortened by the writer. How the bytes of a gap shorter than 4 bytes are written is not known; the document does not say.
 - **Lengths that do not match.** The file is damaged from that point. Report a read error; the position cannot be moved past the record because its size is not known. The SIMH document notes that this differs from a real tape, which would move.
 - **File ends inside a record.** Treat as end of medium before that record.
 - **Plain data file.** Only the data bytes, no lengths, no marks. This is not the SIMH format; record lengths and tape marks are lost.
-
-## The reference programs
-
-!!! info "Not in the Commodore documents"
-    Neither reference program reads a tape image file. Both take a folder (or an archive) of host files and treat each host file as one tape file, with a tape mark after it. That is those programs' own shortcut and is not described here.
-
-    Source: [WinUAE, scsitape.cpp lines 56 to 102](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scsitape.cpp#L56-L102); [FS-UAE, scsitape.cpp lines 56 to 102](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/scsitape.cpp#L56-L102).
 
 ## A worked example
 
@@ -121,4 +114,3 @@ A record of 5 bytes with a read error would have the length word $80000005, byte
 ## Sources
 
 - ["SIMH Magtape Representation and Handling"](https://github.com/open-simh/simh/blob/master/doc/simh_magtape.doc), Bob Supnik, 30 August 2006, revised 5 May 2017: the whole layout and the drive actions.
-- The reference code linked in the box.

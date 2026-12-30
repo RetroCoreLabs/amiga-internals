@@ -7,7 +7,7 @@ There are two kinds, and nothing in the name tells them apart:
 - **A whole disk**, starting with the partition table ([Rigid Disk Block](rigid-disk-block.md)).
 - **One partition**, starting with the [boot block](boot-block.md) of its file system.
 
-Commodore did not define this file. It is what copying a disk block by block gives, and the name and the rules for it come from Amiga emulators. The ADF FAQ describes the partition kind.
+Commodore did not define this file. It is what copying a disk block by block gives. The ADF FAQ describes the partition kind.
 
 ## What the file holds and cannot hold
 
@@ -30,8 +30,6 @@ Source for `DOS` at the start of the partition kind: ADF FAQ, section 7.
 
 !!! info "Not in the Commodore documents"
     To tell the kinds apart, the first 16 blocks of 512 bytes are read. A block that starts with `RDSK` followed by three zero bytes marks a whole disk. The long at offset 16 of that block is the block size; 0 there is taken as 512. A few other signatures mark partition tables of single non-Commodore controllers and are not covered here.
-
-    Source: [WinUAE, hardfile.cpp lines 1270 to 1292](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/hardfile.cpp#L1270-L1292).
 
 ## Layout
 
@@ -78,8 +76,6 @@ The values are read from the RDSK block and each PART block. Nothing is guessed.
 !!! info "Not in the Commodore documents"
     Values from the RDSK block are used first. If there are none, values the user gave are used. If there are none of those either, a shape is guessed for a disk on an IDE port: 63 sectors on a track, and heads by size: 16 up to 504 MB, 32 up to 1,008 MB, 64 up to 2,016 MB, 128 up to 4,032 MB, 255 above; cylinders = blocks / (63 x heads). (MB here is 1,024 x 1,024 bytes.)
 
-    Source: [WinUAE, hardfile.cpp lines 119 to 167](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/hardfile.cpp#L119-L167).
-
 ### One partition
 
 The ADF FAQ gives the usual shape: 1 head, 32 blocks on a track, and as many cylinders as the size gives. Its example mount list has 1 reserved block.
@@ -97,16 +93,12 @@ The ADF FAQ gives the usual shape: 1 head, 32 blocks on a track, and as many cyl
 
     For a file of 1,048,576,000 bytes or more: 16 heads, and the blocks on a track start at 32 and are doubled until the number of cylinders is below 32,768.
 
-    Source: [WinUAE, hardfile.cpp lines 272 to 287](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/hardfile.cpp#L272-L287). A second reference implementation has the same rule: [FS-UAE, hardfile.cpp lines 286 to 300](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/hardfile.cpp#L286-L300).
-
 The FAQ's 1 reserved block and the default of 2 above differ. The FAQ's value is from an example mount list for one 8 MB file. With 512 cylinders x 1 x 32 = 16,384 blocks, the root block is (1 + 16,383) / 2 = 8,192 with 1 reserved block and (2 + 16,383) / 2 = 8,192 with 2: the same. For an even number of blocks the two always give the same root block, and with 32 blocks on a track the number is always even. This page uses 2, the value the boot block layout needs (two boot blocks).
 
 **Checking a guess.** A guessed shape can be tested when the file starts with `DOS`:
 
 !!! info "Not in the Commodore documents"
     Compute root = (2 + cylinders x heads x blocks_on_a_track - 1) / 2, read that block, and test: the long at offset 0 is 2, the longs at 4 and 8 are 0, the last long is 1, and all longs of the block add up to 0. If the test fails, try the next shape.
-
-    Source: [WinUAE, hardfile.cpp lines 235 to 270](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/hardfile.cpp#L235-L270).
 
 The test follows from the root block layout on the page [OFS](ofs.md).
 
@@ -154,5 +146,4 @@ The mount entry to go with it, as the FAQ shows it: Surfaces 1, BlocksPerTrack 3
 
 - Kickstart 3.1.4 for the Amiga 500 and 600 (46.143), run in an emulator with whole-disk files made for the purpose: the search for the RDSK block and the start from a copied floppy.
 - [The .ADF format FAQ by Laurent Clevy](https://github.com/adflib/ADFlib/blob/master/doc/FAQ/adf_info.txt), version 1.14, section 7: the partition kind, `DOS` at the start, 1 head and 32 sectors, the example mount list.
-- The reference code linked in each box.
 - The worked example was computed for this page.

@@ -121,7 +121,7 @@ The flux times are what the drive's read line gives: one pulse for each flux cha
 On a high density Amiga disk read in a normal drive at 300 turns a minute the bits are 1 microsecond long, so the times are close to 80, 120 and 160. A reader for the Amiga must double them, because the Amiga's own drive turns such a disk at half speed (see [Floppy drive](../components/floppy-drive.md)).
 
 !!! info "Not in the Commodore documents"
-    One way to turn the times into bits, as the reference code does it:
+    One way to turn the times into bits:
 
     - Keep a clock period, starting at 2,000 ns, and a count of time not yet used.
     - Add each flux time to the count. Then take one clock period away at a time. If at least half a period is left, that period was a 0 bit. If less than half a period is left, the pulse lies in this period: it is a 1 bit.
@@ -131,8 +131,6 @@ On a high density Amiga disk read in a normal drive at 300 turns a minute the bi
     - With several turns stored, play the turns one after the other and then start again with the first. Bits that differ between the turns then read differently each time, as on the real disk.
 
     The length of the track in bits is not stored. It comes out of this step: about 100,000 bits for a double density track.
-
-    Source: [WinUAE, scp.cpp lines 77 to 82](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scp.cpp#L77-L82) (clock limits), [WinUAE, scp.cpp lines 194 to 228](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scp.cpp#L194-L228) (reading flux times, turns one after the other), [WinUAE, scp.cpp lines 230 to 273](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scp.cpp#L230-L273) (bits from times), [WinUAE, scp.cpp lines 275 to 305](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/scp.cpp#L275-L305) (track length and speed along the track).
 
 The index pulse comes at the start of each turn's data when flag bit 0 is set.
 

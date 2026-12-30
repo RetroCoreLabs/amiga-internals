@@ -47,8 +47,6 @@ Source for the bit meanings and size codes: Amiga Hardware Reference Manual, app
 !!! info "Not in the Commodore documents"
     The memory that goes with an A2091 or A590 has maker 514, product 10 and serial number 0. A plain Zorro II memory card has type bits `$C0` + `$20` and the size code for its size, as in the table.
 
-    Source: [WinUAE, expansion.cpp lines 4346 to 4356](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L4346-L4356), [lines 1783 to 1810](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L1783-L1810) and [lines 89 to 114](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/expansion.cpp#L89-L114); FS-UAE has the same file: [expansion.cpp lines 1783 to 1810](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/expansion.cpp#L1783-L1810).
-
 **Not known:** the value of the flags register (`08`) on a real A2058 or A2052 (bit 7 "wants the 8 MB area" and bit 6 "cannot be shut up"). Reading the identity bytes of a real card, for example with the `ShowConfig` program, would settle it.
 
 ## Where the memory ends up
@@ -81,4 +79,3 @@ Source: Amiga Hardware Reference Manual, appendix K, [The Autoconfig Mechanism](
 - Amiga Hardware Reference Manual, 3rd edition, appendix K, pages linked above.
 - Amiga Hardware Database, pages for the A2058, A2052, A2091 and A590.
 - Linux kernel source, `include/linux/zorro_ids.h`.
-- WinUAE and FS-UAE source code, file `expansion.cpp`, linked in the box above.

@@ -110,7 +110,7 @@ What AmigaOS gets at the jump is described in [Software for the PowerPC Amigas](
 
 ## In emulators
 
-No emulator of the board was found. QEMU has e500 processors and a general e500 board, but not the Cyrus board.
+No emulator of the board was found.
 
 ## Not known
 

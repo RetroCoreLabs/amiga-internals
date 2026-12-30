@@ -25,17 +25,15 @@ The newer SDMAC has a buffer of eight longwords, runs at the full speed of the 6
 
 How a program tells the two SDMAC chips apart: write a longword with bit 2 set to the WTC register and read it back. On the older chip bit 2 can be written and read. On the newer chip it always reads 0. Source: A3000+ specification, section 2.4.1.
 
-The sources do not agree on what the newer chip gives when WTC is read:
+What the sources say the newer chip gives when WTC is read:
 
 | Where | Older chip (-02) | Newer chip (-04) |
 |---|---|---|
 | Commodore, A3000+ System Specification, section 2.4.1 | WTC can be written and read | Bit 2 always reads 0 |
-| One reference implementation, WinUAE: [WinUAE, a2091.cpp lines 3734 to 3747](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L3734-L3747) (read), [WinUAE, a2091.cpp lines 3628 to 3636](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L3628-L3636) (write) | The written value is read back; of the upper word only the low 12 bits are kept | Both words read $FFFF, so bit 2 reads 1 |
-| A second reference implementation, FS-UAE: [FS-UAE, a2091.cpp lines 3738 to 3751](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/a2091.cpp#L3738-L3751) | The same as the first | The same as the first |
 | Search: [amiga_sdmac_test](https://github.com/cdhooper/amiga_sdmac_test), a test program run on real Amiga 3000 boards (file sdmac.c, the version test) | Bits 0 to 23 can be written and read back | Bit 2 always reads 0; a 1 in bit 2 is reported as a fault |
 | Search: [notes of the ReSDMAC project](https://github.com/mbtaylor1982/ReSDMAC/blob/main/Docs/SDMAC.md), which rebuilt the chip | A 24-bit counter, read and write | Read only; bit 2 always 0 |
 
-**What this page uses:** bit 2 of WTC always reads 0 on the newer chip, and the low 24 bits can be written and read on the older chip. Here the Commodore text, a test program run on real chips and the notes of a rebuild all agree, and only the two reference implementations differ, so the house rule of following the reference code is not applied to this one value.
+**What this page uses:** bit 2 of WTC always reads 0 on the newer chip, and the low 24 bits can be written and read on the older chip. The Commodore text, a test program run on real chips and the notes of a rebuild all agree.
 
 ## WD33C93: how it is reached
 
@@ -299,9 +297,7 @@ Sources: data sheet, sections 6.2.21 and 7.5.6; the code of boot ROM 6.0 at card
 Source: data sheet, section 6.3.
 
 !!! info "Not in the Commodore documents"
-    The auxiliary status as working reference code gives it: bit 7 while an interrupt waits, bit 5 while a command runs, bit 0 while a data byte waits or is wanted. Reading the SCSI status register clears bit 7 and takes the interrupt away from the DMA chip's status register as well. Reading a register that cannot be read gives $FF.
-
-    Source: [WinUAE, a2091.cpp lines 1694 to 1697](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L1694-L1697) (auxiliary status); [WinUAE, a2091.cpp line 1706](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L1706) (a register that cannot be read gives $FF); [WinUAE, a2091.cpp lines 1737 to 1738](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L1737-L1738) (reading the status clears the interrupt); [WinUAE, a2091.cpp lines 527 to 536](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L527-L536) (when the register number goes up).
+    The auxiliary status: bit 7 while an interrupt waits, bit 5 while a command runs, bit 0 while a data byte waits or is wanted. Reading the SCSI status register clears bit 7 and takes the interrupt away from the DMA chip's status register as well. Reading a register that cannot be read gives $FF.
 
 ## DMAC and SDMAC: registers
 
@@ -371,9 +367,7 @@ From the A3000+ specification, section 2.4.1:
 7. Strobe SP_DMA and CINT.
 
 !!! info "Not in the Commodore documents"
-    Details as WinUAE has them.
-
-    - The meanings given above for E_INT (end of process), UE_INT (under-run) and OE_INT (over-run) are the names these bits carry in WinUAE. It never sets UE_INT, OE_INT or FF_FLG.
+    - The meanings given above for E_INT (end of process), UE_INT (under-run) and OE_INT (over-run) are not from a Commodore document.
     - TCEN: on the older DMAC of the A590 and A2091, with TCEN set, the E_INT flag is set when the word transfer count runs out.
 
     **A3000 SDMAC**
@@ -398,8 +392,6 @@ From the A3000+ specification, section 2.4.1:
     - Offsets $A1, $A3, $A5 and $A7 are the four registers of the XT drive port of the A590.
     - ST_DMA at $E0, SP_DMA at $E2 and CINT at $E4 act on read and on write. FLUSH at $E8 sets FE_FLG.
     - The interrupt goes to level 2 (the PORTS interrupt, INTREQ bit 3).
-
-    Source: [WinUAE, a2091.cpp lines 3608 to 3616](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L3608-L3616) (address decode); [WinUAE, a2091.cpp lines 3618 to 3687](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L3618-L3687) and [WinUAE, a2091.cpp lines 3689 to 3720](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L3689-L3720) (A3000 writes); [WinUAE, a2091.cpp lines 3722 to 3803](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L3722-L3803) and [WinUAE, a2091.cpp lines 3805 to 3842](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L3805-L3842) (A3000 reads); [WinUAE, a2091.cpp lines 382 to 425](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L382-L425) (interrupt); [WinUAE, a2091.cpp lines 518 to 542](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L518-L542) (reset and clearing); [WinUAE, a2091.cpp lines 666 to 670](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L666-L670) (TCEN); [WinUAE, a2091.cpp lines 2186 to 2306](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L2186-L2306) and [WinUAE, a2091.cpp lines 2308 to 2396](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L2308-L2396) (A590 and A2091 reads); [WinUAE, a2091.cpp lines 2398 to 2513](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L2398-L2513) and [WinUAE, a2091.cpp lines 2515 to 2600](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/a2091.cpp#L2515-L2600) (A590 and A2091 writes).
 
 ## Interrupt
 

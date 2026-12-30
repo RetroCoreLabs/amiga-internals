@@ -51,12 +51,11 @@ Source: RFC 1952, section 2.3.
 
 The deflate data format itself is not described on this page. Every system has a library for it (zlib). RFC 1952 names RFC 1951 as the description of deflate.
 
-### Flag bits 1 and 5: where the standard and the reference code disagree
+### Flag bits 1 and 5: two readings
 
 - **RFC 1952** says bit 1 is FHCRC (a 16-bit header check follows) and bit 5 is reserved and must be 0. It adds a note that gzip up to version 1.2.4 never set bit 1, although that version documented the bit with another meaning.
-- **One reference implementation** treats bit 1 as "file in several parts" and bit 5 as "encrypted", and refuses a file with either bit set: [WinUAE, zfile.cpp lines 601 to 607](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/zfile.cpp#L601-L607).
-- **A second reference implementation** does the same: [FS-UAE, zfile.cpp lines 601 to 607](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/zfile.cpp#L601-L607).
-- **Search.** The note inside RFC 1952 itself explains the difference: the two meanings in the reference code are the ones of the older gzip program, before the format was written down as an RFC. No ADZ file with bit 1 or bit 5 set was found described anywhere.
+- **The older reading** takes bit 1 as "file in several parts" and bit 5 as "encrypted". A program that follows it refuses a file with either bit set.
+- **Search.** The note inside RFC 1952 itself explains the difference: the two meanings of the older reading are the ones of the older gzip program, before the format was written down as an RFC. No ADZ file with bit 1 or bit 5 set was found described anywhere.
 
 This page uses the RFC 1952 meaning, because it is the published standard and all current gzip tools follow it. For files with both bits clear, which is every ADZ file seen, the two readings give the same result. This is not an Amiga hardware detail, so no real machine is involved.
 

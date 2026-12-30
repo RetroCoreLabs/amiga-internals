@@ -88,8 +88,6 @@ Source: HRM appendix G, [Keyboard Communications][g-comm]; HRM chapter 8, [How t
 !!! info "Not in the Commodore documents"
     The keyboard takes the handshake as done when control register A bit 6 of CIA-A goes from 1 back to 0, that is at the end of the low pulse.
 
-    Source: [WinUAE, cia.cpp lines 992 to 1022](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L992-L1022).
-
 Which edge of the pulse the keyboard waits for is not in the manual; it asks only that a pulse of 1 microsecond is noticed.
 
 **Tested in an emulator** (PAL Amiga 500, one key pressed with nothing waiting, the serial direction bit of CIA-A watched):

@@ -49,22 +49,18 @@ Source: `devices/hardblocks.h` ("longword sum to zero"); ADF FAQ, section 6.
 !!! info "Not in the Commodore documents"
     A reader refuses a block whose SummedLongs is 0 or larger than the block. The ID is compared before the sum is made.
 
-    Source: [WinUAE, filesys.cpp lines 8358 to 8378](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/filesys.cpp#L8358-L8378).
-
-## Where the RDSK block is: the documents and the reference code disagree
+## Where the RDSK block is: 16 blocks or more
 
 **What the Commodore document says.** `devices/hardblocks.h`: the RDSK block must be within the first `RDB_LOCATION_LIMIT` blocks, and that limit is 16. So it is in one of blocks 0 to 15. The ADF FAQ (section 6) says the same.
 
-**One reference implementation** has two search routines. The one that mounts the partitions reads blocks 0 to 62 and takes the first block with a good `RDSK` checksum: [WinUAE, filesys.cpp lines 8903 to 8960](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/filesys.cpp#L8903-L8960). The one that only looks at an image to find out what kind it is reads blocks 0 to 15: [WinUAE, hardfile.cpp lines 1270 to 1283](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/hardfile.cpp#L1270-L1283).
-
-**A second reference implementation** does the same in both places: [FS-UAE, filesys.cpp lines 8947 to 9004](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/filesys.cpp#L8947-L9004) (blocks 0 to 62) and [FS-UAE, hardfile.cpp lines 1305 to 1318](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/hardfile.cpp#L1305-L1318) (blocks 0 to 15).
+**Beyond block 15.** A program that reads disks may go on to block 62 and take the first block with a good `RDSK` checksum. That is outside the rule.
 
 **What the search found.** Every other description found gives 16: the Linux kernel header [affs_hardblocks.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/affs_hardblocks.h) defines the limit as 16; the partition library of [GNU parted](https://www.gnu.org/software/parted/api/rdb_8c.html) searches blocks 0 to 15; the [Wikipedia article on the rigid disk block](https://en.wikipedia.org/wiki/Amiga_rigid_disk_block) says "anywhere within its first 16 blocks". Nothing was found on how far the scsi.device of a real controller ROM searches.
 
 **What this page uses.**
 
 - A writer puts the RDSK block in blocks 0 to 15. Block 0 is the normal place. That is right by every source.
-- A reader searches blocks 0 to 15 and may go on to block 62. Searching further cannot go wrong on a disk made to the rule, and it reads disks that only the reference implementations accept.
+- A reader searches blocks 0 to 15 and may go on to block 62. Searching further cannot go wrong on a disk made to the rule, and it reads disks that do not keep to the rule.
 
 How far the ROMs search. Each one was run with Kickstart in an emulator, on a disk with no rigid disk block, and the block numbers it asked for were written down:
 
@@ -254,8 +250,6 @@ The include file does not spell out the split of fhb_Version, the bit order of f
     - fhb_PatchFlags: bit i set means the long at offset 44 + 4 x i (i from 0) is copied into the device node. Bit 7 is fhb_SegListBlocks and bit 8 fhb_GlobalVec, which fits the include file's $180.
     - fhb_GlobalVec is -1 for a file system that is not a BCPL program and 0 for the old BCPL file system.
 
-    Source: [WinUAE, filesys.cpp lines 8851 to 8858](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/filesys.cpp#L8851-L8858) (version), [WinUAE, filesys.cpp lines 8178 to 8182](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/filesys.cpp#L8178-L8182) (patch flags), [WinUAE, filesys.cpp lines 8988 to 8988](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/filesys.cpp#L8988-L8988) (global vector).
-
 ## LSEG: load segment block
 
 Holds a piece of a program file (a file system or the drive start-up program). The blocks are linked through `lsb_Next`. The pieces put end to end are the program as a normal Amiga load file (hunk format).
@@ -327,5 +321,5 @@ A partition over cylinders 2 to 1,023 starts at block 2 x 1,008 = 2,016, which i
 - Include file [devices/hardblocks.h](http://amigadev.elowar.com/read/ADCD_2.1/Includes_and_Autodocs_3._guide/node05DB.html), release 44.2, Amiga, Inc.: all five structures, the flag bits, the location limit, the $FFFFFFFF rule.
 - Include file [dos/filehandler.h](http://amigadev.elowar.com/read/ADCD_2.1/Includes_and_Autodocs_3._guide/node05FD.html), Amiga, Inc.: the environment vector.
 - [The .ADF format FAQ by Laurent Clevy](https://github.com/adflib/ADFlib/blob/master/doc/FAQ/adf_info.txt), version 1.14, section 6: byte offsets, typical values, other type values.
-- The reference code and search results named in the section on where the RDSK block is.
+- The search results named in the section on where the RDSK block is.
 - The checksum in the worked example was computed for this page.

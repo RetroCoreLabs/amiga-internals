@@ -27,9 +27,7 @@ Not known: which of the two parts, and which revision, Commodore fitted on the A
 | Start-up values the driver adds | DMODE bit FC2 set, DCNTL bit EA set | Linux a4000t.c |
 
 !!! info "Not in the Commodore documents"
-    All of the table above; no Commodore document on the Amiga 4000 tower board was found. In WinUAE the low eight address bits are used in the part of the $DD0000 block below the IDE port ($DD0000-$DD201F): offsets $40 to $FF reach the chip, with the low six bits as the register number, so the 64 registers are seen at $DD0040, again at $DD0080 and $DD00C0, and so on every $100 bytes; offsets $00 to $3F read 0. A longword read of $DD3000 on this model gives $FFFFFFFF.
-
-    Source: [WinUAE, gayle.cpp lines 647 to 661](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L647-L661) and [WinUAE, gayle.cpp lines 699 to 716](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L699-L716) (the address decode); [WinUAE, ncr_scsi.cpp lines 432 to 436](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/ncr_scsi.cpp#L432-L436) (register number and byte order); [WinUAE, gayle.cpp lines 669 to 670](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/gayle.cpp#L669-L670) (the read of $DD3000).
+    All of the table above; no Commodore document on the Amiga 4000 tower board was found. The low eight address bits are used in the part of the $DD0000 block below the IDE port ($DD0000-$DD201F): offsets $40 to $FF reach the chip, with the low six bits as the register number, so the 64 registers are seen at $DD0040, again at $DD0080 and $DD00C0, and so on every $100 bytes; offsets $00 to $3F read 0. A longword read of $DD3000 on this model gives $FFFFFFFF.
 
 ## Registers
 

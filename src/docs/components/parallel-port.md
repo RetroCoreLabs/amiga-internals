@@ -59,8 +59,6 @@ The strobe pulse comes after every access to PRB, read or write. It cannot be sw
 !!! info "Not in the Commodore documents"
     A read of PRB gives, for each line set as output, the value last written, and for each line set as input, the level on the pin; a line with nothing connected reads 1.
 
-    Source: [WinUAE, cia.cpp lines 1953 to 1992](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L1953-L1992).
-
 ## Interrupt
 
 | Event | CIA-A ICR bit | INTREQ bit | Level |

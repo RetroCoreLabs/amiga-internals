@@ -31,9 +31,7 @@ Sources for the table, by row:
 - 68060: M68060 User's Manual, 1994, preface and section 1 (two 8 KB caches; "LC" lacks the floating point unit; "EC" lacks both).
 
 !!! info "Not in the Commodore documents"
-    The rows for the 68000, the 68EC020 and the 68020 were not checked against a Motorola manual, because those manuals could not be fetched. They are as WinUAE has them: the 68000 and 68010 have 24 address lines; the 68EC020 is a 68020 with 24 address lines; the 68020 has 32. The 256-byte instruction cache of the 68020 is not from a source that was read. The M68020 User's Manual settles all three rows.
-
-    Source: [WinUAE, cfgfile.cpp lines 7778 to 7790](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L7778-L7790) (68000 and 68010 always 24 address bits, 68040 and 68060 always 32, the 68020 and 68030 either); [WinUAE, cfgfile.cpp lines 6573 to 6580](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L6573-L6580) (the 68EC020 as a 68020 with 24 address bits).
+    The rows for the 68000, the 68EC020 and the 68020 were not checked against a Motorola manual, because those manuals could not be fetched. The 68000 and 68010 have 24 address lines; the 68EC020 is a 68020 with 24 address lines; the 68020 has 32. The 256-byte instruction cache of the 68020 is not from a source that was read. The M68020 User's Manual settles all three rows.
 
 ## Which Amiga or card carries which
 
@@ -112,8 +110,6 @@ More differences that matter to an Amiga program or to a machine model:
 
 !!! info "Not in the Commodore documents"
     For a machine model the 68EC020 is a 68020 limited to 24 address bits, and a 68040 or 68060 always has 32 address bits.
-
-    Source: [WinUAE, cfgfile.cpp lines 7778 to 7790](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L7778-L7790); [WinUAE, cfgfile.cpp lines 6573 to 6580](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L6573-L6580).
 
 ## The order in which the 68000 touches memory
 

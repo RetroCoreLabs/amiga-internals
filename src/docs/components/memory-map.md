@@ -79,14 +79,10 @@ So on a board with the 8370 or 8371 the "upper 512 KB" bank is memory the proces
 !!! info "Not in the Commodore documents"
     Chip RAM repeats through all of `$000000`-`$1FFFFF`: 512 KB is seen four times, 1 MB twice. One exception: a board with the 1 MB Agnus, 512 KB of chip RAM and no slow RAM, with its jumper set for 1 MB of chip RAM, has nothing at `$080000`-`$0FFFFF` and `$180000`-`$1FFFFF`.
 
-    Source: [WinUAE, memory.cpp lines 2907 to 2931](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2907-L2931).
-
 !!! info "Not in the Commodore documents"
     With a 1 MB Agnus (8372A), 512 KB of chip RAM and 512 KB of slow RAM, the chips reach the slow RAM as the second half megabyte: a chip pointer of `$080000`-`$0FFFFF` reads and writes the same memory the processor sees at `$C00000`-`$C7FFFF`. The processor still sees only the first 512 KB as chip RAM.
 
-    Source: [WinUAE, memory.cpp lines 2538 to 2568](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L2538-L2568).
-
-No real Amiga has more than 2 MB of chip RAM. How emulators offer 4 and 8 MB: [Chip memory above 2 MB](chip-memory-above-2mb.md).
+No real Amiga has more than 2 MB of chip RAM. How an emulator can offer 4 and 8 MB: [Chip memory above 2 MB](chip-memory-above-2mb.md).
 
 ## Slow RAM
 
@@ -100,16 +96,15 @@ Put together with the chip RAM section: with the jumper on A23, a processor acce
 
 ### The largest size: 1.5 MB or 1.75 MB
 
-The manual and the reference code differ on where slow RAM may end.
+Slow RAM can go further than the manual says.
 
 - **The manual.** Appendix D gives slow RAM `$C00000`-`$D7FFFF`, 1.5 MB, and marks `$D80000`-`$DBFFFF` "Reserved. Do not use." ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node00d3.html)).
-- **WinUAE.** It takes five sizes: none, 512 KB, 1 MB, 1.5 MB and 1.75 MB ([main.cpp, lines 546-554](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/main.cpp#L546-L554)). The memory is placed from `$C00000` upward and is cut off after 28 blocks of 64 KB, which is `$DBFFFF`. With the advanced chip set, or with a processor that has 32 address lines, it is cut off at 1.5 MB ([memory.cpp, lines 3247-3258](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3247-L3258)). A board with a Fat Gary, a Ramsey or a hard disk port on it is also held to 1.5 MB (main.cpp, same lines).
-- **FS-UAE.** The same sizes and the same limits ([main.cpp, lines 562-570](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/main.cpp#L562-L570); [memory.cpp, lines 3242-3253](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3242-L3253)).
+- **Limits used here, not from a document.** With the advanced chip set, or with a processor that has 32 address lines, slow RAM ends at 1.5 MB. A board with a Fat Gary, a Ramsey or a hard disk port on it is also held to 1.5 MB.
 - **What the search found.** Cards with 1.75 MB of slow RAM were sold, under the rounded name "1.8 MB". The RocTec RM2MC for the Amiga 500 can be set to 0.5, 1.0, 1.5, 1.8 or 2.0 MB, and its jumper note says that without the chip RAM jumper it gives at most 1.8 MB of slow memory; it needs an adapter in the Gary socket for anything above 512 KB ([Big Book of Amiga Hardware, RM2MC](https://www.bigbookofamigahardware.com/bboah/product.aspx?id=1992)). The reason for the adapter is in Commodore's own Gary specification: Gary by itself selects expansion RAM only for `$C00000`-`$C7FFFF` ([A500/A2000 Gary Specification](https://haynie.amigaworld.de/systems/amiga2k/docs/gary.txt), "Address Decoding"). No page was found that measures the top address on a real card; 1.75 MB from `$C00000` ends at `$DBFFFF`, just below the clock chip at `$DC0000`.
-- **Value used here.** 1.75 MB, `$C00000`-`$DBFFFF`, on a machine with the original or enhanced chip set and a 68000. Both programs allow it and real cards reached it. 1.5 MB (`$D7FFFF`) is the most that Commodore's map allows for, and no Commodore board carries more than 512 KB.
+- **Value used here.** 1.75 MB, `$C00000`-`$DBFFFF`, on a machine with the original or enhanced chip set and a 68000. Real cards reached it. 1.5 MB (`$D7FFFF`) is the most that Commodore's map allows for, and no Commodore board carries more than 512 KB.
 
 !!! info "Not in the Commodore documents"
-    Slow RAM can be up to 1.75 MB: `$C00000`-`$DBFFFF`. It starts at `$C00000` and is not repeated. Sources: the two program links and the card page in the list above.
+    Slow RAM can be up to 1.75 MB: `$C00000`-`$DBFFFF`. It starts at `$C00000` and is not repeated. Source: the card page in the list above.
 
 ## CIA area
 
@@ -159,8 +154,6 @@ Source: Amiga Hardware Reference Manual, Appendix F ([page](https://amigadev.gri
 
     A byte write reaches every selected chip whether the address is odd or even, because the 68000 puts the byte on both halves of the data bus. A byte read gives CIA-A on an odd address and CIA-B on an even address. A read of the byte that the selected chip does not drive, or of an address that selects neither chip, gives the matching half of the instruction word the 68000 fetched last. A word read with both selected gives CIA-B in the high byte and CIA-A in the low byte.
 
-    Source: [WinUAE, cia.cpp lines 2651 to 2738](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2651-L2738), [WinUAE, cia.cpp lines 2876 to 2885](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L2876-L2885).
-
 ## Custom chip registers and their repeats
 
 The registers are at `$DFF000`-`$DFF1FE`, one 16-bit register every 2 bytes. The chips are told which register is meant by the 8-line register address bus RGA8-RGA1, so only address lines A8-A1 pick the register. Source: Amiga Hardware Reference Manual, Appendix J, pin lists ([Fat Agnus](https://amigadev.grimore.org/Hardware_Manual_guide/node023e.html), [Paula](https://amigadev.grimore.org/Hardware_Manual_guide/node023d.html)); Appendix B gives the register list.
@@ -177,25 +170,20 @@ Two Commodore statements show that the registers answer at more places than `$DF
     - Amiga 2000 model A: the same, except `$D80000`-`$DBFFFF`, which is the clock chip.
     - Amiga 500, Amiga 500 Plus, Amiga 2000 model B: `$C00000`-`$D7FFFF` where no slow RAM is fitted, and `$DE0000`-`$DFFFFF`. Nothing answers in `$D80000`-`$DDFFFF`, apart from slow RAM reaching up to `$DBFFFF` and the clock chip at `$DC0000`.
 
-    Sources: [WinUAE memory.cpp, lines 3222-3226](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3226) and [lines 3271-3283](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3271-L3283); [FS-UAE memory.cpp, lines 3217-3221](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3217-L3221) and [lines 3266-3278](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3266-L3278).
-
 ### `$DC0000` on an Amiga 500 without the clock card
 
-The manual and the reference code differ.
+The manual says one thing and this page uses another.
 
 - **The manual.** The A500/A2000 Technical Reference Manual, section 7.1, "Clock Warning", says that on an Amiga 500 without the A501 the clock addresses reach the custom chip registers. The Hardware Reference Manual, Appendix D, says only that the clock at `$DC0000`-`$DCFFFF` is "not accessable on all systems" ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node00d3.html)).
-- **WinUAE.** It first lets the chip registers answer in all of `$C00000`-`$DFFFFF`. Then, for every board that is not an Amiga 1000 and does not have the Amiga 2000 model A clock, it takes `$D80000`-`$DDFFFF` away again, so that nothing answers there. The clock chip is put at `$DC0000`-`$DCFFFF` only when the machine has one ([memory.cpp, lines 3222-3226](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3222-L3226) and [lines 3271-3283](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3271-L3283)). So on an Amiga 500 without the card, a read of `$DC0000` gives what an empty address gives and a write does nothing.
-- **FS-UAE.** The same ([memory.cpp, lines 3217-3221](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3217-L3221) and [lines 3266-3278](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3266-L3278)).
+- **The other reading, not from a document.** The chip registers answer in `$C00000`-`$DFFFFF`, but on every board that is not an Amiga 1000 and does not have the Amiga 2000 model A clock nothing answers in `$D80000`-`$DDFFFF`. The clock chip is at `$DC0000`-`$DCFFFF` only when the machine has one. So on an Amiga 500 without the card, a read of `$DC0000` gives what an empty address gives and a write does nothing.
 - **What the search found.** Three things, and they do not all point the same way.
-    - Commodore's Gary specification gives Gary two outputs for the clock (read enable and write enable) that are separate from its output for the chip registers, and it lists a decode named "non auto config for RTC" beside the chip register bank. Gary gets only address lines A23-A17, so it cannot tell `$DC0000` from `$DD0000`; its clock area has to be at least 128 KB wide ([A500/A2000 Gary Specification](https://haynie.amigaworld.de/systems/amiga2k/docs/gary.txt), pin list and "Address Decoding"). This fits the programs: Gary sends the clock addresses to the clock lines, and with no clock chip on them nothing answers. The specification prints the range of that decode as "D80000-DB0000", which does not include `$DC0000`, so it does not settle the point by itself.
+    - Commodore's Gary specification gives Gary two outputs for the clock (read enable and write enable) that are separate from its output for the chip registers, and it lists a decode named "non auto config for RTC" beside the chip register bank. Gary gets only address lines A23-A17, so it cannot tell `$DC0000` from `$DD0000`; its clock area has to be at least 128 KB wide ([A500/A2000 Gary Specification](https://haynie.amigaworld.de/systems/amiga2k/docs/gary.txt), pin list and "Address Decoding"). This fits the other reading: Gary sends the clock addresses to the clock lines, and with no clock chip on them nothing answers. The specification prints the range of that decode as "D80000-DB0000", which does not include `$DC0000`, so it does not settle the point by itself.
     - The maker of the ACA500plus accelerator writes in its register list that `$DC0000`-`$DCFFFF` is the clock window, passed on to the host computer, and that `$DB0000` and `$DD0000` are passed on to the host and "will most likely contain chip register mirror" ([ACA500plus registers](https://wiki.icomp.de/wiki/ACA500plus_registers)). That is a guess by the maker ("most likely"), and it points the other way for `$DD0000`.
     - No page was found with a test on a real Amiga 500 that reads or writes `$DC0000` with no clock card fitted.
-- **Value used here.** Nothing answers at `$D80000`-`$DDFFFF` on an Amiga 500 without the card (the programs' value), because both programs agree and the Gary pin list fits it. A program must still follow the manual's warning and not write there blindly. What would settle it: on a real Amiga 500 with an empty trapdoor, write a colour to `$DC0180` and to `$DD0180` and see whether the background changes.
+- **Value used here.** Nothing answers at `$D80000`-`$DDFFFF` on an Amiga 500 without the card (the other reading), because the Gary pin list fits it. It is not proven. A program must still follow the manual's warning and not write there blindly. What would settle it: on a real Amiga 500 with an empty trapdoor, write a colour to `$DC0180` and to `$DD0180` and see whether the background changes.
 
 !!! info "Not in the Commodore documents"
     A byte read of a register reads the whole 16-bit register once, with any side effect, and returns the high half for an even address and the low half for an odd address. A byte write is carried out as a word write with the byte in both halves (original and enhanced chip sets).
-
-    Source: [WinUAE, custom.cpp lines 7498 to 7509](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7498-L7509), [WinUAE, custom.cpp lines 7893 to 7912](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7893-L7912).
 
 ## Clock chip
 
@@ -207,8 +195,6 @@ Two sources disagree for the Amiga 2000 model A. Section 7.1 of the Technical Re
 
 !!! info "Not in the Commodore documents"
     The chip is selected through its whole area and only address lines A5-A2 pick the register, so the 16 registers repeat every 64 bytes. Register n is at `$DC0001 + 4 x n` and again at `$DC0003 + 4 x n`. The value is in data bits 3-0; writes use only those four bits. Even byte addresses do not reach the chip and read as an empty address. On the Amiga 2000 model A the same layout starts at `$D80001` and fills `$D80000`-`$DBFFFF`; on the other boards it fills `$DC0000`-`$DCFFFF`.
-
-    Source: [WinUAE, cia.cpp lines 3105 to 3112](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L3105-L3112), [WinUAE, cia.cpp lines 3163 to 3166](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cia.cpp#L3163-L3166), [WinUAE, memory.cpp lines 3271 to 3278](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3271-L3278).
 
 ## Autoconfig space
 
@@ -229,20 +215,18 @@ On the Amiga 500 and 1000 these cards hang on the 86-pin edge connector; on the 
 
 ### `$FC0000` only, or `$F80000` as well
 
-The manual and the reference code differ on how much of the top of memory the ROM takes.
+The ROM takes more of the top of memory than the manual says.
 
 - **The manual.** Appendix D gives the ROM `$FC0000`-`$FFFFFF`, 256 KB, and marks `$F00000`-`$FBFFFF` "Reserved. Do not use." ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node00d3.html)).
-- **WinUAE.** The ROM answers in all of `$F80000`-`$FFFFFF` ([memory.cpp, line 3307](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3307)). A ROM file of 256 KB is put into the 512 KB area twice, so the same bytes are read at `$F80000` and at `$FC0000` ([memory.cpp, lines 1783-1788](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1783-L1788)). On the Amiga 500, 500 Plus and 2000 it is shown once more at `$E00000`-`$E7FFFF` ([memory.cpp, lines 3366-3368](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L3366-L3368)).
-- **FS-UAE.** The same ([memory.cpp, line 3302](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3302), [lines 1780-1785](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L1780-L1785), [lines 3361-3363](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp#L3361-L3363)).
 - **What the search found.**
     - Commodore's Gary specification lists the ROM select for `$E00000`-`$E7FFFF`, for the top of memory (printed as "FB0000-FFFFFF", which looks like a typing error for `$F80000`, because Gary's lowest address line is A17 and cannot mark `$FB0000`), and for `$000000`-`$1FFFFF` while the overlay is on. It calls the ROM a "2Mb ROM", 2 megabits, which is 256 KB ([A500/A2000 Gary Specification](https://haynie.amigaworld.de/systems/amiga2k/docs/gary.txt), "Address Decoding" and the NROME pin). A select that is 512 KB wide on a chip that holds 256 KB shows the chip twice.
     - The model A decoder listing in the Technical Reference Manual says the same: ROM for `$F80000`-`$FFFFFF` and for `$E00000`-`$E7FFFF` (see the list above).
     - For the Amiga 1000 a memory board write-up gives the same picture: Kickstart at `$FC0000`-`$FFFFFF`, and at `$F80000`-`$FBFFFF` a second copy of it once the start ROM is switched out ([Kickstart Eliminator, README](https://github.com/schlae/kickstart-eliminator/blob/master/README.md)).
     - No page was found with a memory dump of `$F80000` from a real Amiga 500 with a 256 KB ROM.
-- **Value used here.** `$F80000`-`$FFFFFF`, with a 256 KB ROM seen twice. Both programs do it, and two Commodore documents (the Gary specification and the model A decoder listing) give the ROM select that width. The manual's map names only the copy programs were told to use.
+- **Value used here.** `$F80000`-`$FFFFFF`, with a 256 KB ROM seen twice. Two Commodore documents (the Gary specification and the model A decoder listing) give the ROM select that width. The manual's map names only the copy programs were told to use.
 
 !!! info "Not in the Commodore documents"
-    The ROM is selected for all of `$F80000`-`$FFFFFF`. A 256 KB ROM is therefore seen twice: at `$F80000` and again at `$FC0000`. On the Amiga 500, 500 Plus and 2000 the same ROM is seen once more at `$E00000`-`$E7FFFF`. The Amiga 1000 has no copy at `$E00000`. Sources: the program links in the list above.
+    The ROM is selected for all of `$F80000`-`$FFFFFF`. A 256 KB ROM is therefore seen twice: at `$F80000` and again at `$FC0000`. On the Amiga 500, 500 Plus and 2000 the same ROM is seen once more at `$E00000`-`$E7FFFF`. The Amiga 1000 has no copy at `$E00000`. For the wide ROM select see the list above.
 
 !!! info "Not in the Commodore documents"
     Amiga 1000. After a reset the start ROM is switched in:
@@ -254,8 +238,6 @@ The manual and the reference code differ on how much of the top of memory the RO
 
     The 8 KB size of the start ROM is from [Wikipedia, Amiga 1000](https://en.wikipedia.org/wiki/Amiga_1000).
 
-    Source: [WinUAE, memory.cpp lines 1060 to 1084](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1060-L1084), [WinUAE, memory.cpp lines 1105 to 1117](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1105-L1117), [WinUAE, memory.cpp lines 1186 to 1198](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L1186-L1198).
-
 ## What an address with nothing behind it reads
 
 Commodore's documents opened so far do not say what the processor reads from an address where nothing answers.
@@ -265,12 +247,8 @@ One printed hint: an original Denise has no identity register, and a read of tha
 !!! info "Not in the Commodore documents"
     Amiga 500, 500 Plus and 1000: a read from an address nothing answers returns the instruction word the 68000 fetched last (its prefetch word). A word read returns that word; a byte read returns its high half for an even address and its low half for an odd address; a long read returns the word twice. While the program itself runs from ROM the read returns 0. Amiga 2000: such a read returns 0. Writes to such an address do nothing.
 
-    Source: [WinUAE, memory.cpp lines 338 to 372](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp#L338-L372), [WinUAE, cfgfile.cpp lines 10038 to 10043](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/cfgfile.cpp#L10038-L10043).
-
 !!! info "Not in the Commodore documents"
     Reading a write-only register, or a register address with no register, on the original and enhanced chip sets: the read also acts as a write to that register, with the value that was last on the chip data bus. The value the processor gets back is that last bus value when a chip used the bus in the colour clock just before, and `$FFFF` otherwise. The exact values in the cases between are Not known; a test program on a real machine that reads `$DFF180` after known bus activity would settle them.
-
-    Source: [WinUAE, custom.cpp lines 7395 to 7420](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/custom.cpp#L7395-L7420).
 
 ## Sources
 
@@ -282,4 +260,3 @@ One printed hint: an original Denise has no identity register, and a read of tha
 - [Big Book of Amiga Hardware, RocTec RM2MC](https://www.bigbookofamigahardware.com/bboah/product.aspx?id=1992): a trapdoor card with 1.8 MB of slow RAM.
 - [ACA500plus registers](https://wiki.icomp.de/wiki/ACA500plus_registers), individual Computers: what an accelerator maker expects at `$DB0000`-`$DD0000` on the host machine.
 - [Kickstart Eliminator, README](https://github.com/schlae/kickstart-eliminator/blob/master/README.md): the ROM addresses of the Amiga 1000.
-- Reference code, read at one fixed version each: [WinUAE](https://github.com/tonioni/WinUAE/blob/d90954e20349370bb934f4fc96321184b5de2983/memory.cpp) and [FS-UAE](https://github.com/FrodeSolheim/fs-uae/blob/686a84f43a398afa0ab3ed104c8ace49fd37b158/memory.cpp), files `memory.cpp` and `main.cpp`; the exact lines are linked where each detail is given.
