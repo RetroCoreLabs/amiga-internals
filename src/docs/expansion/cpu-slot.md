@@ -6,6 +6,8 @@ This page covers the 86-pin slot of the Amiga 2000 and the 86-pin edge connector
 
 **Not known:** the pin lists and rules of the processor slots of the Amiga 3000 and Amiga 4000 (200 pins) and of the expansion connector under the Amiga 1200 (150 pins). No Commodore document for them was opened for this page. The service manuals and schematics of those machines would settle it.
 
+What cards for the connector under the Amiga 1200 can do is on [68030 processor cards for the Amiga 1200](cards/a1200-processor-cards.md).
+
 ## The four forms of the 86-pin connector
 
 | Machine | Where | What differs |

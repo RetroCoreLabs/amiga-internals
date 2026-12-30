@@ -31,6 +31,25 @@ Sources: Amiga Unix wiki, [Compatible hardware](https://www.amigaunix.com/doku.p
 
 The Amiga 3000 SCSI controller, the processor's MMU and the FPU are not described on this site yet. The cards are: [A2091](../expansion/cards/a2091-a590.md), [A2090](../expansion/cards/a2090.md).
 
+## The new version of 2026, and which machines it adds
+
+Everything else on this page is about Commodore's own version. In September 2026 a group of hobby programmers brought out a changed version, [amigaux.org](https://amigaux.org/). It has nothing to do with Commodore. It has a second kernel for the 68040 and 68060, and new drivers, among them one for the IDE port of the Amiga 1200 and Amiga 4000.
+
+| Machine | Commodore's 2.1 | The new version, 1.1 |
+|---|---|---|
+| Amiga 3000 | yes | yes, tested by the makers in an emulator |
+| Amiga 4000/030 as sold | no | **no: its 68EC030 has no MMU** |
+| Amiga 4000 with a card with a full 68030 and a 68881 or 68882 | not known | yes with an A4091 SCSI card, tested in an emulator |
+| Amiga 4000/040 | no, the kernel does not know the 68040 | the kernel runs on a 68040, but this machine is listed as untested |
+| Amiga 1200 as sold | no: its 68EC020 has no MMU | no, for the same reason |
+| Amiga 1200 with a 68030 card with MMU | not known | yes, tested in an emulator with a Blizzard 1230 III and 32 MB. Not yet with a Blizzard 1230 IV |
+
+The new version needs at least one block of fast memory below 1 GB (`$40000000`), and it uses 128 MB at most on a 68040 or 68060.
+
+It also starts from a hard disk on the IDE port, so it does not need a SCSI controller.
+
+Sources: amigaux.org, [Supported hardware](https://amigaux.org/hardware/) and [home page](https://amigaux.org/), version 1.1.6, read on 30 December 2026; The Register, [22 September 2026](https://www.theregister.com/a/5297805).
+
 ## Cards and devices with drivers in the kernel
 
 | Device | Use | Notes |
@@ -125,6 +144,8 @@ Source: Amiga Unix wiki, [History](https://www.amigaunix.com/doku.php/history).
 "Learning Amiga Unix", "Installing Amiga Unix" and "Using Amiga Unix" are Commodore's manuals. The wiki's [box and manuals page](https://www.amigaunix.com/doku.php/boxed) links to scans. See also [Manuals](../reference/manuals.md).
 
 ## What a model of the machine must get right
+
+For Commodore's own version:
 
 - A 68030 or 68020 with a working MMU and FPU (the wiki's set-up: 68030 with MMU and 68882).
 - The SCSI controller with a disk at ID 6 and a tape drive at ID 4. The tape must behave as a tape: files one after the other, 32 KB blocks, winding back.

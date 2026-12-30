@@ -25,6 +25,8 @@ Source: Amiga Hardware Database. Most machines have Buster revision 9, which has
 | A4000/040 | 68040, or 68LC040 on late machines | A3640 card | Inside the 68040; none with the 68LC040 | 25 MHz |
 | A4000/030 | 68EC030 | A3630 card; soldered to the main board on late machines | Socket for a 68881 or 68882 | 25 MHz |
 
+The 68EC030 has no memory management unit. So an Amiga 4000/030 as sold cannot run [Amiga Unix](../../software/amiga-unix.md); it needs a card with a full 68030.
+
 Source: Amiga Hardware Database, A4000, A3630 and A3640. See the [68000 family page](../../chips/mc68000-family/index.md).
 
 The A3640 card, from the notes on the A4000 by Dave Haynie and the Amiga Hardware Database:

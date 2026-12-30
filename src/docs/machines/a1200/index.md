@@ -49,7 +49,7 @@ Not known: the Commodore part numbers of Alice, Lisa, the ROMs and the other par
 | Kind | As sold | Most |
 |---|---|---|
 | Chip RAM | 2 MB, soldered | 2 MB |
-| Fast RAM | none | 8 MB inside the 16 MB address space: on a trapdoor card, or 4 MB on a memory card in the card slot. More on a processor card with its own 32-bit address space |
+| Fast RAM | none | 8 MB inside the 16 MB address space: on a trapdoor card, or 4 MB on a memory card in the card slot. More on a processor card with its own 32-bit address space: up to 128 MB on a [Blizzard 1230 IV](../../expansion/cards/a1200-processor-cards.md) |
 | ROM | 512 KB | |
 
 Source: Amiga Hardware Database.

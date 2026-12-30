@@ -121,6 +121,7 @@ nav:
     - "Zorro II bus": expansion/zorro-ii.md
     - "Zorro III bus": expansion/zorro-iii.md
     - "cards":
+      - "68030 processor cards for the Amiga 1200": expansion/cards/a1200-processor-cards.md
       - "A2065 Ethernet card": expansion/cards/a2065.md
       - "A2090 hard disk controller": expansion/cards/a2090.md
       - "A2091 and A590 SCSI controllers": expansion/cards/a2091-a590.md
@@ -130,6 +131,7 @@ nav:
       - "BlizzardPPC 603e and 603e+": expansion/cards/blizzard-ppc.md
       - "CyberStorm PPC": expansion/cards/cyberstorm-ppc.md
       - "CyberVision PPC, BlizzardVision PPC and G-REX": expansion/cards/cybervision-ppc.md
+      - "Higher resolutions and graphics cards": expansion/cards/graphics-cards.md
       - "Memory cards (A2058, A2052 and similar)": expansion/cards/memory-cards.md
       - "Other PowerPC cards for the classic Amigas": expansion/cards/pci-powerpc.md
       - "NE2000-type Ethernet cards in the card slot": expansion/cards/pcmcia-ne2000.md
