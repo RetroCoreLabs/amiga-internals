@@ -5,7 +5,7 @@ How the Amiga reaches its floppy drives. The drive itself is simple: it turns th
 Up to four drives can be connected: drive 0 inside the machine and drives 1 to 3 on the 23-pin plug at the back.
 
 ```mermaid
-flowchart LR
+flowchart TB
     CPU["68000"]
     CIAB["CIA-B port B $BFD100<br/>motor, select, side,<br/>direction, step"]
     CIAA["CIA-A port A $BFE001<br/>ready, track 0,<br/>write protect, change"]

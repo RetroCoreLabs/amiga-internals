@@ -43,4 +43,5 @@ Then name the boxes: `class CPU,M68 cpu`.
 - No theme line (`%%{init}%%`) in a diagram. The site and GitHub choose light or dark by themselves.
 - A diagram with one colour only says nothing with it. That is fine; do not add colours for decoration.
 - The site shows the text colours of the `classDef` lines only because of `src/docs/js/mermaid-init.js`. Without it the site tool puts its own text colour in every box.
+- A wide diagram is shrunk to the width of the page, and its text with it. If the text comes out smaller than the text of the page, let the diagram run from top to bottom (`flowchart TB`).
 - Look at the page in the light and in the dark setting before sending the change.

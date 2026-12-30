@@ -5,7 +5,7 @@ Paula has four sound channels, numbered 0 to 3. Each channel plays 8-bit signed 
 "HRM" is the Amiga Hardware Reference Manual, "TRM" the A500/A2000 Technical Reference Manual. Sources are listed at the end.
 
 ```mermaid
-flowchart LR
+flowchart TB
     RAM["Sample data in chip memory"] -->|"one word per channel per screen line"| AG["Agnus: pointer and DMA"]
     AG --> P["Paula: 4 channels, period, volume, converter"]
     CPU["68000 writes AUDxDAT"] --> P
@@ -424,7 +424,7 @@ Source: HRM chapter 5, [Low-Pass Filter][c5-filter]; HRM appendix E, [Port Signa
 From the schematics #312511-03, sheet 4 of 8 (revision 6A/7), and #312511-02, sheet 4 of 9 (revision 5), in the [A500 system schematics][sch-a500]. The part numbers are those of the right side. The left side has the same values.
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Paula pin 30 or 31"] --> A["1. Always in:<br/>360 ohm and 0.1 uF<br/>corner 4,421 Hz"]
     A --> B["2. Switched:<br/>two 10K, 6800 pF, 3900 pF<br/>corner 3,091 Hz"]
     B --> C["3. Coupling:<br/>22 uF into 1,390 ohm<br/>5.1 Hz"]

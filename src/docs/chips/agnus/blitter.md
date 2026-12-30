@@ -160,7 +160,7 @@ Sources: HRM chapter 6, "DMA Channels" ([node011B](https://amigadev.grimore.org/
 HRM gives the order: masking, shifting, logic function, fill, zero flag.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Source A word] --> M[First and last word masks]
     M --> SA[Shift by ASH]
     B[Source B word] --> SB[Shift by BSH]

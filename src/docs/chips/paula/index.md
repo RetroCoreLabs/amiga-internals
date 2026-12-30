@@ -370,7 +370,7 @@ Besides the manual there are three good sources for this part:
 ### The way of a word
 
 ```mermaid
-flowchart LR
+flowchart TB
     DR["Drive"]
     SEP["Bit clock from the pulses<br/>2 or 4 microseconds"]
     SH["16-bit shift register"]

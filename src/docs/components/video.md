@@ -5,7 +5,7 @@ This page follows the picture from a colour number inside Denise to the plug for
 "HRM" is the Amiga Hardware Reference Manual, "TRM" the A500/A2000 Technical Reference Manual. Sources are listed at the end.
 
 ```mermaid
-flowchart LR
+flowchart TB
     BP["Bitplanes and sprites: colour number 0-31"] --> CT["32 colour registers: 12 bits each"]
     CT --> MODE["HAM or half-bright change, if on"]
     MODE --> DAC["Resistor ladder: 4 bits to a voltage, three times"]

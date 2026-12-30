@@ -290,7 +290,7 @@ The dot rate follows HIRES and SHRES in BPLCON0. After the shift registers, the 
 The time from the first fetch to the first dot on the screen is fixed. The manual gives it as the difference between the display window start and the data fetch start: 4.5 colour clocks. With the horizontal window start `$81` in low resolution dots, half of that is `$40.5` colour clocks; the normal fetch start `$38` is 8.5 colour clocks before it in low resolution (8 for one fetch group, 0.5 for the rest), and `$3C` is 4.5 before it in high resolution. Source: HRM chapter 3, "Telling the System How to Fetch and Display Data".
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Agnus writes BPLxDAT and SPRxDATA/B] --> B[Shift registers, one bit per dot]
     B --> C[Scroll delay BPLCON1]
     C --> D[Priority and collision logic]
