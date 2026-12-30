@@ -3,7 +3,12 @@ writing or checking the files. Only the standard library is used.
 
 Every picture has its own light background, so it reads the same on the light and the dark page. Text is
 at least 13 units high and at least 4.5:1 against what is behind it.
+
+The master copy of this file is tools/figures/svg_figure.py in the repo-standards repository of
+RetroCore Labs. A repository that draws pictures has an exact copy beside its own drawing script:
+change the master first, then copy it.
 """
+import math
 import os
 import sys
 from html import escape
@@ -95,6 +100,119 @@ class Figure:
 
     def svg(self):
         return "\n".join(self.parts) + "\n</svg>\n"
+
+
+def tall(lines, size=14):
+    """The lowest height a card with this many lines may have."""
+    return 55 + (max(lines, 1) - 1) * (size + 7) + 14
+
+
+def step(f, x, y, w, h, colour, lines, n=None, size=14.5):
+    """A plain box with lines of text in its middle, for a step or a state; n is its number."""
+    f.rect(x, y, w, h, colour, shadow=True)
+    first = y + h / 2 - (len(lines) - 1) * (size + 5) / 2 + size * 0.36
+    for i, line in enumerate(lines):
+        f.text(x + w / 2, round(first + i * (size + 5), 1), line, size, anchor="middle", weight=600 if i == 0 else 400)
+    if n is not None:
+        f.number(x, y, n, colour)
+
+
+def ask(f, x, y, w, h, lines, size=14.5):
+    """A question: an orange box with pointed ends."""
+    light, strong = COLOURS["orange"]
+    f.parts.append(f'<path d="M{x} {y + h / 2}L{x + 22} {y}H{x + w - 22}L{x + w} {y + h / 2}L{x + w - 22} {y + h}H{x + 22}z" '
+                   f'fill="{light}" stroke="{strong}" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>')
+    first = y + h / 2 - (len(lines) - 1) * (size + 5) / 2 + size * 0.36
+    for i, line in enumerate(lines):
+        f.text(x + w / 2, round(first + i * (size + 5), 1), line, size, anchor="middle", weight=600)
+
+
+def pins(f, x, y, w, h, colour):
+    """The pins of a chip, on the left and right side of a box."""
+    strong = COLOURS[colour][1]
+    count = int(h // 26)
+    gap = h / count
+    for i in range(count):
+        for px in (x - 9, x + w):
+            f.parts.append(f'<rect x="{px}" y="{y + gap * (i + 0.5) - 4:.1f}" width="9" height="8" rx="1.5" fill="{strong}" opacity="0.55"/>')
+
+
+def square(f, x, y, h, unit, levels, colour):
+    """A digital signal: one level, 0 or 1, for each unit of time."""
+    path = f"M{x} {y + (0 if levels[0] else h)}"
+    for i, level in enumerate(levels):
+        path += f"V{y + (0 if level else h)}H{x + unit * (i + 1):g}"
+    f.parts.append(f'<path d="{path}" fill="none" stroke="{COLOURS[colour][1]}" stroke-width="2.4" stroke-linejoin="round"/>')
+
+
+def board(name, title, description, hub, left, right, gap=46, side=258):
+    """The parts of a board round the chip that joins them.
+
+    hub is (colour, title, lines). A part is (colour, title, lines, links, down): links are (way, label, colour)
+    to the hub, where the way is seen from the part ("both", "in" to the hub, "out" of the hub); down is
+    (way, label) for a line to the next part under it, or None.
+    """
+    top = 72
+    heights = [sum(tall(len(p[2])) for p in part) + gap * (len(part) - 1) for part in (left, right)]
+    inner = max(heights)
+    f = Figure(name, 960, top + inner + 28, title, description)
+    hub_x, hub_w = 356, 248
+    pins(f, hub_x, top, hub_w, inner, hub[0])
+    f.card(hub_x, top, hub_w, inner, hub[0], hub[1])
+    first = top + 32 + (inner - 32) / 2 - (len(hub[2]) - 1) * 12 + 5
+    for i, line in enumerate(hub[2]):
+        f.text(hub_x + hub_w / 2, first + i * 24, line, 15.5, anchor="middle")
+    for part, x, high in ((left, 28, heights[0]), (right, 960 - 28 - side, heights[1])):
+        room = gap + (inner - high) / max(len(part) - 1, 1) if len(part) > 1 else 0
+        y = top
+        for colour, name_, lines, links, down in part:
+            h = tall(len(lines))
+            f.card(x, round(y, 1), side, h, colour, name_, lines, centre=True)
+            for i, (way, label, line_colour) in enumerate(links):
+                ly = round(y + h * (i + 1) / (len(links) + 1), 1)
+                near, far = (x + side, hub_x - 9) if x < hub_x else (x, hub_x + hub_w + 9)
+                sign = 1 if far > near else -1
+                start, end = (near, far - 4 * sign) if way == "in" else (far, near + 4 * sign)
+                if way == "both":
+                    start, end = near + 4 * sign, far - 4 * sign
+                f.arrow([(start, ly), (end, ly)], line_colour or colour, both=way == "both")
+                if label:
+                    f.text((near + far) / 2, ly + (17 if len(links) > 1 else -9), label, 13, COLOURS[line_colour or colour][1], 600, "middle")
+            if down:
+                way, label = down
+                a, b = round(y + h, 1), round(y + h + room, 1)
+                line = [(x + side / 2, a + (4 if way == "both" else 0)), (x + side / 2, b - 4)]
+                if way == "up":
+                    line = [(x + side / 2, b), (x + side / 2, a + 4)]
+                f.arrow(line, colour, both=way == "both")
+                if label:
+                    f.text(x + side / 2 + 12, (a + b) / 2 + 5, label, 13, COLOURS[colour][1], 600)
+            y += h + room
+    return f
+
+
+def wave(f, x, y, w, h, colour, turns, steps=0, width=2.4):
+    """A sound wave in the box x, y, w, h; with steps it is drawn as that many flat samples."""
+    points = []
+    count = steps or 80
+    for i in range(count + (0 if steps else 1)):
+        a = 2 * math.pi * turns * i / count
+        level = y + h / 2 - h / 2 * (0.75 * math.sin(a) + 0.25 * math.sin(3 * a))
+        points.append((x + w * i / count, level))
+        if steps:
+            points.append((x + w * (i + 1) / count, level))
+    path = "M" + "L".join(f"{px:.1f} {py:.1f}" for px, py in points)
+    f.parts.append(f'<path d="{path}" fill="none" stroke="{COLOURS[colour][1]}" stroke-width="{width}" stroke-linejoin="round"/>')
+
+
+def plug(f, x, y, colour, label, note):
+    """A round audio plug seen from the front."""
+    strong = COLOURS[colour][1]
+    f.parts.append(f'<circle cx="{x}" cy="{y}" r="30" fill="{COLOURS[colour][0]}" stroke="{strong}" stroke-width="2" filter="url(#sh)"/>'
+                   f'<circle cx="{x}" cy="{y}" r="19" fill="#FFFFFF" stroke="{strong}" stroke-width="5"/>'
+                   f'<circle cx="{x}" cy="{y}" r="6" fill="{strong}"/>')
+    f.text(x, y + 52, label, 15, strong, 700, "middle")
+    f.text(x, y + 71, note, 13.5, SOFT, 400, "middle")
 
 
 def run(figures, folder, script):
