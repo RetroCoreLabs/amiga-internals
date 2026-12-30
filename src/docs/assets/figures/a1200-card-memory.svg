@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">What each processor of the Amiga 1200 can reach</title>
+<desc id="d">The 68EC020 on the board reaches the first 16 MB: chip memory, a memory card, chips and Kickstart. The 68030 on the card reaches those and 4 GB in all. The 128 MB of the card lie from $44000000 to $4BFFFFFF, above 1 GB.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="558" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">What each processor of the Amiga 1200 can reach</text>
+<rect x="180" y="72" width="230" height="56" rx="3" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="295.0" y="105.0" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Kickstart, 512 KB</text>
+<text x="170" y="123" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="end" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$F80000</text>
+<rect x="180" y="128" width="230" height="92" rx="3" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="295.0" y="179.0" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">chips, IDE, cards</text>
+<text x="170" y="215" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="end" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$A00000</text>
+<rect x="180" y="220" width="230" height="138" rx="3" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="295.0" y="283.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">8 MB for fast memory</text>
+<text x="295.0" y="304.5" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">on a plain memory card</text>
+<text x="170" y="353" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="end" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$200000</text>
+<rect x="180" y="358" width="230" height="84" rx="3" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="295.0" y="405.0" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">2 MB chip memory</text>
+<text x="170" y="437" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="end" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$000000</text>
+<text x="295.0" y="466" font-size="15" fill="#1B2631" font-weight="700" text-anchor="middle">The first 16 MB</text>
+<rect x="640" y="72" width="290" height="370" rx="3" fill="#FFFFFF" stroke="#37474F" stroke-width="1.8"/>
+<rect x="640" y="176" width="290" height="92" rx="3" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="785.0" y="217" font-size="16" fill="#1B5E20" font-weight="700" text-anchor="middle">128 MB on the card</text>
+<text x="785.0" y="240" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the custom chips cannot reach it</text>
+<text x="630" y="190" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="end" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$4BFFFFFF</text>
+<text x="630" y="266" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="end" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">$44000000</text>
+<path d="M640 314H930" stroke="#B53D00" stroke-width="2.2" stroke-dasharray="7 5"/>
+<text x="785.0" y="336" font-size="14" fill="#B53D00" font-weight="600" text-anchor="middle">1 GB, $40000000</text>
+<rect x="640" y="418" width="290" height="24" rx="3" fill="#E0F7FA" stroke="#006978" stroke-width="1.8"/>
+<text x="785.0" y="435" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">the first 16 MB</text>
+<path d="M410 72L640 418M410 442H640" fill="none" stroke="#78909C" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="785.0" y="466" font-size="15" fill="#1B2631" font-weight="700" text-anchor="middle">All 4 GB, not to scale</text>
+<rect x="180" y="488" width="230" height="46" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<text x="295.0" y="516.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">68EC020: this only</text>
+<rect x="640" y="488" width="290" height="46" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<text x="785.0" y="516.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">68030 on the card: all of it</text>
+</svg>

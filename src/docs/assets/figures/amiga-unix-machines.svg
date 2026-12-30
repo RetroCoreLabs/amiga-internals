@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Which Amiga can run Amiga Unix</title>
+<desc id="d">Without a memory management unit there is no Unix: that rules out the Amiga 1200 and the Amiga 4000/030 as sold. A 68030 with floating point runs Commodore&#x27;s version on the SCSI of the Amiga 3000, the A2090 or the A2091, and otherwise only the new version. A 68040 or 68060 runs only the new version.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="558" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">Which Amiga can run Amiga Unix</text>
+<path d="M28 116.0L50 78H306L328 116.0L306 154H50z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="178.0" y="111.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Does the processor have</text>
+<text x="178.0" y="131.0" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">an MMU?</text>
+<path d="M328 116L612 116" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<text x="470" y="107" font-size="13.5" fill="#B71C1C" font-weight="600" text-anchor="middle">no</text>
+<rect x="616" y="72" width="316" height="90" rx="8" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M616 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#B71C1C"/>
+<text x="774.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">No Unix</text>
+<text x="774.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Amiga 1200 as sold</text>
+<text x="774.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Amiga 4000/030 as sold</text>
+<path d="M178 154L178 222" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="190" y="194" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">yes</text>
+<path d="M28 264.0L50 226H306L328 264.0L306 302H50z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="178.0" y="259.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Is it a 68030 with</text>
+<text x="178.0" y="279.0" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">floating point?</text>
+<path d="M328 264L612 264" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="470" y="255" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">no, a 68040 or 68060</text>
+<rect x="616" y="220" width="316" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M616 252V228a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V252z" fill="#006978"/>
+<text x="774.0" y="242" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Only the new version of 2026</text>
+<text x="774.0" y="275" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Amiga 1200 with a 68040 card:</text>
+<text x="774.0" y="296" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">tested in an emulator</text>
+<path d="M178 302L178 370" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="190" y="342" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">yes</text>
+<path d="M28 420.0L50 374H306L328 420.0L306 466H50z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="178.0" y="405.7" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Is the disk on an Amiga 3000&#x27;s</text>
+<text x="178.0" y="425.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">own SCSI, an A2090</text>
+<text x="178.0" y="444.7" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">or an A2091?</text>
+<path d="M328 420L612 420" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="470" y="411" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">no, IDE or an A4091</text>
+<rect x="616" y="368" width="316" height="111" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M616 400V376a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V400z" fill="#006978"/>
+<text x="774.0" y="390" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Only the new version of 2026</text>
+<text x="774.0" y="423" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Amiga 4000 with a full 68030 card,</text>
+<text x="774.0" y="444" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Amiga 1200 with a 68030 card</text>
+<text x="774.0" y="465" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">with memory below 1 GB</text>
+<path d="M178 466L178 494" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="190" y="484" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">yes</text>
+<rect x="28" y="498" width="300" height="44" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<text x="178.0" y="525.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Commodore&#x27;s 2.1, or the new one</text>
+<text x="352" y="525" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">Commodore&#x27;s version also runs on a 68020 with MMU and floating point.</text>
+</svg>

@@ -33,6 +33,8 @@ The Amiga 3000 SCSI controller, the processor's MMU and the FPU are not describe
 
 ## The new version of 2026, and which machines it adds
 
+![Without a memory management unit there is no Unix: that rules out the Amiga 1200 and the Amiga 4000/030 as sold. A 68030 with floating point runs Commodore's version on the SCSI of the Amiga 3000, the A2090 or the A2091, and otherwise only the new version. A 68040 or 68060 runs only the new version.](../assets/figures/amiga-unix-machines.svg)
+
 Everything else on this page is about Commodore's own version. In September 2026 a group of hobby programmers brought out a changed version, [amigaux.org](https://amigaux.org/). It has nothing to do with Commodore. It has a second kernel for the 68040 and 68060, and new drivers, among them one for the IDE port of the Amiga 1200 and Amiga 4000.
 
 | Machine | Commodore's 2.1 | The new version, 1.1 |

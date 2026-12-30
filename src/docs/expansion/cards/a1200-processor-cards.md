@@ -20,6 +20,8 @@ Sources: phase5, "Blizzard 1230-IV Turbo Board User's Manual", 1995, pages I and
 
 ## The Blizzard 1230 IV
 
+![The card joins the trapdoor slot of the Amiga 1200, a 68030 at 50 MHz with a socket for a 68882, one memory module of up to 128 MB, two jumpers, a battery clock and the connector for the SCSI kit.](../../assets/figures/blizzard-1230-iv.svg)
+
 | Part | What |
 |---|---|
 | Processor | 68030 with MMU, 50 MHz |
@@ -51,6 +53,8 @@ Source: amigaux.org, [Supported hardware](https://amigaux.org/hardware/).
 
 !!! info "Not in a document of the maker"
     The memory grows from a middle address in both directions, half of it below and half above. The middle is `$0E000000` for the 1230 II, `$1E000000` for the 1230 III, and `$48000000` for the 1230 IV. So 128 MB on a 1230 IV covers `$44000000` to `$4BFFFFFF`, all of it above 1 GB.
+
+![The 68EC020 on the board reaches the first 16 MB: chip memory, a memory card, chips and Kickstart. The 68030 on the card reaches those and 4 GB in all. The 128 MB of the card lie from $44000000 to $4BFFFFFF, above 1 GB.](../../assets/figures/a1200-card-memory.svg)
 
 **Not known:** proof of these addresses from a real card. The list of memory that the AmigaOS program `ShowConfig` prints would settle it.
 

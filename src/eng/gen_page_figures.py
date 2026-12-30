@@ -703,11 +703,127 @@ def sound_filter():
     return f
 
 
+def blizzard_1230():
+    return board("blizzard-1230-iv", "Blizzard 1230 IV", "The card joins the trapdoor slot of the Amiga 1200, a 68030 at 50 MHz with a socket for a 68882, "
+                 "one memory module of up to 128 MB, two jumpers, a battery clock and the connector for the SCSI kit.",
+                 ("teal", "The card", ["1995", "in place of the", "68EC020"]),
+                 [("grey", "Trapdoor slot", ["of the Amiga 1200, 150 pins"], [("both", None, None)], None),
+                  ("blue", "68030", ["50 MHz, with MMU"], [("both", None, None)], ("both", "same clock")),
+                  ("blue", "Socket for a 68882", ["floating point, 50 MHz"], [], None)],
+                 [("green", "One 72-pin SIMM", ["1 to 128 MB"], [("both", None, None)], None),
+                  ("orange", "Two jumpers", ["MAPROM and RAMSPEED"], [("in", None, None)], None),
+                  ("grey", "Clock", ["with a battery"], [("both", None, None)], None),
+                  ("purple", "SCSI kit, extra", ["and a second SIMM, 128 MB more"], [("both", None, None)], None)])
+
+
+def card_memory():
+    f = Figure("a1200-card-memory", 960, 560, "What each processor of the Amiga 1200 can reach",
+               "The 68EC020 on the board reaches the first 16 MB: chip memory, a memory card, chips and Kickstart. The 68030 on the card reaches those "
+               "and 4 GB in all. The 128 MB of the card lie from $44000000 to $4BFFFFFF, above 1 GB.")
+    x, w = 180, 230
+    for y, h, colour, lines, address in ((72, 56, "purple", ["Kickstart, 512 KB"], "$F80000"), (128, 92, "teal", ["chips, IDE, cards"], "$A00000"),
+                                         (220, 138, "green", ["8 MB for fast memory", "on a plain memory card"], "$200000"),
+                                         (358, 84, "green", ["2 MB chip memory"], "$000000")):
+        f.rect(x, y, w, h, colour, radius=3)
+        for i, line in enumerate(lines):
+            f.text(x + w / 2, y + h / 2 + 5 + (i - (len(lines) - 1) / 2) * 21, line, 14.5, anchor="middle", weight=600 if i == 0 else 400)
+        f.text(x - 10, y + h - 5, address, 13.5, SOFT, 400, "end", True)
+    f.text(x + w / 2, 466, "The first 16 MB", 15, INK, 700, "middle")
+
+    x2, w2 = 640, 290
+    f.rect(x2, 72, w2, 370, "grey", radius=3, fill="#FFFFFF")
+    f.rect(x2, 176, w2, 92, "green", radius=3)
+    f.text(x2 + w2 / 2, 217, "128 MB on the card", 16, COLOURS["green"][1], 700, "middle")
+    f.text(x2 + w2 / 2, 240, "the custom chips cannot reach it", 14, anchor="middle")
+    f.text(x2 - 10, 190, "$4BFFFFFF", 13.5, SOFT, 400, "end", True)
+    f.text(x2 - 10, 266, "$44000000", 13.5, SOFT, 400, "end", True)
+    f.parts.append(f'<path d="M{x2} 314H{x2 + w2}" stroke="{COLOURS["orange"][1]}" stroke-width="2.2" stroke-dasharray="7 5"/>')
+    f.text(x2 + w2 / 2, 336, "1 GB, $40000000", 14, COLOURS["orange"][1], 600, "middle")
+    f.rect(x2, 418, w2, 24, "teal", radius=3)
+    f.text(x2 + w2 / 2, 435, "the first 16 MB", 14, anchor="middle", weight=600)
+    f.parts.append(f'<path d="M{x + w} 72L{x2} 418M{x + w} 442H{x2}" fill="none" stroke="#78909C" stroke-width="1.4" stroke-dasharray="4 4"/>')
+    f.text(x2 + w2 / 2, 466, "All 4 GB, not to scale", 15, INK, 700, "middle")
+    step(f, x, 488, w, 46, "blue", ["68EC020: this only"])
+    step(f, x2, 488, w2, 46, "blue", ["68030 on the card: all of it"])
+    return f
+
+
+def resolutions():
+    f = Figure("resolutions", 960, 500, "Picture sizes, all drawn to the same scale",
+               "Left, the Amiga's own chips: 640 by 256, 640 by 480 and 1280 by 512 interlaced. Right, graphics cards: 800 by 600, 1024 by 768, "
+               "1152 by 864 interlaced, 1280 by 1024 and 1600 by 1200.")
+    floor, scale = 452, 0.3
+
+    def screen(x, width, height, colour, label, fill, right=False):
+        w, h = width * scale, height * scale
+        f.rect(x, round(floor - h, 1), round(w, 1), round(h, 1), colour, radius=3, fill=fill)
+        f.text(x + (w - 8 if right else 8), round(floor - h + 19, 1), label, 13.5, weight=600, anchor="end" if right else "start")
+    f.card(28, 92, 384, 111, "teal", "The Amiga's own chips", ["Amiga 1200 and 4000: 256 colours", "in each of these three sizes.", "i = interlaced, thin lines flicker"], centre=True)
+    screen(28, 1280, 512, "teal", "1280 \u00d7 512 i", "#E0F7FA", True)
+    screen(28, 640, 480, "teal", "640 \u00d7 480", "#B2EBF2")
+    screen(28, 640, 256, "teal", "640 \u00d7 256", "#80DEEA")
+    for width, height, label, fill in ((1600, 1200, "1600 \u00d7 1200, 256 colours: CyberVision 64", "#FCE4EC"), (1280, 1024, "1280 \u00d7 1024, 16 million: Picasso IV", "#F8D7E3"),
+                                       (1152, 864, "1152 \u00d7 864 i, 65,536: Picasso II", "#F8BBD0"), (1024, 768, "1024 \u00d7 768, 16 million: CyberVision 64", "#F5A9C3"),
+                                       (800, 600, "800 \u00d7 600, 16 million: Picasso II", "#F48FB1")):
+        screen(452, width, height, "magenta", label, fill)
+    f.text(220, 478, "on the board", 15, COLOURS["teal"][1], 700, "middle")
+    f.text(692, 478, "on a graphics card", 15, COLOURS["magenta"][1], 700, "middle")
+    return f
+
+
+def card_path():
+    f = Figure("graphics-card-path", 960, 420, "Two ways to the monitor",
+               "Workbench and programs that draw through AmigaOS go through the driver to the graphics card. Games that write to the custom chips "
+               "come out of the video plug, and that picture goes through the card too. A switch on the card gives one of the two to the monitor.")
+    f.card(28, 92, 196, 90, "blue", "Workbench", ["and programs that draw", "through AmigaOS"], centre=True)
+    f.card(28, 278, 196, 90, "blue", "Games and demos", ["that write to the", "custom chips"], centre=True)
+    f.card(272, 92, 176, 90, "purple", "Driver", ["Picasso96 or", "CyberGraphX"], centre=True)
+    f.card(272, 278, 176, 90, "teal", "Custom chips", ["and the normal", "video plug"], centre=True)
+    f.rect(496, 72, 262, 316, "grey", radius=12, shadow=True, fill="#FFFFFF")
+    f.text(627, 378, "The graphics card", 15, COLOURS["grey"][1], 700, "middle")
+    f.card(514, 92, 226, 90, "teal", "Video chip", ["with picture memory", "of its own"], centre=True)
+    f.parts.append(f'<circle cx="627" cy="256" r="30" fill="{COLOURS["orange"][0]}" stroke="{COLOURS["orange"][1]}" stroke-width="2" filter="url(#sh)"/>')
+    f.text(627, 261, "switch", 14, weight=700, anchor="middle")
+    f.arrow([(224, 137), (268, 137)], "blue")
+    f.arrow([(448, 137), (510, 137)], "purple")
+    f.arrow([(627, 182), (627, 222)], "teal")
+    f.arrow([(224, 323), (268, 323)], "blue")
+    f.arrow([(448, 323), (627, 323), (627, 290)], "teal", "pass-through", (560, 343))
+    f.arrow([(657, 256), (786, 256)], "magenta")
+    f.rect(790, 200, 142, 104, "magenta", radius=10, shadow=True)
+    f.rect(802, 212, 118, 80, "magenta", radius=5, fill="#FFFFFF")
+    f.text(861, 257, "Monitor", 16, COLOURS["magenta"][1], 700, "middle")
+    f.parts.append(f'<path d="M846 304V322M876 304V322M828 324H894" stroke="{COLOURS["magenta"][1]}" stroke-width="4" stroke-linecap="round"/>')
+    return f
+
+
+def unix_machines():
+    f = Figure("amiga-unix-machines", 960, 560, "Which Amiga can run Amiga Unix",
+               "Without a memory management unit there is no Unix: that rules out the Amiga 1200 and the Amiga 4000/030 as sold. A 68030 with floating point runs "
+               "Commodore's version on the SCSI of the Amiga 3000, the A2090 or the A2091, and otherwise only the new version. A 68040 or 68060 runs only the new version.")
+    ask(f, 28, 78, 300, 76, ["Does the processor have", "an MMU?"])
+    f.arrow([(328, 116), (612, 116)], "red", "no", (470, 107))
+    f.card(616, 72, 316, 90, "red", "No Unix", ["Amiga 1200 as sold", "Amiga 4000/030 as sold"], centre=True)
+    f.arrow([(178, 154), (178, 222)], "orange", "yes", (190, 194), anchor="start")
+    ask(f, 28, 226, 300, 76, ["Is it a 68030 with", "floating point?"])
+    f.arrow([(328, 264), (612, 264)], "orange", "no, a 68040 or 68060", (470, 255))
+    f.card(616, 220, 316, 90, "teal", "Only the new version of 2026", ["Amiga 1200 with a 68040 card:", "tested in an emulator"], centre=True)
+    f.arrow([(178, 302), (178, 370)], "orange", "yes", (190, 342), anchor="start")
+    ask(f, 28, 374, 300, 92, ["Is the disk on an Amiga 3000's", "own SCSI, an A2090", "or an A2091?"])
+    f.arrow([(328, 420), (612, 420)], "orange", "no, IDE or an A4091", (470, 411))
+    f.card(616, 368, 316, 111, "teal", "Only the new version of 2026", ["Amiga 4000 with a full 68030 card,", "Amiga 1200 with a 68030 card", "with memory below 1 GB"], centre=True)
+    f.arrow([(178, 466), (178, 494)], "orange", "yes", (190, 484), anchor="start")
+    step(f, 28, 498, 300, 44, "green", ["Commodore's 2.1, or the new one"])
+    f.text(352, 525, "Commodore's version also runs on a 68020 with MMU and floating point.", 13.5, SOFT)
+    return f
+
+
 FIGURES = [site_map, blitter_path, denise_path, sprite_flow, paula_disk, clock_tree,
            floppy_path, interrupt_path, slot_choice, reset_kinds, sound_path, sound_states,
            sound_filter, video_path, autoconfig_flow, blizzard_board, cyberstorm_board, powerup_board,
            powerup_interrupts, rigid_disk, a1222_board, x1000_board, amigaone_board, pegasos_board,
-           powerpc_kinds, sam440_board, sam460_board, boot_order]
+           powerpc_kinds, sam440_board, sam460_board, boot_order,
+           blizzard_1230, card_memory, resolutions, card_path, unix_machines]
 
 
 if __name__ == "__main__":

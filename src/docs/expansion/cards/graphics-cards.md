@@ -4,6 +4,8 @@ This page answers two questions: how sharp a picture the Amiga's own chips can m
 
 ## What the Amiga's own chips can do
 
+![Left, the Amiga's own chips: 640 by 256, 640 by 480 and 1280 by 512 interlaced. Right, graphics cards: 800 by 600, 1024 by 768, 1152 by 864 interlaced, 1280 by 1024 and 1600 by 1200.](../../assets/figures/resolutions.svg)
+
 | Mode | Dots | Colours, ECS | Colours, AGA | Monitor |
 |---|---|---|---|---|
 | High resolution, PAL | 640 × 256, or 640 × 512 interlaced | 16 | 256 | any |
@@ -19,6 +21,8 @@ So the sharpest picture of a normal Amiga 1200 or Amiga 4000 is **1280 × 512 in
 Sources: [ECS](../../chipsets/ecs.md), "New display modes"; [AGA](../../chipsets/aga.md), the tables of planes for each resolution; [Video output](../../components/video.md) for interlace.
 
 ## What a graphics card does
+
+![Workbench and programs that draw through AmigaOS go through the driver to the graphics card. Games that write to the custom chips come out of the video plug, and that picture goes through the card too. A switch on the card gives one of the two to the monitor.](../../assets/figures/graphics-card-path.svg)
 
 A graphics card has its own picture memory and its own video chip, usually one made for PCs. The custom chips have no part in it. A driver sends AmigaOS's drawing to the card. The two driver systems most cards have are Picasso96 and CyberGraphX.
 
