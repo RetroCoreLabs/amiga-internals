@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">How the Amiga reaches a floppy drive</title>
+<desc id="d">The processor drives motor, side and step through CIA-B port B. The drive answers through CIA-A port A and the FLAG pin of CIA-B. The bits of the track go between the drive and Paula, and Agnus moves them to and from chip memory.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="598" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">How the Amiga reaches a floppy drive</text>
+<rect x="28" y="226" width="170" height="128" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 258V234a8 8 0 0 1 8 -8H190a8 8 0 0 1 8 8V258z" fill="#0D47A1"/>
+<text x="113.0" y="248" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">68000</text>
+<text x="113.0" y="281" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">gives the orders,</text>
+<text x="113.0" y="302" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">looks at the answers,</text>
+<text x="113.0" y="323" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">unpacks the track</text>
+<rect x="270" y="72" width="260" height="122" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M270 104V80a8 8 0 0 1 8 -8H522a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="400.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">CIA-B port B, $BFD100</text>
+<text x="400.0" y="127.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">motor, select, side,</text>
+<text x="400.0" y="148.5" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">direction, step</text>
+<rect x="270" y="226" width="260" height="100" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M270 258V234a8 8 0 0 1 8 -8H522a8 8 0 0 1 8 8V258z" fill="#006978"/>
+<text x="400.0" y="248" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">CIA-A port A, $BFE001</text>
+<text x="400.0" y="281" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">ready, track 0,</text>
+<text x="400.0" y="302" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">write protect, disk change</text>
+<rect x="270" y="356" width="260" height="80" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M270 388V364a8 8 0 0 1 8 -8H522a8 8 0 0 1 8 8V388z" fill="#006978"/>
+<text x="400.0" y="378" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">CIA-B, FLAG pin</text>
+<text x="400.0" y="411" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">index pulse, once a turn</text>
+<path d="M113 226L113 133L266 133" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="190" y="124" font-size="13.5" fill="#0D47A1" font-weight="600" text-anchor="middle">orders</text>
+<path d="M270 276L202 276" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="236" y="266" font-size="13" fill="#006978" font-weight="600" text-anchor="middle">answers</text>
+<path d="M270 396L113 396L113 358" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="190" y="387" font-size="13" fill="#006978" font-weight="600" text-anchor="middle">interrupt</text>
+<rect x="620" y="72" width="312" height="364" rx="14" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M620 104V86a14 14 0 0 1 14 -14H918a14 14 0 0 1 14 14V104z" fill="#6A1B9A"/>
+<text x="776" y="94" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">Drive 0 to 3</text>
+<circle cx="776" cy="258" r="128" fill="#4A4458" filter="url(#sh)"/>
+<circle cx="776" cy="258" r="56" fill="none" stroke="#8E86A3" stroke-width="1.2"/>
+<circle cx="776" cy="258" r="66" fill="none" stroke="#8E86A3" stroke-width="1.2"/>
+<circle cx="776" cy="258" r="76" fill="none" stroke="#8E86A3" stroke-width="1.2"/>
+<circle cx="776" cy="258" r="86" fill="none" stroke="#8E86A3" stroke-width="1.2"/>
+<circle cx="776" cy="258" r="96" fill="none" stroke="#8E86A3" stroke-width="1.2"/>
+<circle cx="776" cy="258" r="106" fill="none" stroke="#8E86A3" stroke-width="1.2"/>
+<circle cx="776" cy="258" r="116" fill="none" stroke="#8E86A3" stroke-width="1.2"/>
+<circle cx="776" cy="258" r="106" fill="none" stroke="#FFB300" stroke-width="4"/><circle cx="776" cy="258" r="40" fill="#CFD8DC" stroke="#1B2631" stroke-width="1.5"/><rect x="768" y="250" width="16" height="16" rx="2" fill="#1B2631"/><rect x="792" y="266" width="7" height="16" rx="2" fill="#1B2631"/>
+<rect x="768" y="352" width="16" height="66" rx="3" fill="#90A4AE" stroke="#1B2631" stroke-width="1.2"/><rect x="762" y="352" width="28" height="22" rx="4" fill="#FFB300" stroke="#1B2631" stroke-width="1.5"/>
+<text x="752" y="420" font-size="13.5" fill="#1B2631" font-weight="600" text-anchor="end">the head</text>
+<path d="M530 133L616 133" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M620 276L534 276" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<path d="M620 396L534 396" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<rect x="620" y="494" width="312" height="82" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M620 526V502a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V526z" fill="#006978"/>
+<text x="776.0" y="516" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Paula</text>
+<text x="776.0" y="549.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">DSKLEN  DSKBYTR  DSKSYNC  ADKCON</text>
+<path d="M740 436L740 490" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<text x="730" y="468" font-size="13.5" fill="#6A1B9A" font-weight="600" text-anchor="end">read bits</text>
+<path d="M812 494L812 440" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="822" y="468" font-size="13.5" fill="#006978" font-weight="600" text-anchor="start">write bits</text>
+<rect x="270" y="494" width="260" height="82" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M270 526V502a8 8 0 0 1 8 -8H522a8 8 0 0 1 8 8V526z" fill="#006978"/>
+<text x="400.0" y="516" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Agnus</text>
+<text x="400.0" y="549" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">DSKPT, memory access</text>
+<path d="M534 535L616 535" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)" marker-start="url(#a-teal)"/>
+<text x="575" y="525" font-size="13.5" fill="#006978" font-weight="600" text-anchor="middle">words</text>
+<rect x="28" y="494" width="170" height="82" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 526V502a8 8 0 0 1 8 -8H190a8 8 0 0 1 8 8V526z" fill="#1B5E20"/>
+<text x="113.0" y="516" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Chip memory</text>
+<text x="113.0" y="549" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the raw track</text>
+<path d="M202 535L266 535" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)" marker-start="url(#a-green)"/>
+</svg>

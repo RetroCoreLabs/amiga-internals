@@ -159,25 +159,7 @@ Sources: HRM chapter 6, "DMA Channels" ([node011B](https://amigadev.grimore.org/
 
 HRM gives the order: masking, shifting, logic function, fill, zero flag.
 
-```mermaid
-flowchart TB
-    A[Source A word] --> M[First and last word masks]
-    M --> SA[Shift by ASH]
-    B[Source B word] --> SB[Shift by BSH]
-    C[Source C word] --> LF[Logic function LF7-0]
-    SA --> LF
-    SB --> LF
-    LF --> F[Fill]
-    F --> Z[Zero flag]
-    F --> D[Destination D word]
-
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
-    class A,B,C,D mem
-    class M,SA,SB,LF,F chip
-    class Z act
-```
+![Source A passes the first and last word masks and a shift, source B a shift, source C nothing. The logic function joins the three. The result passes the fill step, sets the zero flag and goes to destination D.](../../assets/figures/blitter-path.svg)
 
 Source: HRM chapter 6, "Blitter Key Points" ([node012D](https://amigadev.grimore.org/Hardware_Manual_guide/node012d.html)) and "Blitter Block Diagram" ([node012C](https://amigadev.grimore.org/Hardware_Manual_guide/node012c.html)).
 

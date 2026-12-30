@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Autoconfig, one card after the other</title>
+<desc id="d">After a reset the first card in the chain answers at $E80000. Kickstart reads what it is and gives it an address, or tells it to keep quiet. The card then lets the next one in the chain answer.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="578" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">Autoconfig, one card after the other</text>
+<rect x="40" y="72" width="262" height="64" rx="8" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<text x="171.0" y="99.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Reset</text>
+<text x="171.0" y="119.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">no card is configured</text>
+<circle cx="40" cy="72" r="14" fill="#B71C1C"/>
+<text x="40" y="77" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<rect x="355" y="72" width="262" height="64" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="486.0" y="99.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Card with /CFGIN low</text>
+<text x="486.0" y="119.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">answers at $E80000</text>
+<circle cx="355" cy="72" r="14" fill="#37474F"/>
+<text x="355" y="77" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<rect x="670" y="72" width="262" height="64" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<text x="801.0" y="99.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Kickstart reads</text>
+<text x="801.0" y="119.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">registers 00 to 3C</text>
+<circle cx="670" cy="72" r="14" fill="#0D47A1"/>
+<text x="670" y="77" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<path d="M302 104L351 104" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<path d="M617 104L666 104" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M355 211.0L377 184H595L617 211.0L595 238H377z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="486.0" y="216.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Room for the card?</text>
+<path d="M801 136L801 160L486 160L486 180" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<path d="M355 211L171 211L171 280" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="181" y="250" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">yes</text>
+<path d="M617 211L801 211L801 280" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="811" y="250" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">no</text>
+<rect x="40" y="284" width="262" height="64" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<text x="171.0" y="311.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Kickstart writes the address</text>
+<text x="171.0" y="331.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">to 4A, then to 48</text>
+<circle cx="40" cy="284" r="14" fill="#0D47A1"/>
+<text x="40" y="289" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<rect x="670" y="284" width="262" height="64" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<text x="801.0" y="311.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Kickstart writes any value</text>
+<text x="801.0" y="331.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">to 4C: &quot;shut up&quot;</text>
+<circle cx="670" cy="284" r="14" fill="#0D47A1"/>
+<text x="670" y="289" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<rect x="40" y="392" width="262" height="64" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="171.0" y="419.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Card answers at its new</text>
+<text x="171.0" y="439.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">address, /CFGOUT low</text>
+<circle cx="40" cy="392" r="14" fill="#37474F"/>
+<text x="40" y="397" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<rect x="670" y="392" width="262" height="64" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="801.0" y="419.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Card answers nowhere,</text>
+<text x="801.0" y="439.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">/CFGOUT low</text>
+<circle cx="670" cy="392" r="14" fill="#37474F"/>
+<text x="670" y="397" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<path d="M171 348L171 388" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<path d="M801 348L801 388" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<rect x="355" y="490" width="262" height="64" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="486.0" y="517.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">The next card in the chain</text>
+<text x="486.0" y="537.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">answers at $E80000</text>
+<circle cx="355" cy="490" r="14" fill="#37474F"/>
+<text x="355" y="495" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<path d="M171 456L171 522L351 522" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M801 456L801 522L621 522" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<rect x="340" y="306" width="80" height="104" rx="8" fill="#FFFFFF" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="380" y="338" font-size="14" fill="#1B2631" font-weight="700" text-anchor="middle">Card 1</text>
+<rect x="354" y="350" width="52" height="26" rx="3" fill="#006978"/>
+<rect x="350" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="358" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="366" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="374" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="382" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="390" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="398" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="406" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="446" y="306" width="80" height="104" rx="8" fill="#FFFFFF" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="486" y="338" font-size="14" fill="#1B2631" font-weight="700" text-anchor="middle">Card 2</text>
+<rect x="460" y="350" width="52" height="26" rx="3" fill="#006978"/>
+<rect x="456" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="464" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="472" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="480" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="488" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="496" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="504" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="512" y="410" width="5" height="8" fill="#B08D2E"/>
+<path d="M420 392L443 392" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<rect x="552" y="306" width="80" height="104" rx="8" fill="#FFFFFF" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="592" y="338" font-size="14" fill="#1B2631" font-weight="700" text-anchor="middle">Card 3</text>
+<rect x="566" y="350" width="52" height="26" rx="3" fill="#006978"/>
+<rect x="562" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="570" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="578" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="586" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="594" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="602" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="610" y="410" width="5" height="8" fill="#B08D2E"/>
+<rect x="618" y="410" width="5" height="8" fill="#B08D2E"/>
+<path d="M526 392L549 392" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<text x="486" y="440" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="middle">/CFGOUT of one card is</text>
+<text x="486" y="458" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="middle">/CFGIN of the next</text>
+</svg>

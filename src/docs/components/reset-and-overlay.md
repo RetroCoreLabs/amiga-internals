@@ -48,32 +48,7 @@ The start address in the ROM decides where the ROM program runs after the first 
 
 ## The kinds of reset
 
-```mermaid
-flowchart TD
-    P["Power-on<br/>reset line low about 1 second"]
-    K["Keyboard reset<br/>Ctrl + both Amiga keys"]
-    I["68000 RESET instruction<br/>reset line low about 17 microseconds"]
-    L["Reset line of the board<br/>RST"]
-    C["68000 restarts<br/>reads $000000 and $000004"]
-    D["CIAs, custom chips, drives,<br/>expansion cards go to reset state"]
-    O["OVL reads high<br/>ROM at address zero"]
-
-    P --> L
-    K --> L
-    I --> D
-    L --> C
-    L --> D
-    D --> O
-
-    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    class P,K,I,L stop
-    class C cpu
-    class D chip
-    class O disk
-```
+![Power-on and the keyboard pull the reset line of the board, which restarts the 68000 and resets the chips. The RESET instruction resets only the chips, drives and cards. Then OVL reads high and the ROM is at address zero.](../assets/figures/reset-kinds.svg)
 
 The reset line of the board is one wire shared by the 68000 reset pin, the reset pins of Agnus (pin RES* or RST*), Paula (RES*) and both 8520s (RES), the expansion connector (pin 53, RST) and, buffered, the outside connectors. The 68000 can both be reset by it and drive it. Source: Amiga Hardware Reference Manual, Appendix J pin lists ([Agnus](https://amigadev.grimore.org/Hardware_Manual_guide/node023b.html), [Paula](https://amigadev.grimore.org/Hardware_Manual_guide/node023d.html)), Appendix E, expansion connector ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node00fe.html)); A500/A2000 Technical Reference Manual, section 3.4, "System Reset".
 

@@ -23,35 +23,7 @@ The control registers, interrupts, start-up order and PCI bridge are the same as
 
 ## Block diagram
 
-```mermaid
-flowchart LR
-    SLOT["200-pin processor slot<br/>of the Amiga"]
-    LOG["Card logic<br/>$F60000"]
-    PPC["PowerPC 604e<br/>150 to 233 MHz"]
-    M68["68040 or 68060"]
-    RAM["4 x 72-pin SIMM<br/>up to 128 MB, 64 bits"]
-    ROM["Flash ROM<br/>128 KB, $F00000"]
-    SCSI["53C770<br/>Ultra Wide SCSI, $F40000"]
-    SLOT2["120-pin slot<br/>CyberVision PPC, G-REX 4000"]
-    SLOT <--> LOG
-    PPC <--> LOG
-    M68 <--> LOG
-    LOG <--> RAM
-    LOG --> ROM
-    LOG <--> SCSI
-    LOG <--> SLOT2
-
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    class SLOT,SLOT2 bus
-    class LOG chip
-    class PPC,M68 cpu
-    class RAM mem
-    class ROM,SCSI disk
-```
+![The card logic joins the processor slot of the Amiga, the PowerPC 604e, the 68k processor, the memory, the flash ROM, the SCSI chip and the slot for a graphics card.](../../assets/figures/cyberstorm-ppc.svg)
 
 ## Memory map
 

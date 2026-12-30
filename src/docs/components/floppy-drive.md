@@ -4,32 +4,7 @@ How the Amiga reaches its floppy drives. The drive itself is simple: it turns th
 
 Up to four drives can be connected: drive 0 inside the machine and drives 1 to 3 on the 23-pin plug at the back.
 
-```mermaid
-flowchart TB
-    CPU["68000"]
-    CIAB["CIA-B port B $BFD100<br/>motor, select, side,<br/>direction, step"]
-    CIAA["CIA-A port A $BFE001<br/>ready, track 0,<br/>write protect, change"]
-    FLAG["CIA-B FLAG pin<br/>index pulse"]
-    PAULA["Paula<br/>DSKLEN DSKBYTR DSKSYNC<br/>ADKCON"]
-    AGNUS["Agnus<br/>DSKPT, memory access"]
-    RAM["Chip memory"]
-    DRIVE["Drive 0 to 3"]
-    CPU --> CIAB --> DRIVE
-    DRIVE --> CIAA --> CPU
-    DRIVE --> FLAG --> CPU
-    DRIVE -- "read bits" --> PAULA
-    PAULA -- "write bits" --> DRIVE
-    PAULA <--> AGNUS <--> RAM
-
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    class CPU cpu
-    class CIAB,CIAA,FLAG,PAULA,AGNUS chip
-    class RAM mem
-    class DRIVE disk
-```
+![The processor drives motor, side and step through CIA-B port B. The drive answers through CIA-A port A and the FLAG pin of CIA-B. The bits of the track go between the drive and Paula, and Agnus moves them to and from chip memory.](../assets/figures/floppy-path.svg)
 
 ## Registers used
 

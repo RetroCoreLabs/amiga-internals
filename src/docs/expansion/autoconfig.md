@@ -28,27 +28,7 @@ Each slot has its own input `/CFGINn` and its own output `/CFGOUTn`. The output 
 
 So the order of configuration is the slot order, starting at the slot nearest the start of the chain.
 
-```mermaid
-flowchart TD
-    R["Reset: every card not configured"] --> A["Card with /CFGIN low answers at $E80000"]
-    A --> B["Kickstart reads registers 00 to 3C"]
-    B --> C{"Room for the card?"}
-    C -- yes --> D["Kickstart writes the address to 4A, then 48"]
-    C -- no --> E["Kickstart writes any value to 4C (shut up)"]
-    D --> F["Card answers at its new address and pulls /CFGOUT low"]
-    E --> G["Card answers nowhere and pulls /CFGOUT low"]
-    F --> H["Next card in the chain answers at $E80000"]
-    G --> H
-
-    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
-    class R,E stop
-    class A,F,G,H bus
-    class B,D cpu
-    class C act
-```
+![After a reset the first card in the chain answers at $E80000. Kickstart reads what it is and gives it an address, or tells it to keep quiet. The card then lets the next one in the chain answer.](../assets/figures/autoconfig-flow.svg)
 
 Sources: Amiga Hardware Reference Manual, appendix K, [The Autoconfig Mechanism](https://amigadev.grimore.org/Hardware_Manual_guide/node02c7.html), [Zorro II Slot Control Signals](https://amigadev.grimore.org/Hardware_Manual_guide/node02a0.html), [Reset and Early Startup Operation](https://amigadev.grimore.org/Hardware_Manual_guide/node0171.html).
 

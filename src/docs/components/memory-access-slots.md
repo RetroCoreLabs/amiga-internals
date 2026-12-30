@@ -42,29 +42,7 @@ From the highest rank to the lowest (HRM chapter 6, same page):
 
 Paula asks for the disk and sound slots over the DMAL line (TRM section 6, table 6-1). A fixed slot that its owner does not need on this line is free for the ranks below. The disk slots are used only while a disk transfer has a word to move, a sound slot only when that channel asks for a word, a sprite slot only when that sprite has a line to fetch.
 
-```mermaid
-flowchart TD
-    S[A slot begins] --> F{Refresh, disk, sound,<br>sprite or bitplane<br>wants it?}
-    F -- yes --> FX[That fetch gets the slot]
-    F -- no --> C{Copper wants it?}
-    C -- yes --> CX[Copper gets the slot]
-    C -- no --> B{Blitter wants it?}
-    B -- yes --> N{Processor has waited<br>3 slots and BLTPRI = 0?}
-    N -- no --> BX[Blitter gets the slot]
-    N -- yes --> PX[Processor gets the slot]
-    B -- no --> PX
-
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    class S bus
-    class F,C,B,N act
-    class FX mem
-    class CX,BX chip
-    class PX cpu
-```
+![Refresh, disk, sound, sprites and bitplanes come first, then the copper, then the blitter, unless the processor has waited three slots and BLTPRI is 0, and last the processor.](../assets/figures/slot-choice.svg)
 
 ## The fixed slots, as the manual's chart numbers them
 

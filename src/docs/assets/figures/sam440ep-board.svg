@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" width="960" height="650" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Sam440ep</title>
+<desc id="d">The 440EP processor holds memory control, PCI, serial, USB 1.1 and network. A PCI bridge carries the slower devices.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="648" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">Sam440ep</text>
+<rect x="347" y="81.1" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="81.1" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="107.3" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="107.3" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="133.5" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="133.5" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="159.7" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="159.7" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="185.9" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="185.9" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="212.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="212.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="238.2" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="238.2" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="264.4" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="264.4" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="290.6" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="290.6" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="316.8" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="316.8" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="343.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="343.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="369.2" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="369.2" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="395.4" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="395.4" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="421.6" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="421.6" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="447.8" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="447.8" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="474.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="474.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="500.1" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="500.1" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="526.3" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="526.3" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="552.5" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="552.5" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="578.7" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="578.7" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="604.9" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="604.9" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="356" y="72" width="248" height="550" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M356 104V80a8 8 0 0 1 8 -8H596a8 8 0 0 1 8 8V104z" fill="#0D47A1"/>
+<text x="480.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">AMCC 440EP</text>
+<text x="480.0" y="320.0" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle">the processor</text>
+<text x="480.0" y="344.0" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle"></text>
+<text x="480.0" y="368.0" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle">memory control</text>
+<text x="480.0" y="392.0" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle">PCI, UART</text>
+<text x="480.0" y="416.0" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle">USB 1.1, network</text>
+<rect x="28" y="72" width="258" height="69" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 104V80a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V104z" fill="#1B5E20"/>
+<text x="157.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">DDR memory</text>
+<text x="157.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">512 MB, 32 bits wide</text>
+<path d="M290 106.5L343 106.5" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)" marker-start="url(#a-green)"/>
+<rect x="28" y="232.3" width="258" height="69" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 264.3V240.3a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V264.3z" fill="#6A1B9A"/>
+<text x="157.0" y="254.3" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Flash ROM, 512 KB</text>
+<text x="157.0" y="287.3" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">U-Boot</text>
+<path d="M290 266.8L343 266.8" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)" marker-start="url(#a-purple)"/>
+<rect x="28" y="392.7" width="258" height="69" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 424.7V400.7a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V424.7z" fill="#006978"/>
+<text x="157.0" y="414.7" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Lattice LFXP6C</text>
+<text x="157.0" y="447.7" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">programmable chip</text>
+<path d="M290 427.2L343 427.2" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)" marker-start="url(#a-teal)"/>
+<rect x="28" y="553.0" width="258" height="69" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 585.0V561.0a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V585.0z" fill="#006978"/>
+<text x="157.0" y="575.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Clock M41ST84W</text>
+<text x="157.0" y="608.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">and two settings memories</text>
+<path d="M290 587.5L343 587.5" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)" marker-start="url(#a-teal)"/>
+<rect x="674" y="72" width="258" height="69" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#AD1457"/>
+<text x="803.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Two LAN8700</text>
+<text x="803.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">network ports</text>
+<path d="M670 106.5L617 106.5" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)" marker-start="url(#a-magenta)"/>
+<rect x="674" y="187.0" width="258" height="69" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 219.0V195.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V219.0z" fill="#AD1457"/>
+<text x="803.0" y="209.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Radeon M9</text>
+<text x="803.0" y="242.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">66 MHz PCI</text>
+<path d="M670 221.5L617 221.5" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)" marker-start="url(#a-magenta)"/>
+<rect x="674" y="302.0" width="258" height="69" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 334.0V310.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V334.0z" fill="#6A1B9A"/>
+<text x="803.0" y="324.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">SiI3114, four SATA</text>
+<text x="803.0" y="357.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">66 MHz PCI</text>
+<path d="M670 336.5L617 336.5" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)" marker-start="url(#a-purple)"/>
+<rect x="674" y="417.0" width="258" height="69" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 449.0V425.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V449.0z" fill="#37474F"/>
+<text x="803.0" y="439.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Pericom PI7C8150</text>
+<text x="803.0" y="472.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">PCI to PCI bridge</text>
+<path d="M670 451.5L617 451.5" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)" marker-start="url(#a-grey)"/>
+<path d="M803.0 490.0L803.0 528.0" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)" marker-start="url(#a-grey)"/>
+<rect x="674" y="532.0" width="258" height="90" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 564.0V540.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V564.0z" fill="#37474F"/>
+<text x="803.0" y="554.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">33 MHz PCI</text>
+<text x="803.0" y="587.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">slot, mini PCI, CS4281 sound,</text>
+<text x="803.0" y="608.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">ISP1561 USB</text>
+</svg>

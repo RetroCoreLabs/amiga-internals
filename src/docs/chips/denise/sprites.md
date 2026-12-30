@@ -157,23 +157,7 @@ Rules that follow:
 
 Sources: HRM chapter 4, "Sprite Hardware Details", "End-of-data Words", "Displaying a Sprite", "Reusing Sprite DMA Channels", "Creating Additional Sprites"; HRM chapter 3, "Maximum Display Window Size"; HRM chapter 6, "Blitter Operations and System DMA" (16 slots a line for sprites, 2 words per sprite).
 
-```mermaid
-flowchart TD
-    A[Pointer loaded in vertical blank] --> B[Fetch 2 words into SPRxPOS and SPRxCTL: sprite disarmed]
-    B --> C{Line = VSTART?}
-    C -- no --> C
-    C -- yes --> D[Each line: fetch 2 words into SPRxDATA and SPRxDATB: sprite armed]
-    D --> E{Line = VSTOP?}
-    E -- no --> D
-    E -- yes --> B
-
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
-    class A,B chip
-    class D mem
-    class C,E act
-```
+![The pointer is loaded in the vertical blank. Two words go to the position and control registers. From the start line on two data words are fetched in each line. At the stop line two new control words are fetched.](../../assets/figures/sprite-flow.svg)
 
 The manual leaves out exactly when each step happens. The rule below fills that in.
 

@@ -36,40 +36,7 @@ The socket looks like that of the Power Macintosh G4 but is wired differently (W
 
 ## Block diagram
 
-```mermaid
-flowchart LR
-    CPU["PowerPC G3 or G4<br/>100 or 133 MHz bus"]
-    NB["Articia S<br/>memory, PCI, AGP"]
-    RAM["SDRAM<br/>up to 2 GB"]
-    ROM["Boot ROM<br/>512 KB, $FFF00000"]
-    AGP["AGP and 66 MHz PCI slot<br/>PCI bus 1"]
-    PCI["Three 33 MHz PCI slots<br/>PCI bus 0"]
-    NET["3Com 3C920<br/>network"]
-    SB["VIA VT82C686B<br/>PCI device 7"]
-    PC["IDE, USB, sound, floppy<br/>serial, parallel, clock<br/>keyboard, mouse"]
-    CPU <--> NB
-    NB <--> RAM
-    NB --> ROM
-    NB <--> AGP
-    NB <--> PCI
-    NB <--> NET
-    NB <--> SB
-    SB <--> PC
-    SB -- "interrupt" --> CPU
-
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class CPU cpu
-    class NB,SB chip
-    class RAM mem
-    class ROM disk
-    class AGP,PCI bus
-    class NET,PC out
-```
+![The Articia S joins processor, memory, AGP and PCI. The VIA south bridge on PCI has the PC ports and gives the processor its interrupt.](../../assets/figures/amigaone-board.svg)
 
 Not certain in the drawing: which chip the boot ROM is wired to. The first firmware has a name, XDPROM, for a bit in the Articia S that would put it on that chip's own 8-bit bus: [U-Boot 2010.06, articiaS.h lines 99 to 110](https://github.com/u-boot/u-boot/blob/a59e27997637a2395ae2cc7f809127f24119a167/board/MAI/AmigaOneG3SE/articiaS.h#L99-L110). A schematic would settle it.
 

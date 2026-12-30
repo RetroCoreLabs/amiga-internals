@@ -7,27 +7,7 @@ There are two very different kinds:
 - **A classic Amiga with a PowerPC card.** All the custom chips are there. The 68k starts the machine, and both processors use the same memory.
 - **A PC-style board with a PowerPC.** It has PCI or PCI Express slots, IDE or SATA and USB, and no custom chip. It is an Amiga because AmigaOS 4 or MorphOS runs on it. Old Amiga programs run through a 68k emulator inside the operating system.
 
-```mermaid
-flowchart LR
-    CLASSIC["Classic Amiga<br/>1200, 3000, 4000"]
-    CARD["PowerPC card, 1997 on<br/>CyberStorm PPC, BlizzardPPC"]
-    SOFT1["PowerUP, WarpOS<br/>MorphOS 1.4, AmigaOS 4"]
-    NB["Board with north and south bridge<br/>AmigaOne, Pegasos, X1000"]
-    SOC["Board with all in one chip<br/>Sam, X5000, A1222, Efika, Mirari"]
-    SOFT2["AmigaOS 4, MorphOS<br/>Linux"]
-    CLASSIC --> CARD --> SOFT1
-    NB --> SOFT2
-    SOC --> SOFT2
-
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    class CLASSIC cpu
-    class CARD bus
-    class NB,SOC chip
-    class SOFT1,SOFT2 disk
-```
+![A classic Amiga with a PowerPC card runs PowerUP, WarpOS, MorphOS 1.4 or AmigaOS 4. A board made for the PowerPC runs AmigaOS 4, MorphOS or Linux.](../../assets/figures/powerpc-kinds.svg)
 
 The X1000 is between the two: memory control is in the processor chip, but it has a south bridge.
 

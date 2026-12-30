@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">One crystal, all the clocks</title>
+<desc id="d">The crystal divided by four gives the processor clock 7M, by eight the colour clock C1. C3 is C1 moved a quarter later, CDAC is 7M moved 90 degrees. The 68000 makes the E clock for the CIA timers.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="508" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">One crystal, all the clocks</text>
+<rect x="28" y="72" width="190" height="410" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 104V80a8 8 0 0 1 8 -8H210a8 8 0 0 1 8 8V104z" fill="#37474F"/>
+<text x="123.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Crystal</text>
+<text x="123.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">28.63636 MHz</text>
+<text x="123.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">on NTSC machines</text>
+<text x="123.0" y="169" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle"></text>
+<text x="123.0" y="190" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">28.37516 MHz</text>
+<text x="123.0" y="211" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">on PAL machines</text>
+<path d="M45 280V280H55V314H65V280H75V314H85V280H95V314H105V280H115V314H125V280H135V314H145V280H155V314H165V280H175V314H185V280H195V314H205" fill="none" stroke="#37474F" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="290" y="72" width="258" height="86" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="304" y="96" font-size="15" fill="#1B2631" font-weight="700" text-anchor="start">7M, processor clock</text>
+<text x="304" y="116" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">crystal / 4</text>
+<path d="M304 127V127H318V127H332V147H346V147H360V127H374V127H388V147H402V147H416V127H430V127H444V147H458V147H472V127H486V127H500V147H514V147H528" fill="none" stroke="#37474F" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="290" y="180" width="258" height="86" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="304" y="204" font-size="15" fill="#1B2631" font-weight="700" text-anchor="start">CDAC</text>
+<text x="304" y="224" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">7M moved 90 degrees</text>
+<rect x="290" y="288" width="258" height="86" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="304" y="312" font-size="15" fill="#1B2631" font-weight="700" text-anchor="start">C1, colour clock (CCK)</text>
+<text x="304" y="332" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">crystal / 8</text>
+<path d="M304 343V343H318V343H332V343H346V343H360V363H374V363H388V363H402V363H416V343H430V343H444V343H458V343H472V363H486V363H500V363H514V363H528" fill="none" stroke="#37474F" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="290" y="396" width="258" height="86" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="304" y="420" font-size="15" fill="#1B2631" font-weight="700" text-anchor="start">C3 (CCKQ)</text>
+<text x="304" y="440" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">C1 moved 90 degrees later</text>
+<path d="M304 471V471H318V471H332V451H346V451H360V451H374V451H388V471H402V471H416V471H430V471H444V451H458V451H472V451H486V451H500V471H514V471H528" fill="none" stroke="#37474F" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M218 115L286 115" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<text x="250" y="105" font-size="13.5" fill="#37474F" font-weight="600" text-anchor="middle">/ 4</text>
+<path d="M218 331L286 331" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<text x="250" y="321" font-size="13.5" fill="#37474F" font-weight="600" text-anchor="middle">/ 8</text>
+<path d="M419 158L419 176" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M419 374L419 392" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<rect x="610" y="72" width="126" height="86" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M610 104V80a8 8 0 0 1 8 -8H728a8 8 0 0 1 8 8V104z" fill="#0D47A1"/>
+<text x="673.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">68000</text>
+<text x="673.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">makes E</text>
+<rect x="806" y="72" width="126" height="86" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M806 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="869.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">CIA-A, CIA-B</text>
+<text x="869.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">timers</text>
+<path d="M548 115L606 115" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M736 115L802 115" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="770" y="105" font-size="13" fill="#0D47A1" font-weight="600" text-anchor="middle">E clock</text>
+<text x="770" y="136" font-size="13" fill="#0D47A1" font-weight="600" text-anchor="middle">7M / 10</text>
+<rect x="610" y="180" width="322" height="302" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M610 212V188a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V212z" fill="#006978"/>
+<text x="771.0" y="202" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Agnus, Denise, Paula</text>
+<text x="771.0" y="235" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the custom chips</text>
+<path d="M548 223L606 223" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M548 331L606 331" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M548 439L606 439" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<rect x="640" y="290" width="262" height="82" rx="8" fill="#FFFFFF" stroke="#006978" stroke-width="1.8"/>
+<text x="771" y="324" font-size="15" fill="#1B2631" font-weight="700" text-anchor="middle">Line counter in Agnus</text>
+<text x="771" y="348" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">one step per colour clock</text>
+<path d="M610 331L636 331" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+</svg>

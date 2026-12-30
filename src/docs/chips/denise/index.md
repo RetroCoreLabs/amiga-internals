@@ -289,22 +289,7 @@ The dot rate follows HIRES and SHRES in BPLCON0. After the shift registers, the 
 
 The time from the first fetch to the first dot on the screen is fixed. The manual gives it as the difference between the display window start and the data fetch start: 4.5 colour clocks. With the horizontal window start `$81` in low resolution dots, half of that is `$40.5` colour clocks; the normal fetch start `$38` is 8.5 colour clocks before it in low resolution (8 for one fetch group, 0.5 for the rest), and `$3C` is 4.5 before it in high resolution. Source: HRM chapter 3, "Telling the System How to Fetch and Display Data".
 
-```mermaid
-flowchart TB
-    A[Agnus writes BPLxDAT and SPRxDATA/B] --> B[Shift registers, one bit per dot]
-    B --> C[Scroll delay BPLCON1]
-    C --> D[Priority and collision logic]
-    D --> E[Colour table, HAM, half-bright]
-    E --> F[Red, green, blue pins]
-    D --> G[CLXDAT]
-
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class A mem
-    class B,C,D,E,G chip
-    class F out
-```
+![Agnus writes bitplane and sprite words to Denise. Shift registers turn them into dots, the bitplanes are delayed for scrolling, then priority and collision, the colour table and the red, green and blue pins.](../../assets/figures/denise-path.svg)
 
 !!! info "Not in the Commodore documents"
     - A write to BPL1DAT copies all the holding registers, not only those of the planes switched on in BPU. If the plane count is lowered in the middle of a line, the bits already loaded into the higher planes are still shifted out.

@@ -273,37 +273,7 @@ Source: `devices/hardblocks.h`; ADF FAQ, section 6.4.
 
 ## How it maps to the real disk
 
-```mermaid
-flowchart TD
-    RDSK["RDSK<br/>block 0 to 15"]
-    BADB["BADB list"]
-    PART1["PART 1"]
-    PART2["PART 2"]
-    FSHD["FSHD"]
-    LSEG1["LSEG"]
-    LSEG2["LSEG"]
-    DINIT["LSEG<br/>drive start-up"]
-    P1["Partition 1<br/>cylinders LowCyl to HighCyl"]
-    P2["Partition 2"]
-    RDSK -- rdb_BadBlockList --> BADB
-    RDSK -- rdb_PartitionList --> PART1
-    PART1 -- pb_Next --> PART2
-    RDSK -- rdb_FileSysHeaderList --> FSHD
-    FSHD -- fhb_SegListBlocks --> LSEG1
-    LSEG1 -- lsb_Next --> LSEG2
-    RDSK -- rdb_DriveInit --> DINIT
-    PART1 -.-> P1
-    PART2 -.-> P2
-
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    class RDSK cpu
-    class BADB stop
-    class PART1,PART2,P1,P2 disk
-    class FSHD,LSEG1,LSEG2,DINIT chip
-```
+![The RDSK block points to the bad block list, the drive start-up code, the file system headers with their code in LSEG blocks, and the partition blocks. Each partition block says which cylinders its partition has.](../assets/figures/rigid-disk-blocks.svg)
 
 The include file advises keeping all these blocks in the first cylinders, outside every partition, because formatting a partition overwrites its reserved blocks.
 

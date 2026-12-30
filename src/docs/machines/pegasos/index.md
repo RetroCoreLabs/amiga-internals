@@ -23,43 +23,7 @@ The rest of this page is about the Pegasos II unless it says otherwise.
 
 ## Block diagram
 
-```mermaid
-flowchart LR
-    CPU["Processor card<br/>750CXe or MPC7447"]
-    NB["Marvell MV64361<br/>memory, two PCI buses<br/>interrupts, network"]
-    RAM["DDR memory<br/>up to 2 GB"]
-    ROM["Boot ROM 512 KB<br/>Open Firmware"]
-    AGP["AGP slot<br/>PCI bus 0"]
-    GBE["88E1111<br/>gigabit network"]
-    PCI["Three PCI slots<br/>PCI bus 1"]
-    FW["VT6306<br/>FireWire"]
-    SB["VIA VT8231<br/>PCI bus 1, device 12"]
-    IO["IDE, USB, sound<br/>second network, floppy<br/>serial, parallel, clock"]
-    CPU <--> NB
-    NB <--> RAM
-    NB <--> AGP
-    NB <--> GBE
-    NB <--> PCI
-    NB <--> FW
-    NB <--> SB
-    SB --> ROM
-    SB <--> IO
-    SB -- "interrupt, pin 31" --> NB
-    NB -- "interrupt" --> CPU
-
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class CPU cpu
-    class NB,SB chip
-    class RAM mem
-    class ROM disk
-    class AGP,PCI bus
-    class GBE,FW,IO out
-```
+![The Marvell MV64361 joins the processor card, the memory, two PCI buses and the gigabit network. The VIA south bridge has the boot ROM and the PC ports.](../../assets/figures/pegasos-board.svg)
 
 ## Chips on the Pegasos II
 

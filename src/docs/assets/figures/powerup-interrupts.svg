@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Which processor gets the Amiga&#x27;s interrupts</title>
+<desc id="d">With INT bit 0 at 1 the 68k takes the level as on any Amiga. With it at 0 the level is compared with the IPL_EMU bits and a higher one interrupts the PowerPC. Each processor can also interrupt the other.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="458" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">Which processor gets the Amiga&#x27;s interrupts</text>
+<rect x="28" y="72" width="220" height="90" rx="8" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 104V80a8 8 0 0 1 8 -8H240a8 8 0 0 1 8 8V104z" fill="#B71C1C"/>
+<text x="138.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Amiga interrupt</text>
+<text x="138.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">level 1 to 7,</text>
+<text x="138.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">from Paula</text>
+<path d="M312 117.0L334 86H500L522 117.0L500 148H334z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="417.0" y="122.4" font-size="15" fill="#1B2631" font-weight="600" text-anchor="middle">INT bit 0?</text>
+<path d="M248 117L308 117" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="692" y="72" width="240" height="90" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M692 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#0D47A1"/>
+<text x="812.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">68k</text>
+<text x="812.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">takes the level</text>
+<text x="812.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">as on any Amiga</text>
+<path d="M522 117L688 117" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="605" y="107" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">it is 1</text>
+<path d="M292 249.0L314 214H520L542 249.0L520 284H314z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="417.0" y="244.5" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">Level higher than</text>
+<text x="417.0" y="263.5" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">IPL_EMU bits 2 to 0?</text>
+<path d="M417 148L417 210" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="427" y="184" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">it is 0</text>
+<rect x="692" y="214" width="240" height="70" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M692 246V222a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V246z" fill="#0D47A1"/>
+<text x="812.0" y="236" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">PowerPC</text>
+<text x="812.0" y="269" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">external interrupt</text>
+<path d="M542 249L688 249" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="605" y="239" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">yes</text>
+<rect x="692" y="356" width="240" height="72" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M692 388V364a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V388z" fill="#006978"/>
+<text x="812.0" y="378" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">INT_LVL</text>
+<text x="812.0" y="411" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">written by the 68k</text>
+<path d="M812 356L812 288" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="802" y="326" font-size="13.5" fill="#006978" font-weight="600" text-anchor="end">if INT bit 0 is 1</text>
+<rect x="28" y="356" width="220" height="72" rx="8" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 388V364a8 8 0 0 1 8 -8H240a8 8 0 0 1 8 8V388z" fill="#B71C1C"/>
+<text x="138.0" y="378" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Amiga level 2</text>
+<text x="138.0" y="411" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">PORTS</text>
+<path d="M138 356L138 166" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="312" y="356" width="250" height="72" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M312 388V364a8 8 0 0 1 8 -8H554a8 8 0 0 1 8 8V388z" fill="#006978"/>
+<text x="437.0" y="378" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">IRQ bits $08 and $10</text>
+<text x="437.0" y="411" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">cleared by the PowerPC</text>
+<path d="M312 392L252 392" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+</svg>

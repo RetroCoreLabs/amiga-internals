@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">From a colour number to the monitor</title>
+<desc id="d">Bitplanes and sprites give a colour number that picks one of 32 registers of 12 bits. After hold-and-modify or half-bright a resistor ladder makes the voltages of the red, green and blue pins. The digital pins, the background signal ZD and the sync signals go out beside them.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="498" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">From a colour number to the monitor</text>
+<rect x="28" y="72" width="200" height="100" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 104V80a8 8 0 0 1 8 -8H220a8 8 0 0 1 8 8V104z" fill="#1B5E20"/>
+<text x="128.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Bitplanes and sprites</text>
+<text x="128.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">a colour number,</text>
+<text x="128.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">0 to 31</text>
+<rect x="272" y="72" width="230" height="100" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M272 104V80a8 8 0 0 1 8 -8H494a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="387.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">32 colour registers</text>
+<text x="387.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">12 bits each</text>
+<rect x="287" y="142" width="18" height="18" rx="3" fill="#000000" stroke="#78909C" stroke-width="1"/>
+<rect x="307" y="142" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#78909C" stroke-width="1"/>
+<rect x="327" y="142" width="18" height="18" rx="3" fill="#CC0000" stroke="#78909C" stroke-width="1"/>
+<rect x="347" y="142" width="18" height="18" rx="3" fill="#EE7700" stroke="#78909C" stroke-width="1"/>
+<rect x="367" y="142" width="18" height="18" rx="3" fill="#EECC00" stroke="#78909C" stroke-width="1"/>
+<rect x="387" y="142" width="18" height="18" rx="3" fill="#22AA22" stroke="#78909C" stroke-width="1"/>
+<rect x="407" y="142" width="18" height="18" rx="3" fill="#0066CC" stroke="#78909C" stroke-width="1"/>
+<rect x="427" y="142" width="18" height="18" rx="3" fill="#7733AA" stroke="#78909C" stroke-width="1"/>
+<rect x="447" y="142" width="18" height="18" rx="3" fill="#DD66AA" stroke="#78909C" stroke-width="1"/>
+<rect x="467" y="142" width="18" height="18" rx="3" fill="#885522" stroke="#78909C" stroke-width="1"/>
+<rect x="546" y="72" width="170" height="100" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M546 104V80a8 8 0 0 1 8 -8H708a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="631.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Changed, if on</text>
+<text x="631.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">hold-and-modify</text>
+<text x="631.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">or half-bright</text>
+<rect x="762" y="72" width="170" height="100" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M762 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#AD1457"/>
+<text x="847.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Digital pins</text>
+<text x="847.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">DR, DG, DB, DI</text>
+<path d="M228 122L268 122" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M502 122L542 122" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M716 122L758 122" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="546" y="222" width="386" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M546 254V230a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V254z" fill="#006978"/>
+<text x="739.0" y="244" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Resistor ladder</text>
+<text x="739.0" y="277" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">4 bits become one of 16 voltages,</text>
+<text x="739.0" y="298" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">three times</text>
+<path d="M631 172L631 218" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="872" y="296" width="8" height="8" fill="#006978"/>
+<rect x="882" y="288" width="8" height="16" fill="#006978"/>
+<rect x="892" y="280" width="8" height="24" fill="#006978"/>
+<rect x="902" y="272" width="8" height="32" fill="#006978"/>
+<rect x="912" y="264" width="8" height="40" fill="#006978"/>
+<rect x="272" y="222" width="230" height="90" rx="8" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<circle cx="318" cy="254" r="19" fill="#C62828"/>
+<text x="318" y="259" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">R</text>
+<circle cx="387" cy="254" r="19" fill="#2E7D32"/>
+<text x="387" y="259" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">G</text>
+<circle cx="456" cy="254" r="19" fill="#1565C0"/>
+<text x="456" y="259" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">B</text>
+<text x="387" y="298" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">RED, GREEN, BLUE pins</text>
+<path d="M546 267L506 267" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="28" y="222" width="200" height="90" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 254V230a8 8 0 0 1 8 -8H220a8 8 0 0 1 8 8V254z" fill="#AD1457"/>
+<text x="128.0" y="244" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">ZD pin</text>
+<text x="128.0" y="277" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">&quot;this dot is</text>
+<text x="128.0" y="298" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">background&quot;</text>
+<path d="M128 172L128 218" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="272" y="376" width="230" height="90" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M272 408V384a8 8 0 0 1 8 -8H494a8 8 0 0 1 8 8V408z" fill="#AD1457"/>
+<text x="387.0" y="398" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Mono video jack</text>
+<text x="387.0" y="431" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">on the A500 and</text>
+<text x="387.0" y="452" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the A2000</text>
+<path d="M387 312L387 372" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)"/>
+<rect x="546" y="376" width="170" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M546 408V384a8 8 0 0 1 8 -8H708a8 8 0 0 1 8 8V408z" fill="#006978"/>
+<text x="631.0" y="398" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Agnus</text>
+<text x="631.0" y="431" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">makes the</text>
+<text x="631.0" y="452" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">sync signals</text>
+<rect x="762" y="376" width="170" height="90" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M762 408V384a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V408z" fill="#AD1457"/>
+<text x="847.0" y="398" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sync pins</text>
+<text x="847.0" y="431" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">HSYNC, VSYNC,</text>
+<text x="847.0" y="452" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">CSYNC</text>
+<path d="M716 421L758 421" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+</svg>

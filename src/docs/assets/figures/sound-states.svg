@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">The five states of a sound channel</title>
+<desc id="d">State 000 is idle. With DMA the channel goes through 001 and 101 to 010 and then plays the high and the low byte in turn, 010 and 011. A write to AUDxDAT by the processor starts 010 directly.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="498" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">The five states of a sound channel</text>
+<rect x="28" y="84" width="230" height="62" rx="31" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<text x="143" y="111" font-size="17" fill="#B53D00" font-weight="700" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">001</text>
+<text x="143" y="132" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">first word on its way</text>
+<rect x="702" y="84" width="230" height="62" rx="31" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<text x="817" y="111" font-size="17" fill="#B53D00" font-weight="700" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">101</text>
+<text x="817" y="132" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">second word on its way</text>
+<rect x="365" y="226" width="230" height="62" rx="31" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="480" y="253" font-size="17" fill="#37474F" font-weight="700" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">000</text>
+<text x="480" y="274" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">idle</text>
+<rect x="702" y="402" width="230" height="62" rx="31" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<text x="817" y="429" font-size="17" fill="#AD1457" font-weight="700" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">010</text>
+<text x="817" y="450" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">high byte plays</text>
+<rect x="28" y="402" width="230" height="62" rx="31" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<text x="143" y="429" font-size="17" fill="#AD1457" font-weight="700" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">011</text>
+<text x="143" y="450" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">low byte plays</text>
+<path d="M258 108L698 108" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="478" y="98" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">word arrives (thrown away), interrupt</text>
+<path d="M890 146L890 398" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="880" y="262" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="end">word arrives</text>
+<path d="M702 420L262 420" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)"/>
+<text x="480" y="411" font-size="13.5" fill="#AD1457" font-weight="600" text-anchor="middle">period over</text>
+<path d="M258 446L698 446" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)"/>
+<text x="480" y="467" font-size="13.5" fill="#AD1457" font-weight="600" text-anchor="middle">period over</text>
+<path d="M365 257L90 257L90 150" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<text x="228" y="248" font-size="13.5" fill="#37474F" font-weight="600" text-anchor="middle">DMA turned on</text>
+<path d="M200 146L200 190L430 190L430 222" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="315" y="181" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">DMA turned off</text>
+<path d="M760 146L760 190L530 190L530 222" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="645" y="181" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">DMA turned off</text>
+<path d="M143 402L143 350L420 350L420 292" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)"/>
+<text x="281" y="323" font-size="13.5" fill="#AD1457" font-weight="600" text-anchor="middle">period over, DMA off,</text>
+<text x="281" y="341" font-size="13.5" fill="#AD1457" font-weight="600" text-anchor="middle">interrupt bit still set</text>
+<path d="M540 288L540 350L780 350L780 398" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<text x="662" y="323" font-size="13.5" fill="#37474F" font-weight="600" text-anchor="middle">processor writes AUDxDAT,</text>
+<text x="662" y="341" font-size="13.5" fill="#37474F" font-weight="600" text-anchor="middle">interrupt bit clear</text>
+<circle cx="650" cy="257" r="8" fill="#37474F"/>
+<path d="M642 257L599 257" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+</svg>

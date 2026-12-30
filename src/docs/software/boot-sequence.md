@@ -4,35 +4,7 @@ What happens from reset until the Amiga has started from a disk: what the hardwa
 
 A model of the machine does not carry these steps out itself. The Kickstart ROM does. The steps are listed so that the writer of a model knows what Kickstart will ask of the hardware, in what order, and what a stuck start-up at a given point means.
 
-```mermaid
-flowchart TD
-    R["Reset: ROM also at address 0"] --> C["Processor reads stack and start address from the ROM"]
-    C --> T["Kickstart tests: processor, ROM checksum, chip memory, custom chips"]
-    T --> O["Overlay switched off: chip memory at address 0"]
-    O --> X["Expansion cards configured through Autoconfig"]
-    X --> D["Boot ROMs of cards copied and set up"]
-    D --> M["System modules started"]
-    M --> F{"Boot disk in DF0?"}
-    F -- yes --> B["Boot block of the floppy is run"]
-    F -- no --> H{"A card offered a boot device?"}
-    H -- yes --> P["Boot routine of that card is run"]
-    H -- no --> W["Picture asking for a Workbench disk"]
-
-    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class R stop
-    class C,T,M cpu
-    class O mem
-    class X,D,P bus
-    class F,H act
-    class B disk
-    class W out
-```
+![Seven steps from reset to the system modules, then two questions: is there a boot disk in DF0, and did a card offer a boot device. If neither, the picture asks for a Workbench disk.](../assets/figures/boot-order.svg)
 
 ## 1. What the hardware does at reset
 

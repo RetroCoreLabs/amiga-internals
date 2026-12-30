@@ -23,35 +23,7 @@ The two sources disagree about the fastest version (240 or 250 MHz) and about a 
 
 ## Block diagram
 
-```mermaid
-flowchart LR
-    TRAP["Trapdoor slot<br/>of the Amiga 1200"]
-    LOG["Card logic<br/>$F60000"]
-    PPC["PowerPC 603e<br/>160 to 240 or 250 MHz"]
-    M68["68040 or 68060"]
-    RAM["2 x 72-pin SIMM<br/>up to 256 MB, 32 bits"]
-    ROM["Flash ROM<br/>512 KB, $F00000"]
-    SCSI["53C710, 603e+ only<br/>Fast SCSI-2, $F40000"]
-    SLOT2["Slot for BlizzardVision PPC<br/>or G-REX 1200"]
-    TRAP <--> LOG
-    PPC <--> LOG
-    M68 <--> LOG
-    LOG <--> RAM
-    LOG --> ROM
-    LOG <--> SCSI
-    LOG <--> SLOT2
-
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    class TRAP,SLOT2 bus
-    class LOG chip
-    class PPC,M68 cpu
-    class RAM mem
-    class ROM,SCSI disk
-```
+![The card logic joins the trapdoor slot of the Amiga 1200, the PowerPC 603e, the 68k processor, the memory, the flash ROM, the SCSI chip and the slot for a graphics card.](../../assets/figures/blizzard-ppc.svg)
 
 ## Memory map
 

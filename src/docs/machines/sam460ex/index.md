@@ -36,39 +36,7 @@ Source: *Sam460ex User Guide*, version 1.3, December 2012.
 
 ## Block diagram
 
-```mermaid
-flowchart LR
-    CPU["AMCC 460EX<br/>processor, memory control<br/>UART, I2C, interrupts"]
-    RAM["DDR2 memory<br/>up to 2 GB"]
-    ROM["Flash ROM<br/>U-Boot"]
-    FPGA["Lattice XP2<br/>programmable chip"]
-    SM["SM502<br/>graphics and sound<br/>PCI device 6"]
-    PCI["PCI slot"]
-    PCIE["PCI Express<br/>4 lanes and 1 lane"]
-    IO["USB, SATA, network<br/>inside the 460EX"]
-    I2C["Clock M41T62<br/>settings memories"]
-    CPU <--> RAM
-    CPU <--> ROM
-    CPU <--> FPGA
-    CPU <--> SM
-    CPU <--> PCI
-    CPU <--> PCIE
-    CPU <--> IO
-    CPU <--> I2C
-
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    class CPU cpu
-    class RAM mem
-    class ROM disk
-    class FPGA,I2C chip
-    class SM,IO out
-    class PCI,PCIE bus
-```
+![Everything hangs on the 460EX processor, which holds memory control, serial, I2C and interrupts, and has USB, SATA and network inside.](../../assets/figures/sam460ex-board.svg)
 
 ## Memory map
 

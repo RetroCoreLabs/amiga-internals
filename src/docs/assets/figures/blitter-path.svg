@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">The way of a word through the blitter</title>
+<desc id="d">Source A passes the first and last word masks and a shift, source B a shift, source C nothing. The logic function joins the three. The result passes the fill step, sets the zero flag and goes to destination D.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="398" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">The way of a word through the blitter</text>
+<rect x="28" y="72" width="150" height="84" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 104V80a8 8 0 0 1 8 -8H170a8 8 0 0 1 8 8V104z" fill="#1B5E20"/>
+<text x="103.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Source A</text>
+<text x="103.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">one word</text>
+<rect x="28" y="176" width="150" height="84" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 208V184a8 8 0 0 1 8 -8H170a8 8 0 0 1 8 8V208z" fill="#1B5E20"/>
+<text x="103.0" y="198" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Source B</text>
+<text x="103.0" y="231" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">one word</text>
+<rect x="28" y="280" width="150" height="84" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 312V288a8 8 0 0 1 8 -8H170a8 8 0 0 1 8 8V312z" fill="#1B5E20"/>
+<text x="103.0" y="302" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Source C</text>
+<text x="103.0" y="335" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">one word</text>
+<rect x="224" y="72" width="150" height="84" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M224 104V80a8 8 0 0 1 8 -8H366a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="299.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Masks</text>
+<text x="299.0" y="127.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">first and last word</text>
+<rect x="420" y="72" width="150" height="84" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M420 104V80a8 8 0 0 1 8 -8H562a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="495.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Shift</text>
+<text x="495.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">by ASH</text>
+<rect x="420" y="176" width="150" height="84" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M420 208V184a8 8 0 0 1 8 -8H562a8 8 0 0 1 8 8V208z" fill="#006978"/>
+<text x="495.0" y="198" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Shift</text>
+<text x="495.0" y="231" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">by BSH</text>
+<path d="M178 114L220 114" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M374 114L416 114" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M178 218L416 218" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M178 322L612 322" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="616" y="72" width="140" height="292" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M616 104V80a8 8 0 0 1 8 -8H748a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="686.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Logic function</text>
+<text x="686.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">LF7-0</text>
+<text x="686.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle"></text>
+<text x="686.0" y="169" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">one bit of A,</text>
+<text x="686.0" y="190" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">one bit of B,</text>
+<text x="686.0" y="211" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">one bit of C</text>
+<text x="686.0" y="232" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">give one bit</text>
+<path d="M570 114L612 114" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M570 218L612 218" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="800" y="72" width="132" height="72" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M800 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#B53D00"/>
+<text x="866.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Zero flag</text>
+<text x="866.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">all bits 0?</text>
+<rect x="800" y="182" width="132" height="72" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M800 214V190a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V214z" fill="#006978"/>
+<text x="866.0" y="204" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Fill</text>
+<text x="866.0" y="237" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">if turned on</text>
+<rect x="800" y="292" width="132" height="72" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M800 324V300a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V324z" fill="#1B5E20"/>
+<text x="866.0" y="314" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Destination D</text>
+<text x="866.0" y="347" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">one word</text>
+<path d="M756 218L796 218" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M866 182L866 148" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M866 254L866 288" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+</svg>

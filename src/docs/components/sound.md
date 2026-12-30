@@ -4,27 +4,7 @@ Paula has four sound channels, numbered 0 to 3. Each channel plays 8-bit signed 
 
 "HRM" is the Amiga Hardware Reference Manual, "TRM" the A500/A2000 Technical Reference Manual. Sources are listed at the end.
 
-```mermaid
-flowchart TB
-    RAM["Sample data in chip memory"] -->|"one word per channel per screen line"| AG["Agnus: pointer and DMA"]
-    AG --> P["Paula: 4 channels, period, volume, converter"]
-    CPU["68000 writes AUDxDAT"] --> P
-    P -->|"pin 31, LEFT"| FL["Low-pass filter, left"]
-    P -->|"pin 30, RIGHT"| FR["Low-pass filter, right"]
-    FL --> JL["Left audio plug"]
-    FR --> JR["Right audio plug"]
-    LED["CIA-A PA1, power light"] -.->|"filter in or out"| FL
-    LED -.-> FR
-
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class RAM mem
-    class AG,P,LED,FL,FR chip
-    class CPU cpu
-    class JL,JR out
-```
+![Agnus fetches samples from chip memory for the four channels of Paula, or the processor writes them. On the A500 channels 0 and 3 leave on pin 31, left, and channels 1 and 2 on pin 30, right. Each side passes a filter on the board and ends at an audio plug. The line of the power light switches both filters.](../assets/figures/sound-path.svg)
 
 ## Registers
 
@@ -209,31 +189,7 @@ Source: HRM chapter 5, [Using Direct (Non-DMA) Audio Output][c5-direct], [The Au
 
 Each channel is a small state machine. HRM figure 5-8 draws it with these state numbers.
 
-```mermaid
-stateDiagram-v2
-    direction TB
-    s000: 000 idle
-    s001: 001 first word on its way
-    s101: 101 second word on its way
-    s010: 010 high byte plays
-    s011: 011 low byte plays
-    [*] --> s000
-    s000 --> s001: DMA turned on
-    s000 --> s010: processor writes AUDxDAT, interrupt bit clear
-    s001 --> s101: word arrives (thrown away), interrupt
-    s101 --> s010: word arrives
-    s010 --> s011: period over
-    s011 --> s010: period over
-    s011 --> s000: period over, DMA off, interrupt bit still set
-    s001 --> s000: DMA turned off
-    s101 --> s000: DMA turned off
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class s000 bus
-    class s001,s101 act
-    class s010,s011 out
-```
+![State 000 is idle. With DMA the channel goes through 001 and 101 to 010 and then plays the high and the low byte in turn, 010 and 011. A write to AUDxDAT by the processor starts 010 directly.](../assets/figures/sound-states.svg)
 
 | From | To | When | What the channel does |
 |---|---|---|---|
@@ -423,21 +379,7 @@ Source: HRM chapter 5, [Low-Pass Filter][c5-filter]; HRM appendix E, [Port Signa
 
 From the schematics #312511-03, sheet 4 of 8 (revision 6A/7), and #312511-02, sheet 4 of 9 (revision 5), in the [A500 system schematics][sch-a500]. The part numbers are those of the right side. The left side has the same values.
 
-```mermaid
-flowchart TB
-    P["Paula pin 30 or 31"] --> A["1. Always in:<br/>360 ohm and 0.1 uF<br/>corner 4,421 Hz"]
-    A --> B["2. Switched:<br/>two 10K, 6800 pF, 3900 pF<br/>corner 3,091 Hz"]
-    B --> C["3. Coupling:<br/>22 uF into 1,390 ohm<br/>5.1 Hz"]
-    C --> J["Audio jack"]
-    L["Power light dim:<br/>transistor bridges the two 10K"] -.-> B
-
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class P chip
-    class A,B,C,L bus
-    class J out
-```
+![A fixed low-pass filter at 4,421 Hz, a low-pass filter at 3,091 Hz that is bridged when the power light is dim, and a coupling stage that takes away what is below 5.1 Hz.](../assets/figures/sound-filter.svg)
 
 | Stage | Parts | Sum | Result |
 |---|---|---|---|

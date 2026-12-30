@@ -33,41 +33,7 @@ The first machines had a PCI sound card and a PCI network card in them, because 
 
 This is put together from the lists above and from the Linux source. It is not the maker's drawing.
 
-```mermaid
-flowchart LR
-    CPU["PA6T-1682M<br/>two cores, memory control<br/>PCI Express, network, serial"]
-    RAM["Four DDR2 sockets"]
-    ROM["SPI flash<br/>CFE firmware"]
-    PLD["Programmable chip<br/>on the local bus"]
-    XENA["XMOS XS1-L2<br/>Xena"]
-    XORRO["Xorro slot"]
-    PCIE["PCI Express slots"]
-    CF["CompactFlash"]
-    SB["ATI SB600<br/>bus 5"]
-    IO["SATA, IDE, USB<br/>sound, clock, PCI slots"]
-    CPU <--> RAM
-    CPU <--> ROM
-    CPU <--> PLD
-    CPU <--> XENA
-    XENA <--> XORRO
-    CPU <--> CF
-    CPU <--> PCIE
-    CPU <--> SB
-    SB <--> IO
-
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class CPU cpu
-    class RAM mem
-    class ROM,CF disk
-    class PLD,XENA,SB chip
-    class XORRO,PCIE bus
-    class IO out
-```
+![The PA6T processor holds memory control, PCI Express, network and serial. The Xena chip has its own slot, and the SB600 brings the ordinary PC ports.](../../assets/figures/x1000-board.svg)
 
 ## Known addresses
 

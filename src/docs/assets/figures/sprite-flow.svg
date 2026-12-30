@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">What one sprite channel does during a picture</title>
+<desc id="d">The pointer is loaded in the vertical blank. Two words go to the position and control registers. From the start line on two data words are fetched in each line. At the stop line two new control words are fetched.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="518" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">What one sprite channel does during a picture</text>
+<rect x="60" y="72" width="250" height="62" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<text x="185.0" y="98.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Vertical blank:</text>
+<text x="185.0" y="118.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">the pointer is loaded</text>
+<circle cx="60" cy="72" r="14" fill="#006978"/>
+<text x="60" y="77" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<rect x="60" y="170" width="250" height="62" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<text x="185.0" y="196.5" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">Fetch 2 words</text>
+<text x="185.0" y="215.5" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">SPRxPOS, SPRxCTL: disarmed</text>
+<circle cx="60" cy="170" r="14" fill="#006978"/>
+<text x="60" y="175" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<path d="M60 293.0L82 268H288L310 293.0L288 318H82z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="185.0" y="298.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Line = VSTART?</text>
+<rect x="60" y="354" width="250" height="62" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<text x="185.0" y="380.5" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">Each line: fetch 2 words</text>
+<text x="185.0" y="399.5" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">SPRxDATA, SPRxDATB: armed</text>
+<circle cx="60" cy="354" r="14" fill="#1B5E20"/>
+<text x="60" y="359" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<path d="M60 477.0L82 452H288L310 477.0L288 502H82z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="185.0" y="482.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Line = VSTOP?</text>
+<path d="M185 134L185 166" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M185 232L185 264" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M185 318L185 350" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="195" y="338" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">yes</text>
+<path d="M185 416L185 448" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M310 293L360 293L360 250L240 250L240 264" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="370" y="276" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">no: next line</text>
+<path d="M310 477L360 477L360 385L314 385" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="370" y="436" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">no: next line</text>
+<path d="M60 477L30 477L30 208L56 208" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="38" y="440" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">yes</text>
+<rect x="520" y="72" width="412" height="430" rx="18" fill="#37474F" filter="url(#sh)"/><rect x="540" y="92" width="372" height="390" rx="8" fill="#0D47A1"/>
+<rect x="540" y="92" width="372" height="44" rx="8" fill="#1B2631"/>
+<text x="726" y="119" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">vertical blank: 1, then 2</text>
+<rect x="674" y="210" width="17" height="17" fill="#FFB300"/>
+<rect x="691" y="210" width="17" height="17" fill="#FFB300"/>
+<rect x="708" y="210" width="17" height="17" fill="#FFB300"/>
+<rect x="725" y="210" width="17" height="17" fill="#FFB300"/>
+<rect x="742" y="210" width="17" height="17" fill="#FFB300"/>
+<rect x="759" y="210" width="17" height="17" fill="#FFB300"/>
+<rect x="657" y="227" width="17" height="17" fill="#FFB300"/>
+<rect x="674" y="227" width="17" height="17" fill="#FFB300"/>
+<rect x="691" y="227" width="17" height="17" fill="#FFB300"/>
+<rect x="708" y="227" width="17" height="17" fill="#FFB300"/>
+<rect x="725" y="227" width="17" height="17" fill="#FFB300"/>
+<rect x="742" y="227" width="17" height="17" fill="#FFB300"/>
+<rect x="759" y="227" width="17" height="17" fill="#FFB300"/>
+<rect x="776" y="227" width="17" height="17" fill="#FFB300"/>
+<rect x="640" y="244" width="17" height="17" fill="#FFB300"/>
+<rect x="657" y="244" width="17" height="17" fill="#FFB300"/>
+<rect x="674" y="244" width="17" height="17" fill="#FFB300"/>
+<rect x="708" y="244" width="17" height="17" fill="#FFB300"/>
+<rect x="725" y="244" width="17" height="17" fill="#FFB300"/>
+<rect x="759" y="244" width="17" height="17" fill="#FFB300"/>
+<rect x="776" y="244" width="17" height="17" fill="#FFB300"/>
+<rect x="793" y="244" width="17" height="17" fill="#FFB300"/>
+<rect x="640" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="657" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="674" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="691" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="708" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="725" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="742" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="759" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="776" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="793" y="261" width="17" height="17" fill="#FFB300"/>
+<rect x="640" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="657" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="674" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="691" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="708" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="725" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="742" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="759" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="776" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="793" y="278" width="17" height="17" fill="#FFB300"/>
+<rect x="640" y="295" width="17" height="17" fill="#FFB300"/>
+<rect x="657" y="295" width="17" height="17" fill="#FFB300"/>
+<rect x="691" y="295" width="17" height="17" fill="#FFB300"/>
+<rect x="708" y="295" width="17" height="17" fill="#FFB300"/>
+<rect x="725" y="295" width="17" height="17" fill="#FFB300"/>
+<rect x="742" y="295" width="17" height="17" fill="#FFB300"/>
+<rect x="776" y="295" width="17" height="17" fill="#FFB300"/>
+<rect x="793" y="295" width="17" height="17" fill="#FFB300"/>
+<rect x="640" y="312" width="17" height="17" fill="#FFB300"/>
+<rect x="657" y="312" width="17" height="17" fill="#FFB300"/>
+<rect x="674" y="312" width="17" height="17" fill="#FFB300"/>
+<rect x="759" y="312" width="17" height="17" fill="#FFB300"/>
+<rect x="776" y="312" width="17" height="17" fill="#FFB300"/>
+<rect x="793" y="312" width="17" height="17" fill="#FFB300"/>
+<rect x="657" y="329" width="17" height="17" fill="#FFB300"/>
+<rect x="674" y="329" width="17" height="17" fill="#FFB300"/>
+<rect x="691" y="329" width="17" height="17" fill="#FFB300"/>
+<rect x="708" y="329" width="17" height="17" fill="#FFB300"/>
+<rect x="725" y="329" width="17" height="17" fill="#FFB300"/>
+<rect x="742" y="329" width="17" height="17" fill="#FFB300"/>
+<rect x="759" y="329" width="17" height="17" fill="#FFB300"/>
+<rect x="776" y="329" width="17" height="17" fill="#FFB300"/>
+<rect x="674" y="346" width="17" height="17" fill="#FFB300"/>
+<rect x="691" y="346" width="17" height="17" fill="#FFB300"/>
+<rect x="708" y="346" width="17" height="17" fill="#FFB300"/>
+<rect x="725" y="346" width="17" height="17" fill="#FFB300"/>
+<rect x="742" y="346" width="17" height="17" fill="#FFB300"/>
+<rect x="759" y="346" width="17" height="17" fill="#FFB300"/>
+<path d="M548 210H904" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="552" y="202" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">VSTART</text>
+<path d="M548 363H904" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="552" y="355" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">VSTOP</text>
+<text x="552" y="292" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="start">3 in every</text>
+<text x="552" y="311" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="start">line here</text>
+<text x="552" y="388" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="start">2 again: a new place for this channel</text>
+</svg>

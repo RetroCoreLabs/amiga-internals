@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">How the pages hang together</title>
+<desc id="d">A machine has a board. The board leads to its chip set, the chips and their versions, to the components with their file formats, and to the expansion.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="518" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">How the pages hang together</text>
+<rect x="28" y="212" width="200" height="111" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 244V220a8 8 0 0 1 8 -8H220a8 8 0 0 1 8 8V244z" fill="#0D47A1"/>
+<text x="128.0" y="234" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Machines</text>
+<text x="128.0" y="267" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">A1000, A500, A2000,</text>
+<text x="128.0" y="288" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">A600, A1200,</text>
+<text x="128.0" y="309" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">A3000, A4000</text>
+<rect x="276" y="212" width="210" height="111" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M276 244V220a8 8 0 0 1 8 -8H478a8 8 0 0 1 8 8V244z" fill="#37474F"/>
+<text x="381.0" y="234" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Board of one model</text>
+<text x="381.0" y="267" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">revisions, memory map,</text>
+<text x="381.0" y="288" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">clocks, ports</text>
+<path d="M228 268L272 268" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<rect x="540" y="72" width="180" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M540 104V80a8 8 0 0 1 8 -8H712a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="630.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Chip sets</text>
+<text x="630.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">OCS, ECS, AGA,</text>
+<text x="630.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">PAL and NTSC</text>
+<rect x="752" y="72" width="180" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M752 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="842.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Chips</text>
+<text x="842.0" y="127.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">Agnus, Denise, Paula,</text>
+<text x="842.0" y="147.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">CIA, Gary, Gayle ...</text>
+<rect x="752" y="192" width="180" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M752 224V200a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V224z" fill="#006978"/>
+<text x="842.0" y="214" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Versions of a chip</text>
+<text x="842.0" y="247" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">part numbers and</text>
+<text x="842.0" y="268" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">what differs</text>
+<rect x="540" y="312" width="180" height="90" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M540 344V320a8 8 0 0 1 8 -8H712a8 8 0 0 1 8 8V344z" fill="#AD1457"/>
+<text x="630.0" y="334" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Components</text>
+<text x="630.0" y="367.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">floppy drive, keyboard,</text>
+<text x="630.0" y="387.5" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">mouse, ports, sound</text>
+<rect x="752" y="312" width="180" height="90" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M752 344V320a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V344z" fill="#6A1B9A"/>
+<text x="842.0" y="334" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">File formats</text>
+<text x="842.0" y="367" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">ADF, DMS, IPF, HDF,</text>
+<text x="842.0" y="388" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Kickstart ROM</text>
+<rect x="540" y="422" width="180" height="70" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M540 454V430a8 8 0 0 1 8 -8H712a8 8 0 0 1 8 8V454z" fill="#37474F"/>
+<text x="630.0" y="444" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Expansion</text>
+<text x="630.0" y="477.0" font-size="13.5" fill="#1B2631" font-weight="400" text-anchor="middle">Zorro, PCMCIA, cards</text>
+<path d="M486 268L513 268L513 117L536 117" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M486 268L513 268L513 357L536 357" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M486 268L513 268L513 457L536 457" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M720 117L748 117" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M842 162L842 188" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<path d="M720 357L748 357" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)"/>
+</svg>

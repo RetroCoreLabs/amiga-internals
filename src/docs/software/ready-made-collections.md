@@ -65,23 +65,7 @@ Which Kickstart version `AmigaVision.rom` is: Not known. No page that was read g
 
 ## How the collection is built
 
-```mermaid
-flowchart TD
-    A["WHDLoad archives (LhA)<br/>supplied by the builder"] --> D["Python build scripts"]
-    B["Title table titles.csv<br/>one row per title"] --> D
-    C["Base system folder<br/>and Kickstart ROM"] --> D
-    D --> E["Folder tree on the host:<br/>DH0 system, DH1 launcher and titles,<br/>one start script per title"]
-    E --> F["Emulator run: format two PFS3<br/>partitions and copy the tree in"]
-    F --> G["AmigaVision.hdf"]
-    G --> H["Packages per machine"]
-
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    class A,C,E,G,H disk
-    class B mem
-    class D,F cpu
-```
+![Python scripts turn the WHDLoad archives, the title table and the base system into a folder tree. An emulator copies the tree onto a formatted hard disk image, and that becomes a package for each machine.](../assets/figures/collection-build.svg)
 
 ### Where the titles come from
 

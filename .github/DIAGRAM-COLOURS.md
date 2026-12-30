@@ -1,6 +1,8 @@
 # Colours in diagrams
 
-For every Mermaid diagram in this repository. Strong fills with white text (black on amber), a light border, and one meaning for each colour.
+One meaning for each colour, in every diagram of this repository. The diagrams of the site are pictures drawn by the scripts in `src/eng/`: a light card, boxes with a strong title bar and dark text on a pale fill. Their colours are in `src/eng/svg_figure.py` and mean the same as here: blue `cpu`, teal `chip`, green `mem`, purple `disk`, magenta `out`, grey `bus`, orange `act`, red `stop`.
+
+The rest of this page is for a diagram in Mermaid. It has strong fills with white text (black on amber) and a light border, so it can be read on the light and on the dark page.
 
 ## The colours
 
@@ -37,7 +39,7 @@ Then name the boxes: `class CPU,M68 cpu`.
 ## Rules
 
 - Choose the colour by what the box **is**, not by how the diagram looks. Memory is green on every page.
-- Never pale fills, and never text in the colour of the border.
+- In Mermaid, never pale fills, and never text in the colour of the border.
 - Never say something by colour alone. The words in the box must say it too, for readers who do not see the colours.
 - Every `classDef` line has `fill`, `stroke`, `stroke-width:2px` and `color`. No other colours.
 - No theme line (`%%{init}%%`) in a diagram. The site and GitHub choose light or dark by themselves.

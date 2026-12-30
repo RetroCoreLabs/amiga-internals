@@ -4,24 +4,7 @@ This page follows the picture from a colour number inside Denise to the plug for
 
 "HRM" is the Amiga Hardware Reference Manual, "TRM" the A500/A2000 Technical Reference Manual. Sources are listed at the end.
 
-```mermaid
-flowchart TB
-    BP["Bitplanes and sprites: colour number 0-31"] --> CT["32 colour registers: 12 bits each"]
-    CT --> MODE["HAM or half-bright change, if on"]
-    MODE --> DAC["Resistor ladder: 4 bits to a voltage, three times"]
-    DAC --> RGB["RED, GREEN, BLUE pins"]
-    MODE --> DIG["DR, DG, DB, DI pins"]
-    BP --> ZD["ZD: 'this dot is background'"]
-    AG["Agnus: sync signals"] --> SY["HSYNC, VSYNC, CSYNC pins"]
-    RGB --> MONO["Mono video jack (A500, A2000)"]
-
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class BP mem
-    class CT,MODE,DAC,AG chip
-    class RGB,DIG,ZD,SY,MONO out
-```
+![Bitplanes and sprites give a colour number that picks one of 32 registers of 12 bits. After hold-and-modify or half-bright a resistor ladder makes the voltages of the red, green and blue pins. The digital pins, the background signal ZD and the sync signals go out beside them.](../assets/figures/video-path.svg)
 
 ## Colour registers
 

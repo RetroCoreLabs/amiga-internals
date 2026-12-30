@@ -369,30 +369,7 @@ Besides the manual there are three good sources for this part:
 
 ### The way of a word
 
-```mermaid
-flowchart TB
-    DR["Drive"]
-    SEP["Bit clock from the pulses<br/>2 or 4 microseconds"]
-    SH["16-bit shift register"]
-    CMP["Compare with DSKSYNC<br/>at every bit"]
-    BYT["DSKBYTR<br/>one byte"]
-    BUF["Buffer<br/>3 words"]
-    OUT["Send register<br/>16 bits"]
-    AG["Agnus<br/>3 slots in a line"]
-    RAM["Chip memory"]
-    DR -- "DKRD*" --> SEP --> SH --> BUF
-    SH --> CMP
-    SH --> BYT
-    BUF <--> AG <--> RAM
-    BUF --> OUT -- "DKWD*, DKWE" --> DR
-
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    class DR disk
-    class SEP,SH,CMP,BYT,BUF,OUT,AG chip
-    class RAM mem
-```
+![Reading: pulses from the drive give a bit clock and fill a shift register; the bits are compared with DSKSYNC, shown a byte at a time in DSKBYTR and put in a buffer that Agnus empties into chip memory. Writing goes back through the buffer and a send register.](../../assets/figures/paula-disk.svg)
 
 - Paula makes its own bit clock from the times between the pulses and keeps it in step with the disk. A cell with no pulse in it is a 0. The first bit of a word is its bit 15.
 - When writing there is nothing to follow. The same clock runs at its set speed (circuit study, 5.7).

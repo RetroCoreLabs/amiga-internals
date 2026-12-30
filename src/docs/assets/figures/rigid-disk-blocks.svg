@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">The blocks at the start of the disk</title>
+<desc id="d">The RDSK block points to the bad block list, the drive start-up code, the file system headers with their code in LSEG blocks, and the partition blocks. Each partition block says which cylinders its partition has.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="558" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">The blocks at the start of the disk</text>
+<rect x="28" y="72" width="140" height="324" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 104V80a8 8 0 0 1 8 -8H160a8 8 0 0 1 8 8V104z" fill="#0D47A1"/>
+<text x="98.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">RDSK</text>
+<text x="98.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">one of the</text>
+<text x="98.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">blocks 0 to 15</text>
+<rect x="358" y="72" width="150" height="58" rx="8" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<text x="433.0" y="106.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">BADB list</text>
+<path d="M168 108L354 108" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="260" y="98" font-size="13" fill="#0D47A1" font-weight="600" text-anchor="middle">rdb_BadBlockList</text>
+<rect x="358" y="156" width="150" height="58" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<text x="433.0" y="180.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">LSEG</text>
+<text x="433.0" y="200.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">drive start-up</text>
+<path d="M168 192L354 192" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="260" y="182" font-size="13" fill="#0D47A1" font-weight="600" text-anchor="middle">rdb_DriveInit</text>
+<rect x="358" y="240" width="150" height="58" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<text x="433.0" y="264.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">FSHD</text>
+<text x="433.0" y="284.0" font-size="14.5" fill="#1B2631" font-weight="400" text-anchor="middle">one file system</text>
+<path d="M168 276L354 276" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="260" y="266" font-size="13" fill="#0D47A1" font-weight="600" text-anchor="middle">rdb_FileSysHeaderList</text>
+<rect x="358" y="324" width="150" height="58" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<text x="433.0" y="358.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">PART 1</text>
+<path d="M168 360L354 360" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="260" y="350" font-size="13" fill="#0D47A1" font-weight="600" text-anchor="middle">rdb_PartitionList</text>
+<rect x="660" y="240" width="100" height="58" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<text x="710.0" y="274.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">LSEG</text>
+<rect x="842" y="240" width="90" height="58" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<text x="887.0" y="274.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">LSEG</text>
+<path d="M508 269L656 269" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="582" y="259" font-size="13" fill="#006978" font-weight="600" text-anchor="middle">fhb_SegListBlocks</text>
+<path d="M760 269L838 269" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<text x="799" y="259" font-size="13" fill="#006978" font-weight="600" text-anchor="middle">lsb_Next</text>
+<rect x="660" y="324" width="150" height="58" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<text x="735.0" y="358.2" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">PART 2</text>
+<path d="M508 353L656 353" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<text x="582" y="343" font-size="13" fill="#6A1B9A" font-weight="600" text-anchor="middle">pb_Next</text>
+<text x="28" y="446" font-size="15" fill="#1B2631" font-weight="700" text-anchor="start">The disk, from its first cylinder</text>
+<rect x="28" y="460" width="200" height="46" rx="3" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8"/>
+<text x="128.0" y="488" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">these blocks</text>
+<rect x="228" y="460" width="366" height="46" rx="3" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="411.0" y="488" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Partition 1</text>
+<rect x="594" y="460" width="338" height="46" rx="3" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="763.0" y="488" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Partition 2</text>
+<path d="M433 382L433 456" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)" stroke-dasharray="7 5"/>
+<path d="M735 382L735 456" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)" stroke-dasharray="7 5"/>
+<text x="443" y="424" font-size="13.5" fill="#6A1B9A" font-weight="600" text-anchor="start">cylinders LowCyl to HighCyl</text>
+<text x="28" y="534" font-size="13.5" fill="#455A64" font-weight="400" text-anchor="start">Not to scale. The blocks should lie outside every partition.</text>
+</svg>

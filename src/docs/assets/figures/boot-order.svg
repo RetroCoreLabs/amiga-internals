@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">From reset to the first disk</title>
+<desc id="d">Seven steps from reset to the system modules, then two questions: is there a boot disk in DF0, and did a card offer a boot device. If neither, the picture asks for a Workbench disk.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="538" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">From reset to the first disk</text>
+<rect x="40" y="76" width="184" height="84" rx="8" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<text x="132.0" y="104.0" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">Reset</text>
+<text x="132.0" y="123.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">ROM also at</text>
+<text x="132.0" y="142.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">address 0</text>
+<circle cx="40" cy="76" r="14" fill="#B71C1C"/>
+<text x="40" y="81" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<rect x="276" y="76" width="184" height="84" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<text x="368.0" y="104.0" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">The 68000 reads</text>
+<text x="368.0" y="123.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">stack and start</text>
+<text x="368.0" y="142.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">from the ROM</text>
+<circle cx="276" cy="76" r="14" fill="#0D47A1"/>
+<text x="276" y="81" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<path d="M224 118L272 118" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="512" y="76" width="184" height="84" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<text x="604.0" y="104.0" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">Kickstart tests</text>
+<text x="604.0" y="123.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">processor, ROM sum,</text>
+<text x="604.0" y="142.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">memory, chips</text>
+<circle cx="512" cy="76" r="14" fill="#0D47A1"/>
+<text x="512" y="81" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<path d="M460 118L508 118" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<rect x="748" y="76" width="184" height="84" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<text x="840.0" y="104.0" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">Overlay off</text>
+<text x="840.0" y="123.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">chip memory</text>
+<text x="840.0" y="142.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">at address 0</text>
+<circle cx="748" cy="76" r="14" fill="#1B5E20"/>
+<text x="748" y="81" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<path d="M696 118L744 118" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<rect x="748" y="210" width="184" height="70" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="840.0" y="240.5" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">Cards set up</text>
+<text x="840.0" y="259.5" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">through Autoconfig</text>
+<circle cx="748" cy="210" r="14" fill="#37474F"/>
+<text x="748" y="215" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<path d="M748 245L700 245" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<rect x="512" y="210" width="184" height="70" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<text x="604.0" y="240.5" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">Boot ROMs of cards</text>
+<text x="604.0" y="259.5" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">copied and set up</text>
+<circle cx="512" cy="210" r="14" fill="#37474F"/>
+<text x="512" y="215" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<path d="M512 245L464 245" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<rect x="276" y="210" width="184" height="70" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<text x="368.0" y="240.5" font-size="14" fill="#1B2631" font-weight="600" text-anchor="middle">System modules</text>
+<text x="368.0" y="259.5" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">are started</text>
+<circle cx="276" cy="210" r="14" fill="#0D47A1"/>
+<text x="276" y="215" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">7</text>
+<path d="M276 245L228 245" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<path d="M840 160L840 206" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M40 245.0L62 210H202L224 245.0L202 280H62z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="132.0" y="240.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">Boot disk</text>
+<text x="132.0" y="260.0" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">in DF0?</text>
+<path d="M86 280L86 356" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="96" y="326" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">yes</text>
+<rect x="28" y="360" width="208" height="90" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 392V368a8 8 0 0 1 8 -8H228a8 8 0 0 1 8 8V392z" fill="#6A1B9A"/>
+<text x="132.0" y="382" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Floppy</text>
+<text x="132.0" y="415" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">its boot block</text>
+<text x="132.0" y="436" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">is run</text>
+<path d="M300 377.0L322 344H548L570 377.0L548 410H322z" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="435.0" y="372.5" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">A card offered</text>
+<text x="435.0" y="392.0" font-size="14.5" fill="#1B2631" font-weight="600" text-anchor="middle">a boot device?</text>
+<path d="M178 280L178 312L435 312L435 340" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="300" y="303" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">no</text>
+<rect x="672" y="330" width="260" height="72" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M672 362V338a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V362z" fill="#37474F"/>
+<text x="802.0" y="352" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Card</text>
+<text x="802.0" y="385" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">its boot routine is run</text>
+<path d="M570 377L668 377" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="617" y="367" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">yes</text>
+<rect x="672" y="432" width="260" height="80" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M672 464V440a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V464z" fill="#AD1457"/>
+<text x="802.0" y="454" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Picture</text>
+<text x="802.0" y="487" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">asks for a Workbench disk</text>
+<path d="M435 410L435 472L668 472" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="445" y="442" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="start">no</text>
+</svg>

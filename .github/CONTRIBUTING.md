@@ -26,7 +26,7 @@ Each section's `index.md` says what a page of that kind must hold.
 - Plain, everyday English. Short sentences.
 - The first line of a page is its `# ` heading. That heading is the page's name in the menu.
 - Hex numbers with `$` or `0x`. Decimal numbers plain.
-- Diagrams in Mermaid, with the colours and their meanings from [DIAGRAM-COLOURS.md](DIAGRAM-COLOURS.md). Pictures Mermaid cannot draw are SVG files under `src/docs/assets/`, written by a script in `src/eng/` (`gen_whdload_figures.py` is the example). Change the script, not the SVG.
+- Diagrams are SVG pictures under `src/docs/assets/`, written by a script in `src/eng/`: `gen_page_figures.py` for the hardware pages, `gen_whdload_figures.py` for the WHDLoad pages, `svg_figure.py` for what both use. Change the script and run it, never the SVG. A new diagram may start as Mermaid. The colours and their meanings are in [DIAGRAM-COLOURS.md](DIAGRAM-COLOURS.md).
 - Paths relative to the repository root. Never a path from your own computer.
 
 ## Before you send a change

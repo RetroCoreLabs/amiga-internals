@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 514" width="960" height="514" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">BlizzardPPC</title>
+<desc id="d">The card logic joins the trapdoor slot of the Amiga 1200, the PowerPC 603e, the 68k processor, the memory, the flash ROM, the SCSI chip and the slot for a graphics card.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="512" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">BlizzardPPC</text>
+<rect x="347" y="81.8" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="81.8" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="109.4" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="109.4" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="137.0" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="137.0" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="164.6" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="164.6" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="192.2" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="192.2" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="219.8" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="219.8" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="247.4" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="247.4" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="275.0" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="275.0" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="302.6" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="302.6" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="330.2" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="330.2" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="357.8" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="357.8" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="385.4" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="385.4" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="413.0" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="413.0" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="440.6" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="440.6" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="347" y="468.2" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="604" y="468.2" width="9" height="8" rx="1.5" fill="#006978" opacity="0.55"/>
+<rect x="356" y="72" width="248" height="414" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M356 104V80a8 8 0 0 1 8 -8H596a8 8 0 0 1 8 8V104z" fill="#006978"/>
+<text x="480.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Card logic</text>
+<text x="480.0" y="300.0" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle">registers at $F60000</text>
+<rect x="28" y="72" width="258" height="69" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 104V80a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V104z" fill="#37474F"/>
+<text x="157.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Trapdoor slot</text>
+<text x="157.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">of the Amiga 1200</text>
+<path d="M290 106.5L343 106.5" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)" marker-start="url(#a-grey)"/>
+<rect x="28" y="244.5" width="258" height="69" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 276.5V252.5a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V276.5z" fill="#0D47A1"/>
+<text x="157.0" y="266.5" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">PowerPC 603e</text>
+<text x="157.0" y="299.5" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">160 to 240 or 250 MHz</text>
+<path d="M290 279.0L343 279.0" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+<rect x="28" y="417.0" width="258" height="69" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 449.0V425.0a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V449.0z" fill="#0D47A1"/>
+<text x="157.0" y="439.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">68040 or 68060</text>
+<text x="157.0" y="472.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the 68k processor</text>
+<path d="M290 451.5L343 451.5" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+<rect x="674" y="72" width="258" height="69" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#1B5E20"/>
+<text x="803.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">2 x 72-pin SIMM</text>
+<text x="803.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">up to 256 MB, 32 bits</text>
+<path d="M670 106.5L617 106.5" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)" marker-start="url(#a-green)"/>
+<rect x="674" y="187.0" width="258" height="69" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 219.0V195.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V219.0z" fill="#6A1B9A"/>
+<text x="803.0" y="209.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Flash ROM</text>
+<text x="803.0" y="242.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">512 KB, $F00000</text>
+<path d="M613 221.5L670 221.5" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<rect x="674" y="302.0" width="258" height="69" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 334.0V310.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V334.0z" fill="#6A1B9A"/>
+<text x="803.0" y="324.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">53C710, 603e+ only</text>
+<text x="803.0" y="357.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Fast SCSI-2, $F40000</text>
+<path d="M670 336.5L617 336.5" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)" marker-start="url(#a-purple)"/>
+<rect x="674" y="417.0" width="258" height="69" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 449.0V425.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V449.0z" fill="#37474F"/>
+<text x="803.0" y="439.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Slot for graphics</text>
+<text x="803.0" y="472.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">BlizzardVision PPC, G-REX 1200</text>
+<path d="M670 451.5L617 451.5" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)" marker-start="url(#a-grey)"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Three ways to a reset</title>
+<desc id="d">Power-on and the keyboard pull the reset line of the board, which restarts the 68000 and resets the chips. The RESET instruction resets only the chips, drives and cards. Then OVL reads high and the ROM is at address zero.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="538" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">Three ways to a reset</text>
+<rect x="28" y="72" width="280" height="90" rx="8" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 104V80a8 8 0 0 1 8 -8H300a8 8 0 0 1 8 8V104z" fill="#B71C1C"/>
+<text x="168.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Power-on</text>
+<text x="168.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the reset line is low</text>
+<text x="168.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">for about 1 second</text>
+<rect x="340" y="72" width="280" height="90" rx="8" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M340 104V80a8 8 0 0 1 8 -8H612a8 8 0 0 1 8 8V104z" fill="#B71C1C"/>
+<text x="480.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Keyboard reset</text>
+<text x="480.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">Ctrl and both Amiga keys</text>
+<rect x="652" y="72" width="280" height="90" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M652 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#0D47A1"/>
+<text x="792.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">68000 RESET instruction</text>
+<text x="792.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the reset line is low for</text>
+<text x="792.0" y="148" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">about 17 microseconds</text>
+<rect x="28" y="208" width="592" height="46" rx="8" fill="#B71C1C" stroke="#B71C1C" stroke-width="1.8" filter="url(#sh)"/>
+<text x="324" y="237" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">Reset line of the board, RST</text>
+<path d="M168 162L168 204" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<path d="M480 162L480 204" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="28" y="304" width="280" height="90" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 336V312a8 8 0 0 1 8 -8H300a8 8 0 0 1 8 8V336z" fill="#0D47A1"/>
+<text x="168.0" y="326" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">68000 restarts</text>
+<text x="168.0" y="359" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">reads the addresses at</text>
+<text x="168.0" y="380" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">$000000 and $000004</text>
+<rect x="340" y="304" width="592" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M340 336V312a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V336z" fill="#006978"/>
+<text x="636.0" y="326" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Everything else goes to its reset state</text>
+<text x="636.0" y="359" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">both CIAs, the custom chips,</text>
+<text x="636.0" y="380" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the drives, the expansion cards</text>
+<path d="M168 254L168 300" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<path d="M480 254L480 300" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<path d="M792 162L792 300" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="782" y="236" font-size="13.5" fill="#0D47A1" font-weight="600" text-anchor="end">not the 68000 itself</text>
+<rect x="340" y="440" width="592" height="72" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M340 472V448a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V472z" fill="#6A1B9A"/>
+<text x="636.0" y="462" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">OVL reads high</text>
+<text x="636.0" y="495" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the ROM can be read at address zero</text>
+<path d="M636 394L636 436" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+</svg>

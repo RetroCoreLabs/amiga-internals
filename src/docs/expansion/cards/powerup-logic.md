@@ -6,38 +6,7 @@ No phase5 document on these registers was found. The user manuals only say that 
 
 ## How the parts hang together
 
-```mermaid
-flowchart LR
-    AMI["Amiga main board<br/>chip RAM, custom chips, CIAs, Zorro"]
-    LOG["Card logic<br/>registers at $F60000"]
-    M68["68040 or 68060"]
-    PPC["PowerPC 603e or 604e"]
-    RAM["Card RAM<br/>72-pin SIMMs"]
-    ROM["Flash ROM<br/>at $F00000"]
-    SCSI["SCSI chip<br/>at $F40000"]
-    PCI["PCI bridge<br/>at $FFFE0000"]
-    GFX["CyberVision PPC,<br/>BlizzardVision PPC or G-REX"]
-    AMI <--> LOG
-    M68 <--> LOG
-    PPC <--> LOG
-    LOG <--> RAM
-    LOG --> ROM
-    LOG <--> SCSI
-    LOG <--> PCI <--> GFX
-
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    class AMI,PCI bus
-    class LOG chip
-    class PPC,M68 cpu
-    class RAM mem
-    class ROM,SCSI disk
-    class GFX out
-```
+![The card logic joins the Amiga main board, both processors, the memory of the card, the flash ROM, the SCSI chip and the PCI bridge with the graphics card behind it.](../../assets/figures/powerup-parts.svg)
 
 The drawing shows what can reach what. It was worked out from the registers and memory map below, not taken from a schematic.
 
@@ -128,31 +97,7 @@ Not known: how many clocks each wait state bit adds. A measurement on a card wou
 
 Only one of the two processors gets the Amiga's interrupts at a time.
 
-```mermaid
-flowchart TB
-    SRC["Amiga interrupt level 1 to 7<br/>from Paula"]
-    MAS{"INT bit 0"}
-    M68["68k takes the level<br/>as on any Amiga"]
-    CMP["Level compared with<br/>IPL_EMU bits 2 to 0"]
-    PPC["PowerPC external interrupt"]
-    LVL["INT_LVL<br/>written by the 68k"]
-    IRQ["IRQ bits $08 and $10<br/>cleared by the PowerPC"]
-    P2["Amiga level 2 (PORTS)"]
-    SRC --> MAS
-    MAS -- "1" --> M68
-    MAS -- "0" --> CMP -- "level is higher" --> PPC
-    LVL -- "INT bit 0 is 1" --> PPC
-    IRQ --> P2 --> SRC
-
-    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
-    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    class SRC,P2 stop
-    class MAS,CMP act
-    class M68,PPC cpu
-    class LVL,IRQ chip
-```
+![With INT bit 0 at 1 the 68k takes the level as on any Amiga. With it at 0 the level is compared with the IPL_EMU bits and a higher one interrupts the PowerPC. Each processor can also interrupt the other.](../../assets/figures/powerup-interrupts.svg)
 
 !!! info "Not in the Commodore documents"
     - **68k in charge (INT bit 0 = 1).** The 68k asks for the PowerPC by clearing a bit in INT_LVL. The PowerPC gets its external interrupt when a level that is asked for is above the level it masks.

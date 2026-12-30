@@ -23,41 +23,7 @@ ACube calls earlier flex boards a prototype. Wikipedia also lists models of the 
 
 This is the Sam440ep, from its schematics.
 
-```mermaid
-flowchart LR
-    CPU["AMCC 440EP<br/>processor, memory control<br/>PCI, UART, USB 1.1, network"]
-    RAM["DDR memory<br/>512 MB, 32 bits wide"]
-    EBC["Flash ROM 512 KB<br/>U-Boot"]
-    FPGA["Lattice LFXP6C<br/>programmable chip"]
-    I2C["Clock M41ST84W<br/>two settings memories"]
-    PHY["Two LAN8700<br/>network ports"]
-    BR["Pericom PI7C8150<br/>PCI to PCI bridge"]
-    GFX["Radeon M9<br/>66 MHz PCI"]
-    SATA["SiI3114, four SATA<br/>66 MHz PCI"]
-    SLOW["33 MHz PCI: slot, mini PCI<br/>CS4281 sound, ISP1561 USB"]
-    CPU <--> RAM
-    CPU <--> EBC
-    CPU <--> FPGA
-    CPU <--> I2C
-    CPU <--> PHY
-    CPU <--> GFX
-    CPU <--> SATA
-    CPU <--> BR
-    BR <--> SLOW
-
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef mem fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
-    classDef disk fill:#7B1FA2,stroke:#CE93D8,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef out fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    class CPU cpu
-    class RAM mem
-    class EBC,SATA disk
-    class FPGA,I2C chip
-    class PHY,GFX out
-    class BR,SLOW bus
-```
+![The 440EP processor holds memory control, PCI, serial, USB 1.1 and network. A PCI bridge carries the slower devices.](../../assets/figures/sam440ep-board.svg)
 
 ## Chips on the Sam440ep
 

@@ -26,40 +26,7 @@ Every clock on the Amiga 1000, 500 and 2000 boards comes from one crystal. This 
 - [H4] Amiga Hardware Reference Manual, chapter 5, "Sampling period", clock values table ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node00de.html)).
 - [H5] Amiga Hardware Reference Manual, BPLCON0 ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node0022.html)): high resolution means 70 ns dots; the horizontal counter counts in units of 280 ns, 1/160 of the screen width ([VHPOSR](https://amigadev.grimore.org/Hardware_Manual_guide/node0044.html)). Half and quarter of the colour clock are worked out from that.
 
-```mermaid
-flowchart TD
-    X["Crystal<br/>28.63636 MHz NTSC / 28.37516 MHz PAL"]
-    M["7M processor clock<br/>crystal / 4"]
-    D["CDAC<br/>7M moved 90 degrees"]
-    C["C1 colour clock (CCK)<br/>crystal / 8"]
-    Q["C3 (CCKQ)<br/>C1 moved 90 degrees"]
-    E["E clock<br/>7M / 10, made by the 68000"]
-    CPU["68000"]
-    CH["Agnus, Denise, Paula"]
-    CIA["8520 CIA-A and CIA-B<br/>timers"]
-    H["Line counter in Agnus<br/>one step per colour clock"]
-
-    X --> M
-    X --> C
-    M --> D
-    C --> Q
-    M --> CPU
-    CPU --> E
-    E --> CIA
-    C --> CH
-    Q --> CH
-    D --> CH
-    C --> H
-
-    classDef act fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    class X act
-    class M,D,C,Q,E bus
-    class CPU cpu
-    class CH,CIA,H chip
-```
+![The crystal divided by four gives the processor clock 7M, by eight the colour clock C1. C3 is C1 moved a quarter later, CDAC is 7M moved 90 degrees. The 68000 makes the E clock for the CIA timers.](../assets/figures/clock-tree.svg)
 
 ## The clock lines on the board
 

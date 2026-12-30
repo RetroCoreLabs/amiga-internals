@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 629" width="960" height="629" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">AmigaOne A1222</title>
+<desc id="d">Most of the board hangs on the P1022 processor. The main programmable chip is on its local bus, a second one with two plugs behind it.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="627" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">AmigaOne A1222</text>
+<rect x="347" y="81.2" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="81.2" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="107.7" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="107.7" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="134.1" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="134.1" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="160.6" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="160.6" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="187.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="187.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="213.5" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="213.5" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="239.9" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="239.9" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="266.4" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="266.4" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="292.8" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="292.8" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="319.3" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="319.3" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="345.7" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="345.7" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="372.2" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="372.2" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="398.6" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="398.6" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="425.1" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="425.1" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="451.5" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="451.5" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="478.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="478.0" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="504.4" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="504.4" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="530.9" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="530.9" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="557.3" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="557.3" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="347" y="583.8" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="604" y="583.8" width="9" height="8" rx="1.5" fill="#0D47A1" opacity="0.55"/>
+<rect x="356" y="72" width="248" height="529" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M356 104V80a8 8 0 0 1 8 -8H596a8 8 0 0 1 8 8V104z" fill="#0D47A1"/>
+<text x="480.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">P1022</text>
+<text x="480.0" y="309.5" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle">two e500v2 cores</text>
+<text x="480.0" y="333.5" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle"></text>
+<text x="480.0" y="357.5" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle">memory control</text>
+<text x="480.0" y="381.5" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle">SATA, USB</text>
+<text x="480.0" y="405.5" font-size="15.5" fill="#1B2631" font-weight="400" text-anchor="middle">network, display</text>
+<rect x="28" y="72" width="258" height="69" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 104V80a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V104z" fill="#1B5E20"/>
+<text x="157.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">DDR3 SO-DIMM</text>
+<text x="157.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">the memory</text>
+<path d="M290 106.5L343 106.5" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)" marker-start="url(#a-green)"/>
+<rect x="28" y="218.3" width="258" height="69" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 250.3V226.3a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V250.3z" fill="#6A1B9A"/>
+<text x="157.0" y="240.3" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">microSD card</text>
+<text x="157.0" y="273.3" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">U-Boot</text>
+<path d="M286 252.8L343 252.8" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<rect x="28" y="364.7" width="258" height="69" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 396.7V372.7a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V396.7z" fill="#37474F"/>
+<text x="157.0" y="386.7" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">PCI Express slot</text>
+<text x="157.0" y="419.7" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">4 lanes</text>
+<path d="M290 399.2L343 399.2" fill="none" stroke="#37474F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-grey)" marker-start="url(#a-grey)"/>
+<rect x="28" y="511.0" width="258" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 543.0V519.0a8 8 0 0 1 8 -8H278a8 8 0 0 1 8 8V543.0z" fill="#006978"/>
+<text x="157.0" y="533.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Helper processor</text>
+<text x="157.0" y="566.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">power, fans, heat,</text>
+<text x="157.0" y="587.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">on serial port 1</text>
+<path d="M290 556.0L343 556.0" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)" marker-start="url(#a-teal)"/>
+<rect x="674" y="72" width="258" height="69" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 104V80a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V104z" fill="#AD1457"/>
+<text x="803.0" y="94" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">TFP410</text>
+<text x="803.0" y="127" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">DVI-D plug</text>
+<path d="M613 106.5L670 106.5" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)"/>
+<rect x="674" y="187.0" width="258" height="69" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 219.0V195.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V219.0z" fill="#AD1457"/>
+<text x="803.0" y="209.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">WM8776</text>
+<text x="803.0" y="242.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">sound</text>
+<path d="M670 221.5L617 221.5" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)" marker-start="url(#a-magenta)"/>
+<rect x="674" y="302.0" width="258" height="69" rx="8" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 334.0V310.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V334.0z" fill="#AD1457"/>
+<text x="803.0" y="324.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Two KSZ9021RN</text>
+<text x="803.0" y="357.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">gigabit network</text>
+<path d="M670 336.5L617 336.5" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-magenta)" marker-start="url(#a-magenta)"/>
+<rect x="674" y="417.0" width="258" height="69" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 449.0V425.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V449.0z" fill="#006978"/>
+<text x="803.0" y="439.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Main CPLD</text>
+<text x="803.0" y="472.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">on the local bus</text>
+<path d="M670 451.5L617 451.5" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)" marker-start="url(#a-teal)"/>
+<path d="M803.0 490.0L803.0 528.0" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)" marker-start="url(#a-teal)"/>
+<rect x="674" y="532.0" width="258" height="69" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M674 564.0V540.0a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V564.0z" fill="#006978"/>
+<text x="803.0" y="554.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">GPIO CPLD</text>
+<text x="803.0" y="587.0" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">two plugs</text>
+<path d="M613 566.5L670 566.5" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="643.5" y="557.5" font-size="13" fill="#0D47A1" font-weight="600" text-anchor="middle">SPI</text>
+</svg>

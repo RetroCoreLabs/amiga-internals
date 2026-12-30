@@ -4,38 +4,7 @@ Every interrupt source on the Amiga 1000, 500 and 2000, the bit it has in the tw
 
 ## The path of an interrupt
 
-```mermaid
-flowchart LR
-    S1["Paula's own sources<br/>serial, disk, sound"]
-    S2["Agnus<br/>blitter, copper, vertical blank"]
-    A["CIA-A IRQ"]
-    B["CIA-B IRQ"]
-    X2["Expansion INT2*"]
-    X6["Expansion INT6*"]
-    L2["INT2* line"]
-    L6["INT6* line"]
-    R["Paula<br/>INTREQ AND INTENA,<br/>master bit, highest level wins"]
-    P["IPL0*-IPL2*<br/>to the 68000"]
-
-    S1 --> R
-    S2 --> R
-    A --> L2
-    X2 --> L2
-    B --> L6
-    X6 --> L6
-    L2 --> R
-    L6 --> R
-    R --> P
-
-    classDef chip fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
-    classDef bus fill:#455A64,stroke:#B0BEC5,stroke-width:2px,color:#fff
-    classDef stop fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
-    classDef cpu fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
-    class S1,S2,A,B,R chip
-    class X2,X6 bus
-    class L2,L6 stop
-    class P cpu
-```
+![Agnus and Paula's own sources go straight into Paula. CIA-A and expansion cards share the INT2 line, CIA-B and expansion cards the INT6 line. Paula masks them and gives the 68000 the highest level.](../assets/figures/interrupt-path.svg)
 
 All hardware interrupts are collected by Paula and turned into six of the seven levels of the 68000. Paula drives the three priority lines IPL0*, IPL1*, IPL2* (pins 13-15). It has three interrupt inputs: INT2* (pin 16), INT3* (pin 17) and INT6* (pin 18). Source: Amiga Hardware Reference Manual, chapter 7, "Interrupts" ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node0160.html)); Appendix J, Paula pins ([page](https://amigadev.grimore.org/Hardware_Manual_guide/node023d.html)).
 
