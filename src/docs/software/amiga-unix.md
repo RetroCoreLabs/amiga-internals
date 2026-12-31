@@ -29,7 +29,7 @@ Sources: Amiga Unix wiki, [home page](https://www.amigaunix.com/doku.php/home) a
 
 Sources: Amiga Unix wiki, [Compatible hardware](https://www.amigaunix.com/doku.php/requirements) and [Installation](https://www.amigaunix.com/doku.php/installation).
 
-The Amiga 3000 SCSI controller, the processor's MMU and the FPU are not described on this site yet. The cards are: [A2091](../expansion/cards/a2091-a590.md), [A2090](../expansion/cards/a2090.md).
+The Amiga 3000 SCSI controller is a [WD33C93](../chips/wd33c93/index.md) with its data mover. The cards are: [A2091](../expansion/cards/a2091-a590.md), [A2090](../expansion/cards/a2090.md).
 
 ## The version for newer Amigas
 
@@ -66,6 +66,24 @@ Tape drives that work: the Commodore A3070; Caliper, Sankyo and Wangtek QIC-150 
 
 Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/installation) and [Tape](https://www.amigaunix.com/doku.php/tape-creation).
 
+### What the tape driver asks for
+
+Each time a program opens the tape, the kernel sends REQUEST SENSE and asks for 14 bytes. Two of them hold the state of the drive in the form of the older QIC-02 tape interface:
+
+| Byte | Bit | Name | Meaning | What the kernel does |
+|---|---|---|---|---|
+| 8 | 6 | CNI | No cartridge in the drive | The open fails (error 6) |
+| 8 | 4 | WRP | Write protected | An open for writing fails (error 30) |
+| 9 | 3 | BOM | The tape stands at its beginning | It forgets the state of the tape and sets the density again (MODE SELECT) |
+
+After every rewind the driver refuses all reads until an open has found BOM set. A drive that leaves the bit 0 can be read once, up to the first rewind; every read after that gives an I/O error, and no command reaches the drive.
+
+This is why the choice of drive matters. The Wangtek drives have the bits. The Archive Viper has zeros there, and that fits the special word it needs.
+
+The error report itself is given once. The drive forgets it when REQUEST SENSE has fetched it, or when the next command comes. The state bits are not part of the report: they always tell the state of the moment.
+
+Sources: Wangtek 5525ES OEM manual, 63156-001, section 4.11.18 with figure 4-36; Wangtek 5150EQ OEM manual, 63046-001, section 4.8.1; Archive Viper Theory of Operation and Maintenance, 21981-001, section 5.6.3 (all on [bitsavers.org](https://bitsavers.org/pdf/)); SCSI-2, section 8.2.14; the tape driver of kernel 2.03, routines `ctopen` at `$AD58` and `machine` at `$B1FA` in the program part.
+
 ## Install media
 
 Version 2.1 comes as:
@@ -84,16 +102,17 @@ Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/inst
 ## How an install goes
 
 1. Start from the boot floppy. Swap to the root floppy when asked.
-2. Choose language, then "install".
-3. The script reads the tape at SCSI ID 4 and looks for a Unix partition table on the disks. If there is none, it makes one.
-4. Choose the file system type (`s5` is the default; the wiki says to take `ufs`).
-5. Choose which packages to install. The tape is wound to and fro once, then read. The manual says the standard install takes about an hour.
-6. The kernel is patched. Restart the machine without the floppies and the tape.
-7. On first start: machine name, network addresses (only asked with a network card), time zone, date, passwords, and questions about a high resolution monitor and a colour graphics card.
+2. Choose the keyboard (12 is American), then "install".
+3. The script looks for disks on the SCSI bus and names the one at ID 6 with its size.
+4. Say how the disk is divided: megabytes for AmigaDOS, for the root file system and for swap. The script takes 2 MB more for the boot partition. With a disk of 449 MB it proposes 0, 417 and 30.
+5. Choose the file system type (`s5` is the default; the wiki says to take `ufs`).
+6. Choose what to install. Version 2.1 offers the standard set (67.4 MB), everything on the tape (296.7 MB), or a list to pick from. The tape is wound to and fro once, then read. The manual says the standard install takes about an hour.
+7. The kernel is patched. Restart the machine without the floppies and the tape.
+8. On first start: machine name, network addresses (only asked with a network card), time zone, date, passwords, and questions about a high resolution monitor and a colour graphics card.
 
 The date question cannot take a year after 1999. A fixed clock program is on the wiki.
 
-Source: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/installation).
+Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/installation); the install script of version 2.1, run on a model of an Amiga 3000.
 
 ## Device names inside Amiga Unix
 
@@ -132,6 +151,8 @@ What Unix asks of the processor is on the page [Amiga Unix on more Amigas](amiga
 
 - A 68030 or 68020 with a working MMU and FPU (the wiki's set-up: 68030 with MMU and 68882).
 - The SCSI controller with a disk at ID 6 and a tape drive at ID 4. The tape must behave as a tape: files one after the other, 32 KB blocks, winding back.
+- The tape drive must tell where its tape stands, see [What the tape driver asks for](#what-the-tape-driver-asks-for). Without that, the install stops with `can't read index from tape`.
+- A 68030 whose freeze bits in CACR can be read back, see [How Kickstart tells them apart](../chips/mc68000-family/index.md#how-kickstart-tells-them-apart).
 - 4 to 16 MB of fast memory at the place an Amiga 3000 has it.
 - For a network: the A2065. For colour X: the A2410. For terminals: the A2232.
 

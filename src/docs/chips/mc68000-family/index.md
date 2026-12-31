@@ -108,6 +108,21 @@ More differences that matter to an Amiga program or to a machine model:
 - **Caches.** A program that writes instructions into memory and then runs them must clear the instruction cache on parts that have one. Chip registers must not be held in the data cache; on the Amiga 3000 the board tells the 68030 not to cache Zorro II I/O addresses (see [Buster](../buster/index.md), line CIIN*).
 - **68060.** These are not built in and trap through vector 61 (unimplemented integer instruction) to a software package from Motorola: multiply with a 64-bit result, divide with a 64-bit dividend, CAS2, CHK2, CMP2, CAS on a misaligned operand, and MOVEP. Source: M68060 User's Manual, section 8 and appendix C.
 
+### How Kickstart tells them apart
+
+Kickstart keeps the answer in the byte AttnFlags, at offset `$129` of the exec library base. From version 2.0 on it finds out like this:
+
+1. Write 0 to VBR. On a 68000 that is an illegal instruction, and the search ends there. Otherwise bit 0 is set: at least a 68010.
+2. Write `$0A09` to CACR and read it back. On a 68010 that ends the search. Otherwise bit 1 is set: at least a 68020.
+3. Bit 9 is still 1: bit 2 is set as well, a 68030. This is FD, "freeze data cache", which a 68020 does not have.
+4. Bit 0 is 0 again: bits 2 and 3 are set, a 68040 or 68060. This is the enable bit of the instruction cache, which these keep in another place.
+
+So a model of the 68030 must give back the freeze bits of CACR, also when it has no caches. If it does not, Kickstart takes it for a 68020, and programs that ask AttnFlags leave parts of the processor alone. The boot program of [Amiga Unix](../../software/amiga-unix.md) then does not clear the two transparent translation registers that Kickstart has set, and its kernel stops with `PANIC: page_sub`.
+
+Of the bits written to CACR, a 68030 gives back `$3313`; the bits that clear a cache always read 0.
+
+Sources: Kickstart 2.04 (37.175) for the Amiga 3000, from `$F80BC8`, and 3.1 (40.68) for the Amiga 1200, from `$F80C38`; MC68030 User's Manual, section 6.3.1; the boot floppy of Amiga Unix 2.1.
+
 !!! info "Not in the Commodore documents"
     For a machine model the 68EC020 is a 68020 limited to 24 address bits, and a 68040 or 68060 always has 32 address bits.
 

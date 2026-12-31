@@ -397,7 +397,18 @@ Example: register 6 has n AND 3 = 2 and n / 4 = 1, so each field holds the part 
 
 The sprite colours 16, 17, 18, 19 are written into registers 16 to 31 by the same rule with n counted from 16.
 
-Source: HRM appendix C, "SuperHires Mode and the Denise Color Registers". The manual gives the tables but not how the chip picks the dots out of these registers. Not known; the likely reason is that two neighbouring 35 ns dots are looked up together as one 70 ns colour number. Lisa does not need this encoding (AA spec, "Color Lookup Table").
+Source: HRM appendix C, "SuperHires Mode and the Denise Color Registers". Lisa does not need this encoding (AA spec, "Color Lookup Table").
+
+!!! info "Not in the Commodore documents"
+    The manual gives the tables but not the reason for them. The chip looks two dots up at once:
+
+    - In the four 35 ns dots of one 140 ns dot, the first and the third make one pair, the second and the fourth the other.
+    - The colour register for a pair is the colour number of its later dot times 4, plus that of its earlier dot. The upper 2 bits of red, green and blue are shown in the earlier dot, the lower 2 bits in the later one.
+    - Sprites use colours 16 to 31 in the same mixed way. Their dots are 70 ns wide.
+    - Only sprites 0 to 3 are drawn. Sprites 4 to 7 are not seen, but they still collide, with dots of 140 ns.
+    - Where a sprite is drawn, the bitplanes count as 0.
+    - Two attached sprites are combined in the first half of each 140 ns only.
+    - Collisions look at the first of the four dots only.
 
 ### AGA
 
