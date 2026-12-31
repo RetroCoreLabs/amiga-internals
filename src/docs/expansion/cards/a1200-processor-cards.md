@@ -56,7 +56,31 @@ Source: amigaux.org, [Supported hardware](https://amigaux.org/hardware/).
 
 ![The 68EC020 on the board reaches the first 16 MB: chip memory, a memory card, chips and Kickstart. The 68030 on the card reaches those and 4 GB in all. The 128 MB of the card lie from $44000000 to $4BFFFFFF, above 1 GB.](../../assets/figures/a1200-card-memory.svg)
 
-**Not known:** proof of these addresses from a real card. The list of memory that the AmigaOS program `ShowConfig` prints would settle it.
+**Not known:** proof of these addresses from a real card. The list of memory that the AmigaOS program `ShowConfig` prints would settle it. The card's own ROM agrees with them, see below.
+
+## What the ROM of the 1230 IV does
+
+Read as a program from a copy of the ROM (32,768 bytes, SHA-1 `4d3e7fd0a1a4c3aee17c5de3cbe1af03447aff92`). The ROM holds two halves:
+
+| Bytes | Where the processor sees them | What |
+|---|---|---|
+| Even (0, 2, 4 ...) | `$F00000` | A program that Kickstart starts, because it begins with `$1111` |
+| Odd (1, 3, 5 ...) | The card's Autoconfig space of 128 KB | Identity, and the driver that finds the memory |
+
+**Identity:** maker 8512, product 17, Zorro II, 128 KB, with a start program.
+
+**The program at `$F00000`** looks at the keyboard. When the key `2` is down it writes two start addresses to `$000000` and `$000004`, switches the Kickstart ROM away from address 0, and writes the word `$CAFE` to `$80F00000` with `MOVES` and function code 6. That switches the card off, and the 68EC020 starts from the two addresses.
+
+**The driver**, step by step:
+
+1. It stops when Kickstart already knows of memory at `$48000000`, `$58000000`, `$68000000` or `$78000000`.
+2. It measures memory in steps of 256 KB, up and down from `$48000000` and from `$78000000`. It stops where nothing answers, or where the same memory shows again.
+3. MAPROM: it looks whether a write to `$4FFFFFFC` shows at `$FFFFFC`. If not, it copies Kickstart to `$4FF80000`, writes the byte `$42` to `$80FFFF00` with `MOVES` and function code 6, and copies again. When it works, the memory it reports is 512 KB smaller.
+4. It gives Kickstart one piece of memory: public and fast, priority 10.
+5. It looks for the ROM of the SCSI kit 64 KB further on, by the word `XROM`.
+
+!!! info "Worked out from the program, not seen on a real card"
+    The memory must show at more than one place. The lower half shows again at `$50000000` to `$57FFFFFF`: with a module of 1 MB the driver reports `$57F80000` to `$57FFFFFF`. The upper half shows again at `$68000000` to `$6FFFFFFF`. `$78000000` is then the second memory module, on the SCSI kit.
 
 ## What a model in software needs
 
@@ -65,11 +89,12 @@ Source: amigaux.org, [Supported hardware](https://amigaux.org/hardware/).
 - A way for Kickstart to learn about that memory. On the real card this is a program in the card's own ROM.
 - The switch back to the 68EC020, for old programs.
 
-**Not known** on this page: what the card's ROM does step by step, and how many clocks an access to the card's memory or to the main board takes. A copy of the ROM read as a program, and measurements on a real card, would settle it.
+**Not known** on this page: how many clocks an access to the card's memory or to the main board takes. Measurements on a real card would settle it.
 
 ## Sources
 
 - phase5 digital products, "Blizzard 1230-IV Turbo Board", user's manual, 1995. Read as pictures of the scan.
+- The ROM of a Blizzard 1230 IV, read as a program, 30 December 2026.
 - Amiga Hardware Database, the three card pages.
 - Linux kernel source, `include/uapi/linux/zorro_ids.h`.
 - amigaux.org, hardware list, read on 30 December 2026.
