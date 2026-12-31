@@ -94,6 +94,7 @@ The terms used on this site, explained plainly. The explanations are short. Wher
 | Checksum | A number made from all bytes of a block, used to tell a good copy from a damaged one. |
 | AROS | A free operating system that works like AmigaOS. See [AROS ROM](../software/aros-rom.md). |
 | Amiga Unix (Amix) | Commodore's Unix for the Amiga. See [Amiga Unix](../software/amiga-unix.md). |
+| amigaux | Amiga Unix changed by hobby programmers for more machines. See [Amiga Unix on more Amigas](../software/amiga-unix-amigaux.md). |
 
 ## Picture and disk
 

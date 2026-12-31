@@ -27,3 +27,4 @@ Places with good Amiga hardware and file format documentation. Found by web sear
 ## Operating systems
 
 - [Amiga Unix wiki](https://www.amigaunix.com/). Read. Which hardware Amiga Unix needs and how it is installed.
+- [amigaux.org](https://amigaux.org/) and its [technical notes](https://grimoire.amigaux.org/). Read. Amiga Unix for the Amiga 1200, 4000 and the 68040 and 68060: supported hardware, start, drivers, memory.

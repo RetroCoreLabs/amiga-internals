@@ -800,21 +800,47 @@ def card_path():
 def unix_machines():
     f = Figure("amiga-unix-machines", 960, 560, "Which Amiga can run Amiga Unix",
                "Without a memory management unit there is no Unix: that rules out the Amiga 1200 and the Amiga 4000/030 as sold. A 68030 with floating point runs "
-               "Commodore's version on the SCSI of the Amiga 3000, the A2090 or the A2091, and otherwise only the new version. A 68040 or 68060 runs only the new version.")
+               "Commodore's version on the SCSI of the Amiga 3000, the A2090 or the A2091, and otherwise only amigaux. A 68040 or 68060 runs only amigaux.")
     ask(f, 28, 78, 300, 76, ["Does the processor have", "an MMU?"])
     f.arrow([(328, 116), (612, 116)], "red", "no", (470, 107))
     f.card(616, 72, 316, 90, "red", "No Unix", ["Amiga 1200 as sold", "Amiga 4000/030 as sold"], centre=True)
     f.arrow([(178, 154), (178, 222)], "orange", "yes", (190, 194), anchor="start")
     ask(f, 28, 226, 300, 76, ["Is it a 68030 with", "floating point?"])
     f.arrow([(328, 264), (612, 264)], "orange", "no, a 68040 or 68060", (470, 255))
-    f.card(616, 220, 316, 90, "teal", "Only the new version of 2026", ["Amiga 1200 with a 68040 card:", "tested in an emulator"], centre=True)
+    f.card(616, 220, 316, 90, "teal", "Only amigaux", ["Amiga 1200 with a 68040 card:", "tested in an emulator"], centre=True)
     f.arrow([(178, 302), (178, 370)], "orange", "yes", (190, 342), anchor="start")
     ask(f, 28, 374, 300, 92, ["Is the disk on an Amiga 3000's", "own SCSI, an A2090", "or an A2091?"])
     f.arrow([(328, 420), (612, 420)], "orange", "no, IDE or an A4091", (470, 411))
-    f.card(616, 368, 316, 111, "teal", "Only the new version of 2026", ["Amiga 4000 with a full 68030 card,", "Amiga 1200 with a 68030 card", "with memory below 1 GB"], centre=True)
+    f.card(616, 368, 316, 111, "teal", "Only amigaux", ["Amiga 4000 with a full 68030 card,", "Amiga 1200 with a 68030 card", "with memory below 1 GB"], centre=True)
     f.arrow([(178, 466), (178, 494)], "orange", "yes", (190, 484), anchor="start")
-    step(f, 28, 498, 300, 44, "green", ["Commodore's 2.1, or the new one"])
-    f.text(352, 525, "Commodore's version also runs on a 68020 with MMU and floating point.", 13.5, SOFT)
+    step(f, 28, 498, 300, 44, "green", ["Commodore's 2.1, or amigaux"])
+    f.text(352, 525, "Commodore's version also runs on a 68020 with MMU and floating point, but not on an Amiga 4000.", 13.5, SOFT)
+    return f
+
+
+def amigaux_start():
+    f = Figure("amigaux-start", 960, 500, "How amigaux starts",
+               "Kickstart reads the boot block of the Unix partition. The first loader brings in the second, which loads the kernel and the drivers for the disk "
+               "into fast memory below 1 GB and switches Kickstart off. The kernel then mounts its disk and loads the other drivers itself.")
+    f.rect(28, 66, 904, 178, "blue", radius=12, fill="#FFFFFF")
+    f.text(44, 90, "Kickstart still runs, and its driver reads the disk", 15, COLOURS["blue"][1], 700)
+    f.rect(28, 284, 904, 188, "teal", radius=12, fill="#FFFFFF")
+    f.text(44, 308, "Unix alone, with its own drivers", 15, COLOURS["teal"][1], 700)
+    top = [("blue", ["Kickstart", "takes the partition", "with the highest priority"]), ("purple", ["First loader", "the boot block", "of that partition"]),
+           ("purple", ["Second loader", "with a menu, and a way", "back to the last kernel"]), ("green", ["Fast memory below 1 GB", "kernel, driver of the disk,", "driver of the file system"])]
+    for i, (colour, lines) in enumerate(top):
+        x = 44 + i * 224
+        step(f, x, 116, 200, 100, colour, lines, i + 1, 13.5)
+        if i:
+            f.arrow([(x - 24, 166), (x - 4, 166)], top[i - 1][0])
+    low = [("teal", ["Kernel", "switches the MMU on,", "writes on the screen"]), ("purple", ["Root disk", "is opened with", "the loaded driver"]),
+           ("grey", ["Other drivers", "network and graphics,", "from the disk"]), ("magenta", ["Login", "after some questions", "at the first start"])]
+    for i, (colour, lines) in enumerate(low):
+        x = 716 - i * 224
+        step(f, x, 340, 200, 100, colour, lines, i + 5, 13.5)
+        if i:
+            f.arrow([(x + 224, 390), (x + 204, 390)], low[i - 1][0])
+    f.arrow([(816, 244), (816, 280)], "green")
     return f
 
 
@@ -823,7 +849,7 @@ FIGURES = [site_map, blitter_path, denise_path, sprite_flow, paula_disk, clock_t
            sound_filter, video_path, autoconfig_flow, blizzard_board, cyberstorm_board, powerup_board,
            powerup_interrupts, rigid_disk, a1222_board, x1000_board, amigaone_board, pegasos_board,
            powerpc_kinds, sam440_board, sam460_board, boot_order,
-           blizzard_1230, card_memory, resolutions, card_path, unix_machines]
+           blizzard_1230, card_memory, resolutions, card_path, unix_machines, amigaux_start]
 
 
 if __name__ == "__main__":

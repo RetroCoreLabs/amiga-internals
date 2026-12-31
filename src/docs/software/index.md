@@ -5,6 +5,7 @@ Only what touches the hardware: which system software runs on which machine, and
 ## Pages
 
 - [Amiga Unix](amiga-unix.md)
+- [Amiga Unix on more Amigas](amiga-unix-amigaux.md)
 - [AROS ROM](aros-rom.md)
 - [Boot sequence](boot-sequence.md)
 - [Kickstart versions](kickstart-versions.md)

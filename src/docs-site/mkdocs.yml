@@ -157,6 +157,7 @@ nav:
     - "Tape images": file-formats/tape-images.md
   - "Software":
     - "Overview": software/index.md
+    - "Amiga Unix on more Amigas: amigaux": software/amiga-unix-amigaux.md
     - "Amiga Unix": software/amiga-unix.md
     - "AROS ROM": software/aros-rom.md
     - "Boot sequence": software/boot-sequence.md

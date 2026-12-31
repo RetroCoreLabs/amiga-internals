@@ -10,7 +10,7 @@ Almost everything on this page comes from the Amiga Unix wiki at [amigaunix.com]
 |---|---|
 | Amiga 2500UX | One of the two models Commodore sold for Amiga Unix. |
 | Amiga 3000UX | The other one. The same machine as a normal Amiga 3000, with a "3000UX" badge, a 200 MB hard disk, at least 8 MB of fast memory, and Amiga Unix already installed. The A2065 network card and the A3070 tape drive were common extras. |
-| Any other Amiga | Works if it meets the needs in the next section. |
+| Any other Amiga | Works if it meets the needs in the next section. Not an Amiga 4000: the kernel takes it for an Amiga 3000 and uses a SCSI controller that is not there. |
 
 Sources: Amiga Unix wiki, [home page](https://www.amigaunix.com/doku.php/home) and [Compatible hardware](https://www.amigaunix.com/doku.php/requirements).
 
@@ -22,7 +22,7 @@ Sources: Amiga Unix wiki, [home page](https://www.amigaunix.com/doku.php/home) a
 | Processors that do not work | 68000; 68020 or 68030 without FPU; 68040; 68060. |
 | Disk controller | The SCSI controller on the Amiga 3000 main board, or an A2090 or A2091 card. |
 | Hard disk | SCSI. The smallest install of version 2.1 takes less than 70 MB; everything on the tape takes about 300 MB. Drives up to at least 4 GB work. Partitions should stay near 1 GB at most. |
-| Fast memory | The kernel only knows 4 to 16 MB of fast memory. With more than 16 MB the kernel gets the address of the SCSI controller wrong. 32-bit memory beyond that is said to be ignored. |
+| Fast memory | 4 to 16 MB. With more than 16 MB on the board of an Amiga 3000 the kernel does not find the SCSI controller. The reason is [how the kernel knows an Amiga 3000](amiga-unix-amigaux.md#how-commodores-kernel-knows-an-amiga-3000). |
 | Chip memory | The wiki's set-up uses 2 MB. |
 | Kickstart | Not needed to run Amiga Unix. A machine that loads Kickstart from disk does not have to load it first. The wiki uses an Amiga 3000 ROM, 2.04 (37.175) or 3.1 (40.68). |
 | Chipset | The wiki's set-up uses ECS with the Amiga 3000 extras. |
@@ -31,26 +31,9 @@ Sources: Amiga Unix wiki, [Compatible hardware](https://www.amigaunix.com/doku.p
 
 The Amiga 3000 SCSI controller, the processor's MMU and the FPU are not described on this site yet. The cards are: [A2091](../expansion/cards/a2091-a590.md), [A2090](../expansion/cards/a2090.md).
 
-## The new version of 2026, and which machines it adds
+## The version for newer Amigas
 
-![Without a memory management unit there is no Unix: that rules out the Amiga 1200 and the Amiga 4000/030 as sold. A 68030 with floating point runs Commodore's version on the SCSI of the Amiga 3000, the A2090 or the A2091, and otherwise only the new version. A 68040 or 68060 runs only the new version.](../assets/figures/amiga-unix-machines.svg)
-
-Everything else on this page is about Commodore's own version. In September 2026 a group of hobby programmers brought out a changed version, [amigaux.org](https://amigaux.org/). It has nothing to do with Commodore. It has a second kernel for the 68040 and 68060, and new drivers, among them one for the IDE port of the Amiga 1200 and Amiga 4000.
-
-| Machine | Commodore's 2.1 | The new version, 1.1 |
-|---|---|---|
-| Amiga 3000 | yes | yes, tested by the makers in an emulator |
-| Amiga 4000/030 as sold | no | **no: its 68EC030 has no MMU** |
-| Amiga 4000 with a card with a full 68030 and a 68881 or 68882 | not known | yes with an A4091 SCSI card, tested in an emulator |
-| Amiga 4000/040 | no, the kernel does not know the 68040 | the kernel runs on a 68040, but this machine is listed as untested |
-| Amiga 1200 as sold | no: its 68EC020 has no MMU | no, for the same reason |
-| Amiga 1200 with a 68030 card with MMU | not known | yes, tested in an emulator with a Blizzard 1230 III and 32 MB. Not yet with a Blizzard 1230 IV |
-
-The new version needs at least one block of fast memory below 1 GB (`$40000000`), and it uses 128 MB at most on a 68040 or 68060.
-
-It also starts from a hard disk on the IDE port, so it does not need a SCSI controller.
-
-Sources: amigaux.org, [Supported hardware](https://amigaux.org/hardware/) and [home page](https://amigaux.org/), version 1.1.6, read on 30 December 2026; The Register, [22 September 2026](https://www.theregister.com/a/5297805).
+Everything on this page is about Commodore's own version. A changed version, made by hobby programmers, also runs on an Amiga 1200 or 4000 with the right processor, from the IDE port too. It has a page of its own: [Amiga Unix on more Amigas](amiga-unix-amigaux.md). That page also explains why Unix needs the parts in the table above.
 
 ## Cards and devices with drivers in the kernel
 
@@ -89,14 +72,12 @@ Version 2.1 comes as:
 
 | Medium | What |
 |---|---|
-| Boot floppy | 720 KB. The machine starts from it. |
-| Root floppy | 720 KB. Asked for after the boot floppy. It holds the small file system the install script runs from. |
+| Boot floppy | The machine starts from it. |
+| Root floppy | Asked for after the boot floppy. It holds the small file system the install script runs from. |
 | Install tape | QIC cartridge, about 100 MB of data for version 2.1. A row of files written one after the other with a block size of 32 KB. The first file holds `Version` and `List`; `List` gives the order of the rest. Version 2.1 uses the high density tape device, earlier versions the low density one. |
 | Patch disk | Floppy that brings 2.1 up to patch level 2a, with kernel 2.1c. It is a shell script with the packed files after it, read straight from the raw floppy. |
 
-The floppies are 720 KB, which is not the Amiga's normal 880 KB format. The tape as a file is on the [Amiga Unix tape](../file-formats/amiga-unix-tape.md) page.
-
-**Not known:** how the 720 KB boot floppy is laid out on disk (track format, and how the machine gets from the Kickstart floppy boot to the Unix kernel). Looking at the boot floppy image block by block would settle it.
+The wiki calls the floppies 720 KB. The image files it offers have the Amiga's normal size, 880 KB (901,120 bytes). What is on the floppies and on the tape, byte by byte, is on the page [Amiga Unix boot floppies and install tape](../file-formats/amiga-unix-tape.md).
 
 Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/installation), [Tape](https://www.amigaunix.com/doku.php/tape-creation), [Patch disk](https://www.amigaunix.com/doku.php/patch-disk).
 
@@ -147,11 +128,10 @@ Source: Amiga Unix wiki, [History](https://www.amigaunix.com/doku.php/history).
 
 ## What a model of the machine must get right
 
-For Commodore's own version:
+What Unix asks of the processor is on the page [Amiga Unix on more Amigas](amiga-unix-amigaux.md#what-a-model-of-the-machine-must-get-right). The rest, for Commodore's own version:
 
 - A 68030 or 68020 with a working MMU and FPU (the wiki's set-up: 68030 with MMU and 68882).
 - The SCSI controller with a disk at ID 6 and a tape drive at ID 4. The tape must behave as a tape: files one after the other, 32 KB blocks, winding back.
-- Floppy drive reading 720 KB disks.
 - 4 to 16 MB of fast memory at the place an Amiga 3000 has it.
 - For a network: the A2065. For colour X: the A2410. For terminals: the A2232.
 

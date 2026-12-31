@@ -46,7 +46,7 @@ Source: the User's Manual, pages I to VI.
 
 | Card | What is known |
 |---|---|
-| 1230 III | Below 1 GB (`$40000000`): the kernel of the new Amiga Unix runs in it, and that kernel needs memory below 1 GB |
+| 1230 III | Below 1 GB (`$40000000`): the kernel of [amigaux](../../software/amiga-unix-amigaux.md) runs in it, and that kernel needs memory below 1 GB |
 | 1230 IV | The same source lists the 1230 IV, 1240 and 1260 as not working yet. For the 1260 it gives the reason: its memory is above 1 GB |
 
 Source: amigaux.org, [Supported hardware](https://amigaux.org/hardware/).
@@ -94,7 +94,7 @@ Read as a program from a copy of the ROM (32,768 bytes, SHA-1 `4d3e7fd0a1a4c3aee
 ## Sources
 
 - phase5 digital products, "Blizzard 1230-IV Turbo Board", user's manual, 1995. Read as pictures of the scan.
-- The ROM of a Blizzard 1230 IV, read as a program, 30 December 2026.
+- The ROM of a Blizzard 1230 IV, read as a program.
 - Amiga Hardware Database, the three card pages.
 - Linux kernel source, `include/uapi/linux/zorro_ids.h`.
-- amigaux.org, hardware list, read on 30 December 2026.
+- [amigaux.org](https://amigaux.org/hardware/), hardware list.
