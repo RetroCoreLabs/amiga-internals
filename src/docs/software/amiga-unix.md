@@ -101,18 +101,35 @@ Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/inst
 
 ## How an install goes
 
+![Amiga Unix 2.1 is installed from its floppies and its tape: questions about keyboard, disk and packages, the packages one by one, the questions of the first start, and the first login](../assets/unix/install-tape.gif)
+
 1. Start from the boot floppy. Swap to the root floppy when asked.
 2. Choose the keyboard (12 is American), then "install".
 3. The script looks for disks on the SCSI bus and names the one at ID 6 with its size.
 4. Say how the disk is divided: megabytes for AmigaDOS, for the root file system and for swap. The script takes 2 MB more for the boot partition. With a disk of 449 MB it proposes 0, 417 and 30.
 5. Choose the file system type (`s5` is the default; the wiki says to take `ufs`).
 6. Choose what to install. Version 2.1 offers the standard set (67.4 MB), everything on the tape (296.7 MB), or a list to pick from. The tape is wound to and fro once, then read. The manual says the standard install takes about an hour.
-7. The kernel is patched. Restart the machine without the floppies and the tape.
-8. On first start: machine name, network addresses (only asked with a network card), time zone, date, passwords, and questions about a high resolution monitor and a colour graphics card.
+7. At the end of the tape two lines appear that look like errors: `tape ct4: blank check` and `dd: read error: No space left on device`. The script has read past the last file. It goes on with `Done reading tape`, winds the tape back and patches the kernel.
+8. When it says `The system is halted`, take out the floppy and the tape and restart the machine.
 
-The date question cannot take a year after 1999. A fixed clock program is on the wiki.
+The first start asks:
 
-Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/installation); the install script of version 2.1, run on a model of an Amiga 3000.
+| Question | Remark |
+|---|---|
+| Name of the machine, and its network domain | The domain `.uucp` is proposed |
+| A small hosts file with two addresses | `n` without a network. It is asked also when no network card is fitted |
+| Time zone | A list of 56. Central Europe is 16, `CET` |
+| Date (`mmddyy`) and time (`hhmm`) | It cannot take a year after 1999. A fixed clock program is on the wiki |
+| Passwords for the system accounts and for the guest account | Without them anybody can log in as `root` |
+| A user account | |
+| A2024 or Moniterm monitor, and X Windows on a colour graphics card | `n` unless the machine has one |
+| Netnews | |
+
+It then shows the answers and asks if one is to be changed. After that the login appears. Stop the system with `shutdown -y -g0 -i0` before the machine is switched off.
+
+With everything on the tape, about 310 MB of the disk are in use.
+
+Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/installation); version 2.1 installed from its floppies and its tape on a model of an Amiga 3000.
 
 ## Device names inside Amiga Unix
 

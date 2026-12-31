@@ -20,7 +20,7 @@ How the pages use their sources is on [How facts are sourced](sourcing.md). The 
 | IDE hard disk | Kickstart 3.1.4 finds and starts a disk on an Amiga 500 | [IDE port](../components/hard-disk-ide.md), [Gayle](../chips/gayle/index.md) |
 | Enhanced chip set | Kickstart 2.04 and 3.1 and Workbench 3.1 on an Amiga 3000 | [Denise](../chips/denise/index.md) |
 | AGA chip set | Kickstart 3.0, 3.1 and 3.1.4 and their Workbench on an Amiga 1200 and 4000/030, with the screen modes of the monitor drivers | [Chip sets](../chipsets/index.md) |
-| SCSI of the Amiga 3000 | Workbench starts from a disk; Amiga Unix writes its disk and reads its tape | [WD33C93](../chips/wd33c93/index.md) |
+| SCSI of the Amiga 3000 | Workbench starts from a disk; Amiga Unix 2.1 installs from its tape and starts from its disk | [WD33C93](../chips/wd33c93/index.md) |
 | MMU and floating point | Amiga Unix runs programs with paging, and the X desktop | [Amiga Unix on more Amigas](../software/amiga-unix-amigaux.md) |
 | Network card | Amiga Unix finds an A2065, gets an address and loads from the internet | [A2065](../expansion/cards/a2065.md) |
 | Rigid disk block | How far each ROM searches for it | [Rigid Disk Block](../file-formats/rigid-disk-block.md) |
