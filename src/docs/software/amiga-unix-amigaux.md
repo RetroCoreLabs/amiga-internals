@@ -177,14 +177,31 @@ The disk is erased. A Commodore installation cannot be brought up to date; it ha
 
 A Kickstart ROM is not included in any of them.
 
+### The install CD, step by step
+
+![The installation from the CD: questions about keyboard, disk and packages, the packages one by one, the questions of the first start, and the first login](../assets/unix/install-cd.gif)
+
+1. Start the machine from the first floppy, with the CD in its drive. The program asks for the second floppy.
+2. Choose the keyboard, then `install`.
+3. The program looks for the CD. After power-on a CD drive answers its first command with a "unit attention" error, and the first look can fail with `No installation CD or installation disk was found`. Press RETURN, and answer the same questions again: the second look finds it.
+4. Choose the size of the root file system and of the swap part. The answers in square brackets are good.
+5. Choose the packages: (1) Standard, 70.4 MB, or (2) Everything, 129.4 MB.
+6. The packages are put on the disk one by one, then the kernel. At `INSTALL COMPLETE` press RETURN. Take the floppy and the CD out before the next start.
+7. The first start asks for the name of the machine, the time zone and the password of `root`, and then sets up the system. That takes a long time once. After it the `login:` question comes.
+
+The date is not asked for: it comes from the battery clock.
+
 Sources: amigaux.org, [Install](https://amigaux.org/install/) and [Install CD](https://amigaux.org/install/cd/).
 
 ## Screen, sound and network
 
+![The start from the disk, the login of root, and the X desktop with a terminal, a clock, a calculator and a turning solid](../assets/unix/desktop.gif)
+
+
 - The text screen is the Amiga's own display. It works with OCS, ECS and AGA chips.
 - X Window runs on the Amiga's own display in black and white, or in 16 bits of colour on a Z3660, MNT ZZ9000 or MNT VA2000 card.
 - Sound goes through Paula, as `/dev/audio`.
-- Network cards: the [A2065](../expansion/cards/a2065.md), X-Surf, the Z3660 and the ZZ9000.
+- Network cards: the [A2065](../expansion/cards/a2065.md), X-Surf, the Z3660 and the ZZ9000. An A2065 is found at the start as `aen0`, and asks a DHCP server for its address. `apkg update` then fetches the list of packages.
 
 Sources: amigaux.org, [X and RTG](https://amigaux.org/docs/x11/) and [Supported hardware](https://amigaux.org/hardware/).
 

@@ -1,6 +1,6 @@
 # Other sites
 
-Places with good Amiga hardware and file format documentation. Found by web search on 26 December 2026. "Read" means pages of the site were opened and used for this site; the others are listed from the search result and have not been opened yet.
+Places with good Amiga hardware and file format documentation. "Read" means pages of the site were opened and used for this site; the others are listed from the search result and have not been opened yet.
 
 ## Commodore manuals, readable online
 

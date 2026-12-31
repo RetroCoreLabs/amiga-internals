@@ -29,7 +29,7 @@ It is written alongside the Amiga machines of the RetroCore emulator. What that 
 
 No tagged release yet. The layout was made on 26 December 2026.
 
-- 107 pages are in the site: all models from the Amiga 1000 to the 4000, the chips, the board parts, expansion, file formats and software.
+- 130 pages are in the site: all models from the Amiga 1000 to the 4000, the chips, the board parts, expansion, file formats and software.
 - What a PAL Amiga 500 needs has been tested by running Kickstart and Workbench 1.0 to 3.1.4 in the RetroCore emulator. A PAL Amiga 1200 with Kickstart 3.0 and 3.1 has been run with Workbench 3.1 from floppy and from an IDE hard disk. The other models are sourced but not tested, and nothing was measured on a real machine for these pages; [the status list](src/docs/about/status.md) says how far each part is checked.
 - The site is built from `main` on every push, and a broken link stops the build.
 

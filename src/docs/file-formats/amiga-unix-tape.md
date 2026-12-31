@@ -2,7 +2,7 @@
 
 Amiga Unix ("Amix") is Commodore's version of AT&T Unix System V Release 4 for the A3000UX and A2500UX. It was installed from two floppy disks and one cartridge tape. This page describes those three media so that a program can read them: what is on each, how the data is laid out, and how the copies found on the net are packed.
 
-Where this page says **Measured**, the fact was read out of the version 2.1 media files offered by the Amiga Unix wiki (downloaded 26 December 2026) with a small script, and the page says what was seen. No Commodore document describes these layouts byte by byte.
+Where this page says **Measured**, the fact was read out of the version 2.1 media files offered by the Amiga Unix wiki with a small script, and the page says what was seen. No Commodore document describes these layouts byte by byte.
 
 ## The three media
 

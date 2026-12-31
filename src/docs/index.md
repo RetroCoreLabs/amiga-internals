@@ -5,7 +5,7 @@ Hardware documentation for the Commodore Amiga: every model, every board part, e
 Source, issues and history: [github.com/RetroCoreLabs/amiga-internals](https://github.com/RetroCoreLabs/amiga-internals).
 
 !!! note "Status"
-    First written on 26 December 2026 from the sources each page names. What a PAL Amiga 500 needs has been tested with the real Kickstart and Workbench in the RetroCore emulator; the other models have not. [What is written and what is planned](about/status.md) lists every page.
+    Written from the sources each page names. What a PAL Amiga 500, 1200, 3000 and 4000/030 need has been tested with the real Kickstart and Workbench in the RetroCore emulator; the other models have not. [What is written and what is planned](about/status.md) lists every page.
 
 ## Two ways in
 

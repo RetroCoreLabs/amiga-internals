@@ -72,6 +72,6 @@ Sources: Amiga Hardware Database, Picasso II (memory and segmented mode); Linux 
 
 ## Sources
 
-- Amiga Hardware Database, the four card pages, read on 30 December 2026.
+- Amiga Hardware Database, the four card pages.
 - NetBSD source, `sys/arch/amiga/dev/grf_cl.c` and `grf_clreg.h`.
 - Linux kernel source, `include/uapi/linux/zorro_ids.h`.
