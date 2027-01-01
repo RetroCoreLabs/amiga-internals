@@ -101,35 +101,103 @@ Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/inst
 
 ## How an install goes
 
+Versions 2.01, 2.03 and 2.1 install the same way, each from its own boot floppy, root floppy and tape. Version 1.1 is older and different: see [Version 1.1](#version-11).
+
 ![Amiga Unix 2.1 is installed from its floppies and its tape: questions about keyboard, disk and packages, the packages one by one, the questions of the first start, and the first login](../assets/unix/install-tape.gif)
 
-1. Start from the boot floppy. Swap to the root floppy when asked.
-2. Choose the keyboard (12 is American), then "install".
-3. The script looks for disks on the SCSI bus and names the one at ID 6 with its size.
-4. Say how the disk is divided: megabytes for AmigaDOS, for the root file system and for swap. The script takes 2 MB more for the boot partition. With a disk of 449 MB it proposes 0, 417 and 30.
-5. Choose the file system type (`s5` is the default; the wiki says to take `ufs`).
-6. Choose what to install. Version 2.1 offers the standard set (67.4 MB), everything on the tape (296.7 MB), or a list to pick from. The tape is wound to and fro once, then read. The manual says the standard install takes about an hour.
-7. At the end of the tape two lines appear that look like errors: `tape ct4: blank check` and `dd: read error: No space left on device`. The script has read past the last file. It goes on with `Done reading tape`, winds the tape back and patches the kernel.
-8. When it says `The system is halted`, take out the floppy and the tape and restart the machine.
+1. Start from the boot floppy. When `Insert floppy disk 2 (root file system) and press RETURN` appears, swap to the root floppy.
+2. The kernel prints its version and the memory it found. With 2 MB of chip memory and 16 MB of fast memory it says `Graphics (chip) memory = 2097152` and `Total Unix memory = 16775168`.
+3. Choose the keyboard from a list of 14 (12 is American, the default), then `install`. The other choice is `repair`.
+4. `Insert UNIX installation tape and press RETURN.` The script looks for disks on the SCSI bus and names the one at ID 6 with its size.
+5. Say how the disk is divided: megabytes for AmigaDOS (0 is proposed), for the root file system and for swap. The script takes 2 MB more for the boot partition and prints the partition table: `UNIX_Root`, `UNIX_Swap`, `UNIX_Boot`.
+6. Choose the file system type of the root partition: `s5`, "Traditional UNIX file system", is the default; `ufs` is the Berkeley file system. The wiki says to take `ufs`.
+7. Choose what to install: (1) the standard set, (2) everything on the tape, or (3) a list to pick from. In the list each package has `yes` or `no` in front; typing its name turns it, the total is counted again, and `GO` starts.
+8. The script makes the file systems, winds the tape to and fro once, and prints `Installing` with the name of each package as it reads it. The manual says the standard install takes about an hour.
+9. At the end of the tape two lines appear that look like errors: `tape ct4: blank check` and `dd: read error: No space left on device`. The script has read past the last file. It goes on with `Done reading tape`, winds the tape back and prints `Patching kernel...`.
+10. When it says `The system is halted; you may reboot or turn off power.`, take out the floppy and the tape and restart the machine.
 
-The first start asks:
+![The install script of version 2.01 after its questions: keyboard 12, a disk of 299 megabytes at SCSI id 6, 282 megabytes for the root file system, 15 for swap, file system type ufs, and the choice between the standard installation, everything on the tape and a custom selection](../assets/unix/unix-2.01-install.png)
 
-| Question | Remark |
-|---|---|
-| Name of the machine, and its network domain | The domain `.uucp` is proposed |
-| A small hosts file with two addresses | `n` without a network. It is asked also when no network card is fitted |
-| Time zone | A list of 56. Central Europe is 16, `CET` |
-| Date (`mmddyy`) and time (`hhmm`) | It cannot take a year after 1999. A fixed clock program is on the wiki |
-| Passwords for the system accounts and for the guest account | Without them anybody can log in as `root` |
-| A user account | |
-| A2024 or Moniterm monitor, and X Windows on a colour graphics card | `n` unless the machine has one |
-| Netnews | |
+### What differs between the versions
 
-It then shows the answers and asks if one is to be changed. After that the login appears. Stop the system with `shutdown -y -g0 -i0` before the machine is switched off.
+| | 2.01 | 2.03 | 2.1 |
+|---|---|---|---|
+| First line of the kernel | `AT&T Amiga Version 2.01` | `AT&T Amiga Version 2.03` | `AT&T Amiga (Unlimited) Version 2.1 0800430` |
+| Proposed for a disk of 299 MB: root and swap | 282 and 15 | 267 and 30 | |
+| Proposed for a disk of 449 MB: root and swap | | | 417 and 30 |
+| Standard set | 69.1 MB | 64.2 MB | 67.4 MB |
+| Everything on the tape | 148.2 MB | 184.6 MB | 296.7 MB |
+| Tape device the script reads | low density | low density | high density |
+| Questions of the first start | up to the monitor | up to the monitor | also X Windows on a colour card, and Netnews |
 
-With everything on the tape, about 310 MB of the disk are in use.
+The swap partition of 2.01 is the smallest: with 16 MB of memory it is smaller than the memory.
 
-Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/installation); version 2.1 installed from its floppies and its tape on a model of an Amiga 3000.
+The tape of 2.03 holds 25 packages:
+
+![The package list of the tape of version 2.03 with every package switched on except gnusrc: 25 packages from the essential components (13.3 MB) to the X window source code (42.3 MB), 162.9 MB together](../assets/unix/unix-2.03-packages.png)
+
+### The first start
+
+The first start from the hard disk prints `date: bad conversion` and a date, then asks:
+
+| Question | Default | Remark |
+|---|---|---|
+| `What is the nodename of this machine?` | `localhost` | |
+| `What is this machine's network domain?` | `uucp` on 2.01, `.uucp` later | |
+| `Do you want to create a small network hosts file with two addresses?` | `n` | It is asked also when no network card is fitted |
+| `What timezone are you in?` | 47, `US/Eastern` | A list of 56. Central Europe is 16, `CET`, or 33, `MET` |
+| `What is the current date (mmddyy)?` and `time (hhmm)?` | what the clock says | It cannot take a year after 1999. A fixed clock program is on the wiki |
+| `Would you like to assign a password to all of the system accounts?` | `y` | Asks for the password twice. Without one anybody can log in as `root` |
+| `Would you like to assign a password to the guest account?` | `y` on 2.01 and 2.03, `n` on 2.1 | |
+| `Would you like to create a user account?` | `n` | |
+| `Are you using an A2024 or Moniterm high resolution monitor?` | `n` | |
+| `Do you wish to configure X Windows for a color graphics card?` | `n` | 2.1 only |
+| `Do you wish to configure an X Windows login screen?` | `n` | Only after the patch disk |
+| `Do you wish to configure Netnews for either local or networked operation?` | `n` | 2.1 only |
+
+It then shows the answers, asks `Do you wish to change any of these?`, and goes on with `The system is coming up. Please wait.`, `Print services started.` and `The system is ready.` After that the login appears. `uname -a` answers `UNIX_System_V localhost 4.0 2.01 Amiga m68k` on 2.01 and the same with `2.03` on 2.03.
+
+Stop the system with `shutdown -y -g0 -i0` before the machine is switched off. It ends with `The system is halted; you may reboot or turn off power.`
+
+With everything on the tape of 2.1, about 310 MB of the disk are in use.
+
+### The patch disk
+
+The patch disk brings an installed 2.1 to patch level 2a. It wants 7 MB free on the hard disk.
+
+1. Log in as `root`, put the floppy in, and type `sh /dev/dsk/fd0`. The script on the floppy copies itself to `/var/patch` (`Pre-loading /dev/dsk/fd0 into /var/patch/...`) and shows a text about what it does. It lists the packages it touches and says whether all of them are installed.
+2. `Do you want to view the detailed list of changes?` The list is also in `/var/patch/changes`.
+3. The script ends by saying that the patches must be put in at the single user run level. Take the floppy out and type `shutdown -iS`; `shutdown -y -g0 -iS` does it at once and without a question. `INIT: SINGLE USER MODE` appears, then a `#` prompt.
+4. Type `/var/patch/apply`. It shows the text again and asks two things: whether it should build and install the new kernel right after the patches (`y`, unless the kernel configuration was changed by hand), and whether it should make a floppy that starts the machine with the old 2.1 kernel.
+5. `Type go or quit:` After `go` it replaces the files, keeps the old ones in `/var/patch/old1`, rebuilds the index of the manual pages ("This will take a few minutes"), builds the new kernel and loads it into the boot partition of the hard disk.
+6. It ends with `Changing /etc/motd Amiga Version to 2.1p2a.` Restart with `cd /` and `shutdown -i6`; `shutdown -y -g0 -i6` does it at once.
+
+![The end of the patch run: the new kernel is built and loaded into the boot partition, the version text is changed to 2.1p2a, and the script says to restart with shutdown -i6](../assets/unix/patch-disk-applied.png)
+
+The restarted system prints `Version 2.1c 0800430` in its first line and asks the questions of the first start once more, now with the one about an X Windows login screen. The passwords are not asked again when the answers are gone through a second time. After the login the system names itself `Amiga Version 2.1p2a`, and `uname -a` gives `4.0 2.1c 0800430`.
+
+![After the patch disk: the questions of the first start with the new one about an X Windows login screen, the login of root, Amiga Version 2.1p2a, and uname with kernel 2.1c](../assets/unix/patch-disk-login.png)
+
+### Version 1.1
+
+Version 1.1 has two floppies, boot and root. Its install script is a shell script on the root floppy.
+
+1. Start from the boot floppy. `Insert ROOT filesystem floppy and press RETURN.` appears; swap and press RETURN.
+2. The kernel prints `UNIX(R) System V Release 4.0 AT&T Amiga Version 1.1` and two memory lines. On an Amiga 3000 with 16 MB of fast memory it says `Total real memory = 6291456`, which is 6 MB.
+3. `Amiga Unix install script` lists the disks: `SCSI id 6` with its size.
+4. `Do you want to reserve space for AmigaDOS? [y]`, then `Enter root filesystem size, in megabytes:`. For a disk of 299 MB it proposes 287, which leaves 10 MB for swap and 2 MB for the boot partition; 10 MB is the smallest swap space the script allows. It prints the partition table (`Unix_Root`, `Unix_Swap`, `Unix_Boot`).
+5. `Insert Unix installation tape and press return:` The script reads ONE `cpio` archive from the tape at SCSI ID 4 (`cpio -icdmuB < /dev/rmt/4`). There is no keyboard list, no choice of file system and no choice of packages.
+6. The script picks one of four kernels from the archive by the place of the machine's memory: `A2500unix`, `A3000unix`, `A3008unix` or `A3016unix`.
+
+Without a tape the script prints `tape ct4: SCSI timeout`, `/dev/rmt/4: cannot open` and `Read from tape failed.`
+
+CTRL and C during the script gives a shell on the floppy: `Running interactive shell:` and a `#` prompt. The floppy holds a small set of programs: in `/bin` `cat`, `chmod`, `cp`, `cpio`, `dd`, `expr`, `fsck`, `ln`, `ls`, `mkdir`, `mknod`, `mv`, `rm`, `sh`, `sleep`, `stty`, `swap` and `sync`; in `/etc` among others `mkfs`, `mount`, `umount`, `rdb` and `uadmin`. `cat /dev/machid` names the machine: `A3000 2 07000000`.
+
+![Version 1.1 started from its two floppies on an Amiga 3000: the install script has found the disk, CTRL and C has opened a shell, and /dev/machid answers A3000 2 07000000](../assets/unix/unix-1.1-shell.png)
+
+**Not known:** what is on the tape of version 1.1. No copy of it is known, so 1.1 cannot be installed today; it starts from its floppies and its shell works. A tape image would settle it.
+
+Sources: Amiga Unix wiki, [Installation](https://www.amigaunix.com/doku.php/installation), [Patch disk](https://www.amigaunix.com/doku.php/patch-disk); the install script on the root floppy of version 1.1; versions 2.01, 2.03 and 2.1 installed from their floppies and tapes, the patch disk run on the installed 2.1, and version 1.1 started from its floppies, all on a model of an Amiga 3000 with a 68030, a 68882, Kickstart 2.04, 2 MB of chip memory and 16 MB of fast memory.
 
 ## Device names inside Amiga Unix
 
@@ -144,11 +212,19 @@ Sources: Amiga Unix wiki, [Networking](https://www.amigaunix.com/doku.php/networ
 
 ## Versions
 
-The wiki names versions 1.1, 2.0, 2.02, 2.1 and the patched 2.1 ("2.1p2a", kernel 2.1c). 2.1 with the patch disk is the last one.
+| Version | First line of the kernel | Media |
+|---|---|---|
+| 1.1 | `AT&T Amiga Version 1.1`, copyright Commodore-Amiga 1990 | Boot and root floppy. Tape: not known |
+| 2.01 | `AT&T Amiga Version 2.01`, copyright 1990, 1991 | Boot floppy, root floppy, tape |
+| 2.03 | `AT&T Amiga Version 2.03`, copyright 1990, 1991 | Boot floppy, root floppy, tape |
+| 2.1 | `AT&T Amiga (Unlimited) Version 2.1 0800430`, copyright 1990, 1991, 1992 | Boot floppy, root floppy, tape |
+| 2.1p2a | `Version 2.1c 0800430` | 2.1 with the patch disk. The last one |
+
+The wiki also names versions 2.0 and 2.02.
 
 **Not known:** the full list of versions with dates. Commodore's release notes would settle it.
 
-Sources: Amiga Unix wiki, [Compatible hardware](https://www.amigaunix.com/doku.php/requirements), [Patch disk](https://www.amigaunix.com/doku.php/patch-disk), [home page](https://www.amigaunix.com/doku.php/home).
+Sources: the first lines each kernel prints; Amiga Unix wiki, [Compatible hardware](https://www.amigaunix.com/doku.php/requirements), [Patch disk](https://www.amigaunix.com/doku.php/patch-disk), [home page](https://www.amigaunix.com/doku.php/home).
 
 ## Background
 
