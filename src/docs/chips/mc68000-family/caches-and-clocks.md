@@ -93,7 +93,7 @@ Sources: M68060 User's Manual, figures 5-5 and 3-5 with their text.
 
 A chip register can change by itself, and reading it can have an effect. So its value may not come from a cache. There are two ways to say that.
 
-**The board says it, for each access.** The 68030 has the input CIIN. Whoever answers the address pulls it low, and the processor keeps nothing of that read. The processor slot of the Amiga 3000 and 4000 has this line too. Buster uses it for Zorro II:
+**The board says it, for each access.** The 68030 has the input CIIN. Whoever answers the address pulls it low, and the processor keeps nothing of that read. The processor slot of the Amiga 3000 has this line too: a card in the slot that holds something which must not be cached pulls it low. Buster uses it for Zorro II:
 
 | Select | CIIN | Cached? |
 |---|---|---|
@@ -116,6 +116,8 @@ On the 68040 and 68060 with the MMU in use, every page has the same two bits in 
 A device that writes to memory itself (a disk controller with DMA, the Blitter) is a third matter: the cache may hold the old contents. A driver must clear the lines before it reads what the device has written, and must push them out of a copyback cache before the device reads.
 
 Not known: which addresses Fat Gary marks with CIIN. Its specification, or the signal on a running board, would settle it.
+
+Not known: whether the processor slot of the Amiga 4000 has CIIN at the same pin. The same 68040 card, the A3640, is used in the Amiga 3000T and in the Amiga 4000, so the two slots agree in every line that card uses; whether CIIN is one of them was not read. The sheet of the Amiga 4000 schematic with the connector of the slot would settle it.
 
 Sources: MC68030 User's Manual, sections 5.7.1 and 6.1; The A3000 Local Bus Expansion Slot Specification, "Cache Control"; Fat Buster II specification (see [Buster](../buster/index.md)); M68040 User's Manual, sections 3 and 4.3.
 
@@ -140,11 +142,35 @@ On a 68040 or 68060 it first clears both caches with CINV and sets the four tran
 
 So chip memory and the chip registers stay out of the data cache of a 68040 whatever the board says, and instructions may be cached from everywhere.
 
-Kickstart leaves two things off that make a large difference: the data cache of the 68040 and 68060, and everything that is new in the 68060. Switching them on is the work of the library for that processor (`68040.library`, `68060.library`), which is loaded from disk. Without it, a program that runs from fast memory reads its data at the speed of the memory.
+Kickstart leaves two things off that make a large difference: the data cache of the 68040 and 68060, and everything that is new in the 68060. As long as the data cache is off, a program that runs from fast memory reads its data at the speed of the memory.
 
 !!! info "Not in the Commodore documents"
     All values on this page are from Kickstart 3.1 (40.68) for the Amiga 4000: the value for CACR at `$F80C8C`, CINV at `$F80C6E`, the translation registers from `$F80C70`. Version 3.1.4 (46.143) sets the same values, from `$F80CF6`, and looks at the length of the floating point state from `$F80D28`.
     Source: the two ROMs.
+
+### What the Workbench disk switches on
+
+The data cache is switched on by `SetPatch`, the first command in the start file of a Workbench disk, or it stays off. CACR after the Workbench has come up from the Install disk, on an Amiga 4000:
+
+| Started | 68040 | 68060 |
+|---|---|---|
+| Kickstart 3.1, no disk | `$00008000` | `$00008000` |
+| Workbench 3.1 | `$80008000` | does not start, see below |
+| Workbench 3.1, `68040.library` taken away | `$80008000` | `$80008000` |
+| Workbench 3.1, `SetPatch` taken out of the start file | `$00008000` | |
+| Kickstart and Workbench 3.1.4 | `$00008000` | `$00008000` |
+
+- **Workbench 3.1: `SetPatch` does it by itself.** The value is the same with `68040.library` on the disk and without it, and the data cache stays off when `SetPatch` does not run.
+- **Workbench 3.1.4: the data cache stays off.** Its `SetPatch` names `68040.library` and `68060.library`, and the disks of 3.1.4 hold neither.
+- **Nothing that is new in the 68060 is switched on by either.** Bit 0 of PCR stays 0, so the 68060 runs one instruction at a time, and the store buffer (bit 29 of CACR) and the branch cache (bit 23) stay off. Something else has to switch them on. `SetPatch` of 3.1.4 asks for a `68060.library`; none of the Workbench disks of 3.0, 3.1 and 3.1.4 holds one. Not known: what such a library writes. The disk of a card with a 68060 would show it.
+
+Where the library for the 68040 is: `Libs/68040.library` on the Install disk of Workbench 3.0 (43,428 bytes) and of Workbench 3.1 (43,888 bytes). No Kickstart ROM from 1.0 to 3.1.4 holds it.
+
+**Commodore's `68040.library` does not run on a 68060.** Kickstart 3.1 takes the 68060 for a 68040, so `SetPatch` loads the library. The library runs PTESTR (A0), the word `$F568`; the instruction behind it is MOVEC MMUSR,D1, `$4E7A $1805`. The 68060 has neither the instruction nor the register (M68060 User's Manual, section 11.1.2.2.4), and takes an exception at the first. The machine starts again, meets the same instruction, and so on without end; the screen stays black. With the file taken off the disk, the same disk starts the Workbench on a 68060.
+
+!!! info "Not in the Commodore documents"
+    The values in the table, and the two instructions, were seen by running the ROMs and the disks on a model of the Amiga 4000. The model sets DFP before Kickstart starts (see the next section).
+    Motorola's manual names two different exceptions for PTEST on a 68060: the illegal instruction exception in section 11.1.2.2.4, and the one for an F-line instruction it does not know, vector 11, in section 8.2.4. The model takes vector 11. Not known: which of the two a real 68060 takes.
 
 ### Kickstart 3.1 and the floating point unit of the 68060
 
