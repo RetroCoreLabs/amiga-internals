@@ -56,6 +56,13 @@ Source: amigaux.org, [Supported hardware](https://amigaux.org/hardware/).
 
 ![The 68EC020 on the board reaches the first 16 MB: chip memory, a memory card, chips and Kickstart. The 68030 on the card reaches those and 4 GB in all. The 128 MB of the card lie from $44000000 to $4BFFFFFF, above 1 GB.](../../assets/figures/a1200-card-memory.svg)
 
+!!! info "Not in a document of the maker"
+    On the 1230 III each half has room for 16 MB: `$1D000000` to `$1DFFFFFF` below the middle and `$1E000000` to `$1EFFFFFF` above it. The last 512 KB, from `$1EF80000`, are the place for Kickstart in memory, and the byte `$42` written to `$80FFFF00` switches it on, as on the 1230 IV.
+
+    The rest of the 1230 III is not known: what is in its ROM (32 KB), and whether a key switches the card off.
+
+**Tried in an emulator:** with 32 MB at `$1D000000` to `$1EFFFFFF`, given to Kickstart as public, fast memory with priority 10, amigaux 1.1.6 runs on an Amiga 1200 with a 68882 from the IDE disk: first set-up, login and shutdown.
+
 **Not known:** proof of these addresses from a real card. The list of memory that the AmigaOS program `ShowConfig` prints would settle it. The card's own ROM agrees with them, see below.
 
 ## What the ROM of the 1230 IV does
