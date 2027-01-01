@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">The two pipelines of the 68060</title>
+<desc id="d">The fetch unit reads instructions from the cache, asks the branch cache where to go on, and puts them in a buffer. From there pairs go into two pipelines. The first takes every instruction, the second only simple ones that do not need the result of the first.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="468" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">The two pipelines of the 68060</text>
+<rect x="28" y="92" width="196" height="90" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 124V100a8 8 0 0 1 8 -8H216a8 8 0 0 1 8 8V124z" fill="#1B5E20"/>
+<text x="126.0" y="114" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Instruction cache</text>
+<text x="126.0" y="147" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">8 KB</text>
+<rect x="28" y="300" width="196" height="90" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M28 332V308a8 8 0 0 1 8 -8H216a8 8 0 0 1 8 8V332z" fill="#6A1B9A"/>
+<text x="126.0" y="322" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Branch cache</text>
+<text x="126.0" y="355" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">256 branches,</text>
+<text x="126.0" y="376" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">and where they went</text>
+<rect x="272" y="196" width="176" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M272 228V204a8 8 0 0 1 8 -8H440a8 8 0 0 1 8 8V228z" fill="#006978"/>
+<text x="360.0" y="218" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Fetch</text>
+<text x="360.0" y="251" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">ahead of the</text>
+<text x="360.0" y="272" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">program</text>
+<path d="M224 137L360 137L360 192" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M224 345L360 345L360 290" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<text x="292" y="336" font-size="13.5" fill="#6A1B9A" font-weight="600" text-anchor="middle">go on here</text>
+<path d="M448 241L492 241" fill="none" stroke="#006978" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+<rect x="496" y="196" width="130" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M496 228V204a8 8 0 0 1 8 -8H618a8 8 0 0 1 8 8V228z" fill="#006978"/>
+<text x="561.0" y="218" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Buffer</text>
+<text x="561.0" y="251" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">instructions</text>
+<text x="561.0" y="272" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">in a row</text>
+<rect x="700" y="92" width="232" height="111" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M700 124V100a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V124z" fill="#0D47A1"/>
+<text x="816.0" y="114" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">First pipeline</text>
+<text x="816.0" y="147" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">every instruction</text>
+<rect x="700" y="279" width="232" height="111" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M700 311V287a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V311z" fill="#0D47A1"/>
+<text x="816.0" y="301" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Second pipeline</text>
+<text x="816.0" y="334" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">simple instructions,</text>
+<text x="816.0" y="355" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">when ESS is 1</text>
+<text x="816.0" y="376" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">and nothing stands in the way</text>
+<path d="M626 222L662 222L662 147L696 147" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<path d="M626 260L662 260L662 334L696 334" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)" stroke-dasharray="7 5"/>
+<text x="480" y="436" font-size="14" fill="#455A64" font-weight="400" text-anchor="middle">Both together start at most one access to memory in a clock. The floating point unit works beside them.</text>
+</svg>

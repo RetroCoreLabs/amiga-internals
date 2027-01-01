@@ -291,6 +291,9 @@ A write to DIWSTRT or DIWSTOP clears DIWHIGH, as in ECS.
 
 Bits 7 to 0 are the position in colour clocks (280 ns), as in ECS. Lisa adds bits 10 to 8 for finer steps: bit 10 is 140 ns, bit 9 is 70 ns, bit 8 is 35 ns.
 
+!!! info "Not in the Commodore documents"
+    Lisa compares them with her own counter, which is four colour clocks behind the one that Alice gives in VHPOSR. A blank that ends at `$21` ends when VHPOSR shows `$25`.
+
 ### BEAMCON0, `$DFF1DC`
 
 As in ECS, but bit 3 (BLANKEN) is marked "unused, formerly BLANKEN".

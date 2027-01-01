@@ -151,6 +151,24 @@ The three line rates the system software sets up (appendix C, same section):
 | PAL | 625 | 227.5 |
 | VGA | 525 | 114.0 |
 
+#### The picture modes of the monitor drivers
+
+The files in the drawer `Monitors` of Workbench 3.0 and 3.1 each bring a beam of their own. All write BEAMCON0 = `$1B88`: VARVBEN, LOLDIS, VARVSYEN, VARHSYEN, VARBEAMEN and BLANKEN.
+
+| Driver | HTOTAL | VTOTAL | VBSTOP | Colour clocks a line | Lines | Lines a second | Pictures a second |
+|---|---|---|---|---|---|---|---|
+| Multiscan | `$79` | `$1F9` | `$18` | 122 | 506 | 29,070 | 57.5 |
+| Euro72 | `$79` | `$1A9` | `$18` | 122 | 426 | 29,070 | 68.3 |
+| DblPAL | `$81` | `$23D` | `$16` | 130 | 574 | 27,280 | 47.5 |
+| Super72 | `$99` | `$147` | `$14` | 154 | 328 | 23,030 | 70.2 |
+
+The last two columns are worked out for a PAL machine: 3,546,895 colour clocks a second, divided by the clocks of a line, and then by the lines. On an NTSC machine both are 0.9 percent higher.
+
+In all four HBSTRT is 1, HBSTOP is `$21`, and VBSTRT is the last line of the picture. The Copper writes VTOTAL, VBSTRT and VBSTOP again for every picture, because an interlaced one changes by a line each time. BPLCON3 is `$0C81`, which has EXTBLKEN set, and ECSENA in BPLCON0 is on. On AGA chips FMODE has SSCAN2 set for the pointer sprite, and BSCAN2 as well when each line is shown twice.
+
+!!! info "Not in the Commodore documents"
+    Source: the values that the drivers of Workbench 3.1 write on an Amiga 4000 with Kickstart 3.1 (40.68). Not known: the values of DblNTSC and Euro36. Reading the same registers with those drivers would give them.
+
 ### BPLCON0, `$DFF100`, write
 
 Bits 15 to 8 and 3 to 1 are as in OCS. New:

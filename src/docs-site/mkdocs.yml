@@ -74,6 +74,7 @@ nav:
       - "Overview": chips/keyboard-controller/index.md
     - "Motorola 68000 family":
       - "Overview": chips/mc68000-family/index.md
+      - "Caches and clocks of the 68030, 68040 and 68060": chips/mc68000-family/caches-and-clocks.md
     - "MSM6242B clock chip":
       - "Overview": chips/msm6242b/index.md
     - "Marvell MV64361":

@@ -30,4 +30,4 @@ The box looks like this:
 - Text, tables and drawings from Commodore documents are described in our own words. Short quotes are marked as quotes.
 - No ROM image, disk image or scanned manual is kept in this repository. The pages link to where they can be found.
 - Numbers are written with their base: `$DFF000` or `0xDFF000` for hex, plain digits for decimal.
-- Diagrams are Mermaid, with the house colours of the RetroCore Labs standard. A picture Mermaid cannot draw (memory maps, bytes, before and after) is an SVG file under `src/docs/assets/`, written by a script in `src/eng/`, with its own light background and a text that says what it shows.
+- Pictures are SVG files under `src/docs/assets/`, written by a script in `src/eng/`, each with its own light background and a text that says what it shows.

@@ -844,12 +844,53 @@ def amigaux_start():
     return f
 
 
+def processor_caches():
+    f = Figure("processor-caches", 960, 500, "Three ways of a read",
+               "A read goes to the cache first. If the cache has the address, the processor goes on without the bus. If not, the 68040 reads a whole line of 16 bytes "
+               "from memory and keeps it. Chip registers and I/O must not be kept: such a read always goes out to the bus.")
+    f.rect(28, 66, 470, 404, "blue", radius=12, fill="#FFFFFF")
+    f.text(44, 90, "Inside the processor", 15, COLOURS["blue"][1], 700)
+    f.card(48, 222, 156, 90, "blue", "Program", ["reads a longword"], centre=True)
+    f.card(276, 108, 200, 111, "green", "Cache", ["lines of 16 bytes", ""], centre=True)
+    f.cells(292, 186, 42, 22, [("4", "green", 1)] * 4, 12.5)
+    f.card(276, 350, 200, 90, "orange", "Cache mode", ["set by the board,", "MMU or registers"], centre=True)
+    f.card(700, 108, 232, 111, "green", "Fast memory", ["a line of 16 bytes:", "four longwords,", "or one burst"], centre=True)
+    f.card(700, 350, 232, 90, "teal", "Chip registers, I/O", ["can change by themselves,", "so never kept"], centre=True)
+    f.arrow([(126, 222), (126, 150), (272, 150)], "blue", "1", (150, 141))
+    f.arrow([(272, 196), (240, 196), (240, 267), (208, 267)], "green", "found", (250, 262), anchor="start")
+    f.arrow([(696, 163), (480, 163)], "green", "2   a line, when not found", (592, 152))
+    f.arrow([(126, 312), (126, 395), (272, 395)], "blue")
+    f.arrow([(476, 395), (696, 395)], "orange", "3   past the cache", (592, 384))
+    f.text(592, 187, "then kept", 13, SOFT, 400, "middle")
+    f.text(592, 419, "every time", 13, SOFT, 400, "middle")
+    return f
+
+
+def mc68060_pipelines():
+    f = Figure("mc68060-pipelines", 960, 470, "The two pipelines of the 68060",
+               "The fetch unit reads instructions from the cache, asks the branch cache where to go on, and puts them in a buffer. From there pairs go into two "
+               "pipelines. The first takes every instruction, the second only simple ones that do not need the result of the first.")
+    f.card(28, 92, 196, 90, "green", "Instruction cache", ["8 KB"], centre=True)
+    f.card(28, 300, 196, 90, "purple", "Branch cache", ["256 branches,", "and where they went"], centre=True)
+    f.card(272, 196, 176, 90, "teal", "Fetch", ["ahead of the", "program"], centre=True)
+    f.arrow([(224, 137), (360, 137), (360, 192)], "green")
+    f.arrow([(224, 345), (360, 345), (360, 290)], "purple", "go on here", (292, 336))
+    f.arrow([(448, 241), (492, 241)], "teal")
+    f.card(496, 196, 130, 90, "teal", "Buffer", ["instructions", "in a row"], centre=True)
+    f.card(700, 92, 232, 111, "blue", "First pipeline", ["every instruction"], centre=True)
+    f.card(700, 279, 232, 111, "blue", "Second pipeline", ["simple instructions,", "when ESS is 1", "and nothing stands in the way"], centre=True)
+    f.arrow([(626, 222), (662, 222), (662, 147), (696, 147)], "blue")
+    f.arrow([(626, 260), (662, 260), (662, 334), (696, 334)], "blue", dashed=True)
+    f.text(480, 436, "Both together start at most one access to memory in a clock. The floating point unit works beside them.", 14, SOFT, 400, "middle")
+    return f
+
+
 FIGURES = [site_map, blitter_path, denise_path, sprite_flow, paula_disk, clock_tree,
            floppy_path, interrupt_path, slot_choice, reset_kinds, sound_path, sound_states,
            sound_filter, video_path, autoconfig_flow, blizzard_board, cyberstorm_board, powerup_board,
            powerup_interrupts, rigid_disk, a1222_board, x1000_board, amigaone_board, pegasos_board,
            powerpc_kinds, sam440_board, sam460_board, boot_order,
-           blizzard_1230, card_memory, resolutions, card_path, unix_machines, amigaux_start]
+           blizzard_1230, card_memory, resolutions, card_path, unix_machines, amigaux_start, processor_caches, mc68060_pipelines]
 
 
 if __name__ == "__main__":

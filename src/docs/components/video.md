@@ -85,8 +85,13 @@ Source: HRM appendix A, [BPLCON0, BPLCON1, BPLCON2, BPLCON3][a-bplcon]; HRM chap
 A genlock is a box on the video connector that mixes the Amiga picture with an outside video picture (camera, video recorder). Three things in the computer serve it:
 
 1. **The background signal.** Denise pin 33, ZD ("background indicator"), goes to pin 14 of the video connector. It is active (low) for each dot that shows colour 0, the background. The genlock shows the outside picture for those dots and the Amiga picture for all others.
-2. **Outside sync.** With BPLCON0 bit 1 (ERSY) = 1, the HSYNC and VSYNC pins are inputs. The genlock supplies them, so the Amiga draws its picture in step with the outside video.
+2. **Outside sync.** With BPLCON0 bit 1 (ERSY) = 1, the HSYNC and VSYNC pins are inputs. The genlock supplies them, so the Amiga draws its picture in step with the outside video. Without a genlock nothing comes in, and the beam stands still while the bit is set.
 3. **Outside clock.** Pin 1 (XCLK) of the video connector takes a clock from the genlock, and pin 2 (XCLKEN, active low) makes the computer use it instead of its own crystal. The whole machine then runs from the genlock's clock.
+
+Kickstart 3.1 finds out with this bit whether a genlock is there. It writes `$0102` to BPLCON0, waits, and reads VHPOSR twice. When the beam has moved, something gives the sync: graphics.library notes a genlock and hides the modes of the [monitor drivers](../chipsets/ecs.md#the-picture-modes-of-the-monitor-drivers), whose lines have another length. When the two values are the same, those modes may be chosen.
+
+!!! info "Not in the Commodore documents"
+    Source: Kickstart 3.1 (40.68) for the Amiga 4000, `$FAB0D6` to `$FAB176`. The answer is bit 1 of DisplayFlags, at offset `$CE` of GfxBase.
 
 Original chip set: only colour 0 is see-through.
 

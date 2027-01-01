@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Three ways of a read</title>
+<desc id="d">A read goes to the cache first. If the cache has the address, the processor goes on without the bus. If not, the 68040 reads a whole line of 16 bytes from memory and keeps it. Chip registers and I/O must not be kept: such a read always goes out to the bus.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F5F9"/></linearGradient><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1B2631" flood-opacity="0.18"/></filter>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D47A1"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#006978"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B5E20"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A1B9A"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B53D00"/></marker>
+<marker id="a-magenta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AD1457"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B71C1C"/></marker>
+<marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474F"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="498" rx="16" fill="url(#bg)" stroke="#CFD8DC" stroke-width="1.5"/>
+<text x="28" y="40" font-size="22" fill="#1B2631" font-weight="700" text-anchor="start">Three ways of a read</text>
+<rect x="28" y="66" width="470" height="404" rx="12" fill="#FFFFFF" stroke="#0D47A1" stroke-width="1.8"/>
+<text x="44" y="90" font-size="15" fill="#0D47A1" font-weight="700" text-anchor="start">Inside the processor</text>
+<rect x="48" y="222" width="156" height="90" rx="8" fill="#E3F2FD" stroke="#0D47A1" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M48 254V230a8 8 0 0 1 8 -8H196a8 8 0 0 1 8 8V254z" fill="#0D47A1"/>
+<text x="126.0" y="244" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Program</text>
+<text x="126.0" y="277" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">reads a longword</text>
+<rect x="276" y="108" width="200" height="111" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M276 140V116a8 8 0 0 1 8 -8H468a8 8 0 0 1 8 8V140z" fill="#1B5E20"/>
+<text x="376.0" y="130" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Cache</text>
+<text x="376.0" y="163" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">lines of 16 bytes</text>
+<text x="376.0" y="184" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle"></text>
+<rect x="292" y="186" width="42" height="22" rx="3" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="313.0" y="201.5" font-size="12.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">4</text>
+<rect x="334" y="186" width="42" height="22" rx="3" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="355.0" y="201.5" font-size="12.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">4</text>
+<rect x="376" y="186" width="42" height="22" rx="3" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="397.0" y="201.5" font-size="12.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">4</text>
+<rect x="418" y="186" width="42" height="22" rx="3" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="439.0" y="201.5" font-size="12.5" fill="#1B2631" font-weight="600" text-anchor="middle" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace">4</text>
+<rect x="276" y="350" width="200" height="90" rx="8" fill="#FFF3E0" stroke="#B53D00" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M276 382V358a8 8 0 0 1 8 -8H468a8 8 0 0 1 8 8V382z" fill="#B53D00"/>
+<text x="376.0" y="372" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Cache mode</text>
+<text x="376.0" y="405" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">set by the board,</text>
+<text x="376.0" y="426" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">MMU or registers</text>
+<rect x="700" y="108" width="232" height="111" rx="8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M700 140V116a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V140z" fill="#1B5E20"/>
+<text x="816.0" y="130" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Fast memory</text>
+<text x="816.0" y="163" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">a line of 16 bytes:</text>
+<text x="816.0" y="184" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">four longwords,</text>
+<text x="816.0" y="205" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">or one burst</text>
+<rect x="700" y="350" width="232" height="90" rx="8" fill="#E0F7FA" stroke="#006978" stroke-width="1.8" filter="url(#sh)"/>
+<path d="M700 382V358a8 8 0 0 1 8 -8H924a8 8 0 0 1 8 8V382z" fill="#006978"/>
+<text x="816.0" y="372" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Chip registers, I/O</text>
+<text x="816.0" y="405" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">can change by themselves,</text>
+<text x="816.0" y="426" font-size="14" fill="#1B2631" font-weight="400" text-anchor="middle">so never kept</text>
+<path d="M126 222L126 150L272 150" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="150" y="141" font-size="13.5" fill="#0D47A1" font-weight="600" text-anchor="middle">1</text>
+<path d="M272 196L240 196L240 267L208 267" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<text x="250" y="262" font-size="13.5" fill="#1B5E20" font-weight="600" text-anchor="start">found</text>
+<path d="M696 163L480 163" fill="none" stroke="#1B5E20" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<text x="592" y="152" font-size="13.5" fill="#1B5E20" font-weight="600" text-anchor="middle">2   a line, when not found</text>
+<path d="M126 312L126 395L272 395" fill="none" stroke="#0D47A1" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<path d="M476 395L696 395" fill="none" stroke="#B53D00" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text x="592" y="384" font-size="13.5" fill="#B53D00" font-weight="600" text-anchor="middle">3   past the cache</text>
+<text x="592" y="187" font-size="13" fill="#455A64" font-weight="400" text-anchor="middle">then kept</text>
+<text x="592" y="419" font-size="13" fill="#455A64" font-weight="400" text-anchor="middle">every time</text>
+</svg>

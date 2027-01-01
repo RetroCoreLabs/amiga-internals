@@ -2,6 +2,8 @@
 
 Every Amiga from the Amiga 1000 to the Amiga 4000 tower has a processor of the Motorola 68000 family. This page lists the family members that are found on Amiga boards and on Commodore's processor cards, what each one has and lacks, and what a program or a machine model must treat differently.
 
+What the caches of the larger members do, what Kickstart sets in them, and how many clocks the instructions take is on [Caches and clocks](caches-and-clocks.md).
+
 How each instruction works is not repeated here. Motorola's Programmer's Reference Manual (see Sources) is the place for that.
 
 ## Family members at a glance
@@ -51,7 +53,7 @@ Not known: the exact A1200 processor clock for PAL and for NTSC boards. Half of 
 
 Both are separate floating point chips for the 68020 and 68030. The processor talks to them through its coprocessor interface: an instruction word that starts with the bits 1111 is handed to the chip. Both have eight 80-bit data registers FP0-FP7, a 16-bit control register FPCR, a 32-bit status register FPSR and a 32-bit instruction address register FPIAR; the 68040's unit has the same set. Source: M68000 Family Programmer's Reference Manual, section 1.2. The manual lists one instruction set for both chips (appendix A.5).
 
-Not known from a source that was read: what differs between the 68881 and the 68882 for a program (the size of the state that FSAVE stores is said to differ). The MC68881/MC68882 User's Manual settles it.
+A program tells the two apart by the state that FSAVE stores when the chip is idle: 28 bytes on a 68881, 60 bytes on a 68882. A 68040 stores 4 bytes. Kickstart does it that way: a length byte of `$18` means a 68881, any other a 68882. Sources: M68000 Family Programmer's Reference Manual, instruction FSAVE and appendix B; Kickstart 3.1 (40.68) for the Amiga 4000, at `$F80CB8`.
 
 On the Amiga 3000 the floating point chip is selected by [Fat Gary](../fat-gary/index.md). When no coprocessor answers, the 68030 takes the "line 1111 emulator" exception, vector 11 (MC68030 User's Manual, exception vector table and section 10.5.2.2). That is how a program finds out that there is no floating point unit.
 
@@ -77,7 +79,7 @@ From the M68000 Family Programmer's Reference Manual, tables 1-1 and 1-2.
 | CRP, SRP, TC, MMUSR (paged memory management) | | | | yes | | | |
 | URP, SRP, TC, MMUSR (paged memory management) | | | | | | yes | |
 
-The 68060 adds PCR, the processor configuration register (M68060 User's Manual, list of registers).
+The 68060 adds PCR, the processor configuration register. Its bits, and those of CACR on each processor, are on [Caches and clocks](caches-and-clocks.md#the-cache-control-register).
 
 Status register bits, 15 to 8: T1, T0, S, M, 0, I2, I1, I0. The 68000 and 68010 have only one trace bit (bit 15) and no M bit. Source: Programmer's Reference Manual, section 1.3.2.
 
@@ -115,13 +117,25 @@ Kickstart keeps the answer in the byte AttnFlags, at offset `$129` of the exec l
 1. Write 0 to VBR. On a 68000 that is an illegal instruction, and the search ends there. Otherwise bit 0 is set: at least a 68010.
 2. Write `$0A09` to CACR and read it back. On a 68010 that ends the search. Otherwise bit 1 is set: at least a 68020.
 3. Bit 9 is still 1: bit 2 is set as well, a 68030. This is FD, "freeze data cache", which a 68020 does not have.
-4. Bit 0 is 0 again: bits 2 and 3 are set, a 68040 or 68060. This is the enable bit of the instruction cache, which these keep in another place.
+4. Bit 0 is 0 again: bits 2 and 3 are set, a 68040 or 68060. This is the enable bit of the instruction cache, which these keep in another place. Kickstart then [sets the caches and the translation registers up](caches-and-clocks.md#what-kickstart-sets).
+5. On a 68040 it tries FSAVE and FRESTORE. If they work, bit 6 is set: the floating point unit inside. On a 68LC040 they take an exception, and the bit stays 0.
+6. On the others it writes 0 to the control register FPCR and reads it back. If that works, bit 4 is set: a 68881 or 68882. The length of the state that FSAVE then stores decides bit 5, the 68882.
 
-So a model of the 68030 must give back the freeze bits of CACR, also when it has no caches. If it does not, Kickstart takes it for a 68020, and programs that ask AttnFlags leave parts of the processor alone. The boot program of [Amiga Unix](../../software/amiga-unix.md) then does not clear the two transparent translation registers that Kickstart has set, and its kernel stops with `PANIC: page_sub`.
+Steps 5 and 6 are those of Kickstart 3.1. Version 2.04 does not look for floating point on a 68040.
+
+| AttnFlags | Processor |
+|---|---|
+| `$03` | 68020 or 68EC020 |
+| `$07` | 68030 or 68EC030 |
+| `$37` | The same with a 68882 |
+| `$0F` | 68LC040, or a 68060 with its floating point unit off |
+| `$4F` | 68040. Also a 68060 with its floating point unit on under Kickstart 3.1; version 3.1.4 gives `$0F` for it |
+
+So a model of the 68030 must give back the freeze bits of CACR, also when it has no caches. A model of the 68040 must give back 0 in bit 0. If a 68030 does not give the freeze bits back, Kickstart takes it for a 68020, and programs that ask AttnFlags leave parts of the processor alone. The boot program of [Amiga Unix](../../software/amiga-unix.md) then does not clear the two transparent translation registers that Kickstart has set, and its kernel stops with `PANIC: page_sub`.
 
 Of the bits written to CACR, a 68030 gives back `$3313`; the bits that clear a cache always read 0.
 
-Sources: Kickstart 2.04 (37.175) for the Amiga 3000, from `$F80BC8`, and 3.1 (40.68) for the Amiga 1200, from `$F80C38`; MC68030 User's Manual, section 6.3.1; the boot floppy of Amiga Unix 2.1.
+Sources: Kickstart 2.04 (37.175) for the Amiga 3000, from `$F80BC8`, 3.1 (40.68) for the Amiga 1200, from `$F80C38`, and for the Amiga 4000, from `$F80C40`; MC68030 User's Manual, section 6.3.1; the boot floppy of Amiga Unix 2.1.
 
 !!! info "Not in the Commodore documents"
     For a machine model the 68EC020 is a 68020 limited to 24 address bits, and a 68040 or 68060 always has 32 address bits.

@@ -40,7 +40,7 @@ Every clock on the Amiga 1000, 500 and 2000 boards comes from one crystal. This 
 | C3 | CCKQ, /C3 on connectors | C1 moved 90 degrees later | Agnus, Paula; expansion pin 14 |
 | C4 | | C1 moved 135 degrees later | Inside the board |
 | 7M | 7MHZ | Processor clock. 7M = C1 exclusive-or C3 | 68000 clock pin; Denise pin 35; Fat Agnus pin 38 (output) |
-| CDAC | DAC, CDAC* | 7M moved 90 degrees (about 70 ns) | Enhanced Denise pin 34; expansion pin 15 |
+| CDAC | DAC, CDAC* | 7M moved 90 degrees (about 35 ns; see [Processor slot](../expansion/cpu-slot.md) for a manual that says 70) | Enhanced Denise pin 34; expansion pin 15 |
 | E | | 68000 E clock | Both 8520s (their clock input); expansion pin 50 |
 
 Sources: A500/A2000 Technical Reference Manual, section 3.1 (the C1 to C4, 7M and DAC table) and section 3.4 ("Clocks": /C1 is in step with the falling edge of the 7 MHz clock, /C3 with its rising edge, CDAC leads the 7 MHz clock by about 70 ns; the E clock is "six clocks high, four clocks low"); Amiga Hardware Reference Manual, Appendix J pin lists ([Fat Agnus](https://amigadev.grimore.org/Hardware_Manual_guide/node023e.html), [Denise](https://amigadev.grimore.org/Hardware_Manual_guide/node023c.html), [Paula](https://amigadev.grimore.org/Hardware_Manual_guide/node023d.html)) and Appendix E ([video](https://amigadev.grimore.org/Hardware_Manual_guide/node00f8.html), [expansion](https://amigadev.grimore.org/Hardware_Manual_guide/node00fe.html)).

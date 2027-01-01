@@ -34,7 +34,7 @@ Sources: amigaux.org, [Supported hardware](https://amigaux.org/hardware/), [Down
 | Amiga 4000/030 as sold | no | **no: its 68EC030 has no MMU** |
 | Amiga 4000 with a full 68030 and a 68881 or 68882, IDE | no | yes, tested in an emulator |
 | The same with an A4091 SCSI card | no | yes, tested in an emulator |
-| Amiga 4000/040 | no, the kernel does not know the 68040 | the kernel runs on a 68040, but Commodore's own 68040 card is listed as untested |
+| Amiga 4000 with a 68040 or 68060, IDE | no, the kernel knows neither | yes, tested in an emulator. Commodore's own 68040 card is listed as untested |
 | Amiga 4000 or 4000T with a Z3660 card | no | yes, tested on the real machines, with a 68060 and with the 68030 the card imitates |
 | Amiga 1200 as sold | no: its 68EC020 has no MMU | no, for the same reason |
 | Amiga 1200 with a 68030 card, MMU and floating point | no | yes, tested in an emulator with a Blizzard 1230 III and 32 MB |
@@ -142,6 +142,8 @@ Unix does not use Kickstart once it runs, but Kickstart has to start the loader.
 | Amiga 3000 | 2.04 (37.175) for the Amiga 3000 |
 | Amiga 4000 with a 68030, IDE | 3.2.1 (47.102) for the Amiga 4000 |
 | Amiga 4000 with a 68040, IDE | 3.1 (40.68) for the Amiga 4000 |
+
+The kernel for the 68040 and 68060 switches both [caches](../chips/mc68000-family/caches-and-clocks.md) on. On a 68060 it also switches the floating point unit on, and leaves the branch cache and the running of two instructions in one clock off.
 
 An Amiga with AGA chips needs Kickstart 3.0 or later. With the 2.04 of the Amiga 3000 the screen stays white.
 

@@ -32,6 +32,7 @@ One folder per chip. The chip's own page describes what is common to all its ver
 - [Keyboard processor](keyboard-controller/index.md)
 - [Marvell MV64361](mv64361/index.md)
 - [Motorola 68000 family](mc68000-family/index.md)
+- [Caches and clocks of the 68030, 68040 and 68060](mc68000-family/caches-and-clocks.md)
 - [MSM6242B clock chip](msm6242b/index.md)
 - [NCR 53C710](ncr53c710/index.md)
 - [Paula](paula/index.md)

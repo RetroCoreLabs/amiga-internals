@@ -162,6 +162,13 @@ The standard line lengths the system software uses: NTSC and PAL 227.5 colour cl
 
 Bit names from HRM appendix C; the meanings from the AA spec, BEAMCON0 entry. The retyped AA spec breaks off inside the VARCSYEN text (one page is missing), so the meanings of bits 3 to 0 above are from the short text in the HRM table only.
 
+!!! info "Not in the Commodore documents"
+    - **The programmed blank is a switch, not a range.** It goes on at the end of the line in VBSTRT and off at the end of the line in VBSTOP. With VBSTRT on the last line of the picture, line 0 is the first line of the blank. The vertical blank strobe and its interrupt follow the switch, and the sprites fetch their first control words on the line in VBSTOP.
+    - **A programmed beam has no fixed limits.** With VARBEAMEN or HARDDIS set, a bitplane fetch may start and stop anywhere on the line (see [Bitplane fetch](#bitplane-fetch)). With VARBEAMEN, VARVBEN or HARDDIS set, the last line of the picture no longer closes the display window.
+    - **With ERSY set (BPLCON0 bit 1) and no sync coming in, the beam goes to the end of its line and stands still.** Kickstart uses this to look for a [genlock](../../components/video.md#genlock).
+
+What the monitor drivers of AmigaOS write into these registers is on [Enhanced chip set](../../chipsets/ecs.md#the-picture-modes-of-the-monitor-drivers).
+
 How the programmed composite sync is built (AA spec, VARCSYEN): it is set at every HSSTRT match, and inside vertical sync also at HCENTER; it is cleared at HSSTOP outside vertical sync, and at both HBSTRT and HBSTOP inside vertical sync. A usable signal comes from HCENTER half a line after HSSTRT, HBSTOP at (HSSTOP - HSSTRT) before HCENTER, and HBSTRT at (HSSTOP - HSSTRT) before HSSTRT (also HRM appendix C).
 
 The PAL bit lets software switch an enhanced machine between the PAL and NTSC counts; see [PAL and NTSC](../../chipsets/pal-and-ntsc.md).
