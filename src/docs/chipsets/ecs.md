@@ -153,21 +153,29 @@ The three line rates the system software sets up (appendix C, same section):
 
 #### The picture modes of the monitor drivers
 
-The files in the drawer `Monitors` of Workbench 3.0 and 3.1 each bring a beam of their own. All write BEAMCON0 = `$1B88`: VARVBEN, LOLDIS, VARVSYEN, VARHSYEN, VARBEAMEN and BLANKEN.
+The files in the drawer `Monitors` of Workbench 3.0 and 3.1 each bring a beam of their own. Euro36 writes BEAMCON0 = `$1B80`: VARVBEN, LOLDIS, VARVSYEN, VARHSYEN and VARBEAMEN. The others write `$1B88`, which has BLANKEN as well.
 
 | Driver | HTOTAL | VTOTAL | VBSTOP | Colour clocks a line | Lines | Lines a second | Pictures a second |
 |---|---|---|---|---|---|---|---|
-| Multiscan | `$79` | `$1F9` | `$18` | 122 | 506 | 29,070 | 57.5 |
-| Euro72 | `$79` | `$1A9` | `$18` | 122 | 426 | 29,070 | 68.3 |
-| DblPAL | `$81` | `$23D` | `$16` | 130 | 574 | 27,280 | 47.5 |
-| Super72 | `$99` | `$147` | `$14` | 154 | 328 | 23,030 | 70.2 |
+| Multiscan | `$79` | `$1F9` | `$18` | 122 | 507 | 29,073 | 57.3 |
+| Euro72 | `$79` | `$1A9` | `$18` | 122 | 427 | 29,073 | 68.1 |
+| DblPAL | `$81` | `$23D` | `$16` | 130 | 575 | 27,284 | 47.5 |
+| DblNTSC | `$81` | `$1DD` | `$16` | 130 | 479 | 27,284 | 57.0 |
+| Super72 | `$99` | `$147` | `$14` | 154 | 329 | 23,032 | 70.0 |
+| Euro36 | `$E2` | `$D8` | `$0F` | 227 | 218 | 15,625 | 71.7 |
+
+The lines are VTOTAL plus 2: AmigaOS leaves LOF set, so each picture has one line more than the plain VTOTAL plus 1.
 
 The last two columns are worked out for a PAL machine: 3,546,895 colour clocks a second, divided by the clocks of a line, and then by the lines. On an NTSC machine both are 0.9 percent higher.
 
-In all four HBSTRT is 1, HBSTOP is `$21`, and VBSTRT is the last line of the picture. The Copper writes VTOTAL, VBSTRT and VBSTOP again for every picture, because an interlaced one changes by a line each time. BPLCON3 is `$0C81`, which has EXTBLKEN set, and ECSENA in BPLCON0 is on. On AGA chips FMODE has SSCAN2 set for the pointer sprite, and BSCAN2 as well when each line is shown twice.
+In all of them VBSTRT is VTOTAL plus 1, the last line of the picture. On an interlaced screen the Copper writes VTOTAL, VBSTRT and VBSTOP again for every picture, because they change by a line each time.
+
+Euro36 keeps the line of a PAL screen, 227 colour clocks and 15,625 lines a second, and has fewer lines in a picture. Its HBSTRT is 8 and its HBSTOP `$2F`, and nothing uses them: EXTBLKEN in BPLCON3 (`$0C40`) and ECSENA in BPLCON0 are off.
+
+In the other five HBSTRT is 1, HBSTOP is `$21`, BPLCON3 is `$0C81`, which has EXTBLKEN set, and ECSENA is on. On AGA chips Multiscan, Euro72, DblPAL and DblNTSC set SSCAN2 in FMODE for the pointer sprite, and BSCAN2 as well when each line is shown twice.
 
 !!! info "Not in the Commodore documents"
-    Source: the values that the drivers of Workbench 3.1 write on an Amiga 4000 with Kickstart 3.1 (40.68). Not known: the values of DblNTSC and Euro36. Reading the same registers with those drivers would give them.
+    Source: the values that the drivers of Workbench 3.1 write under Kickstart 3.1 (40.68) on an Amiga 4000, and for DblNTSC and Euro36 on an Amiga 1200, with a Workbench screen that is not interlaced.
 
 ### BPLCON0, `$DFF100`, write
 

@@ -215,6 +215,8 @@ Each instruction has a "head", clocks at its start that need no bus, and a "tail
 
 The integer unit works like a belt with six places. Three of them decide the time: work out the address, fetch the operand, execute. An instruction that is slow in the first of these can hide behind one that is slow in the last. So an address that takes long to work out costs nothing extra just behind a multiplication. This does not hold for an address with an index: there the two places wait for each other.
 
+A MOVE16 straight behind another MOVE16 takes 8 clocks more in two of the places (note to the table in section 10.5). A loop that copies with single MOVE16 instructions and other work between them does not pay this.
+
 The floating point unit has three places of its own and goes on beside the integer unit. A program that puts other instructions between its floating point instructions gets those for nothing.
 
 Source: M68040 User's Manual, sections 2.1, 10.1, 10.2 and 10.7. Figure 10-2 there adds up to 7 clocks, while the text beside it says eight; the rules give 7.
@@ -242,6 +244,8 @@ The 68060 has two pipelines. Two instructions that follow each other run togethe
 | `ADD.L D0,D1` and `SWAP D2` | no, SWAP runs in the first pipeline only |
 
 An address register needs time to settle. An instruction that uses a register in an address, straight after another one has changed it, waits 2 clocks. As an index it waits 3 when the index is a word or is scaled by 2 or 8, and 2 otherwise. After a load from memory the wait is 1. There is no wait after LEA, MOVEQ, CLR.L, `MOVE.L` with a constant, and after the address modes (An)+ and -(An); an index that is a word or scaled by 2 or 8 still waits 3 after these.
+
+An operand that is not **aligned** costs extra, also when it is in the cache: 1 clock to read it, 2 to write it or to read and write it in one instruction. A word is aligned at an even address, a longword at an address that divides by 4, a double precision number by 8, and an extended precision number by 4 (section 10.2).
 
 The **branch cache** remembers for 256 branches whether they were taken and where to. For Bcc: a taken branch that it predicts right costs no clock. A branch that is not in it costs 3 clocks when it goes back, and 7 when it goes forward and is taken. A wrong guess costs 7. It works only while EBC in CACR is 1.
 
